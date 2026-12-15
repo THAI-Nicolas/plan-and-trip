@@ -11,6 +11,10 @@ export default defineNuxtConfig({
   ui: {
     colorMode: false
   },
+  runtimeConfig: {
+    // Remplacé par NUXT_DATABASE_URL
+    databaseUrl: ''
+  },
   compatibilityDate: '2026-12-15',
   eslint: {
     config: {

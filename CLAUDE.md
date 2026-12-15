@@ -91,7 +91,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 **Back**
 - Chaque route : 1) `requireUser` (utilitaire unique : session valide, `session_version` identique en base, compte non supprimé), 2) contrôle d'accès via `server/utils/access.ts`, 3) validation Zod, 4) SQL, 5) réponse.
 - Erreurs via `createError({ statusCode, message })`, message en français lisible par l'utilisateur.
-- SQL : toujours via le template `sql\`…\`` (paramétré), jamais de concaténation de chaînes. Tables et colonnes en `snake_case`, au pluriel pour les tables.
+- SQL : toujours via le template `sql\`…\`` (paramétré), jamais de concaténation de chaînes. Tables et colonnes en `snake_case`, au pluriel pour les tables. Le pilote convertit les colonnes en `camelCase` dans le code (`created_at` devient `createdAt`).
 - Toute modification de schéma = **nouvelle migration** (ne jamais modifier une migration déjà appliquée) + mise à jour de `docs/mcd.md`.
 
 ## Invariants critiques (ne jamais enfreindre)
