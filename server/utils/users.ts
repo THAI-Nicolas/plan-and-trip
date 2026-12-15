@@ -1,0 +1,46 @@
+import postgres from 'postgres'
+import type { LoginInput, RegisterInput } from '#shared/types/auth'
+
+const UNIQUE_VIOLATION = '23505'
+
+export async function createUser({ displayName, email, password }: RegisterInput) {
+  const passwordHash = await hashPassword(password)
+
+  try {
+    const [user] = await sql<[{ id: string, sessionVersion: number }]>`
+      INSERT INTO users (email, password_hash, display_name)
+      VALUES (${email}, ${passwordHash}, ${displayName})
+      RETURNING id, session_version
+    `
+    return user
+  } catch (error) {
+    if (error instanceof postgres.PostgresError && error.code === UNIQUE_VIOLATION) {
+      throw createError({
+        statusCode: 409,
+        message: 'Un compte existe déjà avec cette adresse. Connecte-toi.'
+      })
+    }
+    throw error
+  }
+}
+
+export async function authenticateUser({ email, password }: LoginInput) {
+  const [user] = await sql<{ id: string, sessionVersion: number, passwordHash: string }[]>`
+    SELECT id, session_version, password_hash
+    FROM users
+    WHERE lower(email) = ${email} AND deleted_at IS NULL
+  `
+
+  // Sans compte, on hache quand même : le temps de réponse ne révèle pas si l'adresse est inscrite
+  const isValid = user
+    ? await verifyPassword(user.passwordHash, password)
+    : await hashPassword(password).then(() => false)
+
+  if (!user || !isValid) {
+    throw createError({
+      statusCode: 401,
+      message: 'E-mail ou mot de passe incorrect.'
+    })
+  }
+  return { id: user.id, sessionVersion: user.sessionVersion }
+}

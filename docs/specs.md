@@ -10,6 +10,8 @@
 ## 1. Comptes et profil
 
 - Inscription obligatoire pour utiliser l'app (e-mail + mot de passe + nom affiché).
+- **Règles de saisie** : nom affiché de 2 à 50 caractères. Mot de passe de 12 à 128 caractères, tous acceptés, aucun imposé. Un seul champ avec un bouton pour afficher la saisie, pas de confirmation. La règle de longueur est affichée avant la saisie.
+- **Limite de tentatives** (par adresse IP) : 5 échecs de connexion en 15 min pour un même e-mail, 30 échecs en 15 min tous comptes confondus, 10 comptes créés par heure. Le message indique le temps d'attente.
 - Connexion / déconnexion. Session par cookie (`nuxt-auth-utils`).
 - **Mot de passe oublié** : lien visible, mène à une page « Bientôt disponible ». Aucun envoi d'e-mail en V1.
 - **Profil** : nom affiché, e-mail, mot de passe (modification), biographie, **préférences de voyage** (destinations préférées, transport préféré, style de voyage). Les préférences sont **informatives** (affichées sur le profil), elles ne pilotent aucune logique.
@@ -289,10 +291,13 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Navigation selon la connexion**
 - Toute page est protégée par défaut. Seules les pages marquées « public » ci-dessus sont ouvertes aux visiteurs.
-- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée.
+- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée (paramètre `retour` de l'adresse, limité aux pages du site).
+- Un utilisateur connecté qui ouvre `/connexion` ou `/inscription` est envoyé sur ses voyages.
 - Un utilisateur connecté qui ouvre `/` voit un bouton « Mes voyages » à la place de « Se connecter » et « Créer un compte ». Pas de redirection automatique.
 
 ## Contenu des écrans
+
+**Connexion et inscription** (maquettes : `maquettes/connexion.png`, `maquettes/inscription.png`) — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
 
 **Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle) ; bouton « Nouveau voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages » en gratuit.
 

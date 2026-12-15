@@ -1,5 +1,7 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'public' })
+
+const { loggedIn } = useUserSession()
 </script>
 
 <template>
@@ -11,7 +13,16 @@ definePageMeta({ layout: 'public' })
       </p>
     </div>
 
-    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+    <UButton
+      v-if="loggedIn"
+      to="/voyages"
+      size="lg"
+      label="Mes voyages"
+    />
+    <div
+      v-else
+      class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+    >
       <UButton
         to="/inscription"
         size="lg"

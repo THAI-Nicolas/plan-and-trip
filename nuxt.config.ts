@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint', '@nuxt/ui'],
+  modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
   devtools: { enabled: true },
   app: {
     head: {
@@ -13,9 +13,20 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     // Remplacé par NUXT_DATABASE_URL
-    databaseUrl: ''
+    databaseUrl: '',
+    session: {
+      maxAge: 60 * 60 * 24 * 30 // 30 jours
+    }
   },
   compatibilityDate: '2026-12-15',
+  hooks: {
+    // Par défaut, Nuxt précharge toutes les images importées, même celles qui ne s'affichent pas
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image') file.prefetch = false
+      }
+    }
+  },
   eslint: {
     config: {
       stylistic: {

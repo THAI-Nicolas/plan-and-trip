@@ -21,8 +21,10 @@
 
 ## Phase 1 — Socle
 
-- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
-- [ ] Page « Mot de passe oublié » (Bientôt disponible)
+- [x] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
+- [x] Limite de tentatives de connexion et d'inscription
+- [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
+- [x] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
@@ -33,6 +35,7 @@
 - [ ] Activités : CRUD, catégories
 - [ ] Todos privés
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
+  - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
 
 ## Phase 2 — Collaboratif
 
@@ -134,3 +137,7 @@
 | 2026-12-15 | Image de couverture d'un voyage choisie dans une galerie fournie avec l'app | Cartes illustrées sans gérer d'upload supplémentaire |
 | 2026-12-15 | Pas de préfixe `/app` : `/voyages`, `/profil`, `/premium`. Pages protégées par défaut, liste des pages publiques | URL plus claires ; une page oubliée reste protégée |
 | 2026-12-15 | Phase 0 en deux branches : `feat/init` (configuration et interface), puis `feat/database` (schéma, seed, README) | PR ciblées, plus faciles à relire |
+| 2026-12-15 | Mot de passe : 12 caractères minimum, sans caractère imposé ni champ de confirmation ; tentatives de connexion limitées | La longueur protège mieux que la complexité, formulaire plus court |
+| 2026-12-15 | Limite de tentatives sur la connexion **et** l'inscription | Protéger les mots de passe, éviter les créations de comptes en masse |
+| 2026-12-15 | Tests de régression en local dans `tests/`, ignorés par Git, avec l'outil intégré à Node | Éviter les régressions sans ajouter de dépendance ni alourdir le repo |
+| 2026-12-15 | Photo de connexion et d'inscription : plusieurs lieux qui défilent, avec pause possible | Donner envie de voyager sans gêner la saisie ni l'accessibilité |
