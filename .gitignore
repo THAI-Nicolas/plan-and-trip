@@ -1,0 +1,25 @@
+# Dépendances
+node_modules
+
+# Fichiers générés par Nuxt et Nitro
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Journaux
+logs
+*.log
+
+# Éditeurs et système
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
