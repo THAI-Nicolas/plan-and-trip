@@ -134,3 +134,4 @@
 | 2026-12-15 | Image de couverture d'un voyage choisie dans une galerie fournie avec l'app | Cartes illustrées sans gérer d'upload supplémentaire |
 | 2026-12-15 | Pas de préfixe `/app` : `/voyages`, `/profil`, `/premium`. Pages protégées par défaut, liste des pages publiques | URL plus claires ; une page oubliée reste protégée |
 | 2026-12-15 | Phase 0 en deux branches : `feat/init` (configuration et interface), puis `feat/database` (schéma, seed, README) | PR ciblées, plus faciles à relire |
+| 2026-12-15 | Mot de passe : 12 caractères minimum, sans caractère imposé ni champ de confirmation ; tentatives de connexion limitées | La longueur protège mieux que la complexité, formulaire plus court |
