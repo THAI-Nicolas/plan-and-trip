@@ -24,6 +24,7 @@
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
+- [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
@@ -128,3 +129,4 @@
 | 2026-12-14 | MCD Merise validé (`docs/mcd.md`) : propriétaire = rôle de membre, identifiants `uuid`, valeurs fermées en `text` + CHECK, colonne `currency` dès la V1 | Évolutions futures sans modifier de colonne existante |
 | 2026-12-14 | PostgreSQL 15 minimum ; `session_version` pour invalider les sessions | Clé étrangère composite partielle ; déconnexion après suppression ou changement de mot de passe |
 | 2026-12-14 | Liens d'un membre révoqués quand il part, est exclu ou rétrogradé ; suppression d'étape en cascade sur transports et activités ; dates d'étape facultatives | Cas limites relevés par le MCD |
+| 2026-12-15 | Image de couverture d'un voyage choisie dans une galerie fournie avec l'app | Cartes illustrées sans gérer d'upload supplémentaire |

@@ -11,7 +11,7 @@ L'identifiant de chaque entité est en **gras**.
 
 **UTILISATEUR** (**id_utilisateur**, email, mot_de_passe_hache, nom_affiche, biographie, destinations_preferees, transport_prefere, style_voyage, avatar, plan, plan_periodicite, plan_depuis, cree_le, modifie_le, supprime_le)
 
-**VOYAGE** (**id_voyage**, nom, description, cree_le, modifie_le)
+**VOYAGE** (**id_voyage**, nom, description, couverture, cree_le, modifie_le)
 
 **MEMBRE** (role, rejoint_le, plafond_budget, partage_position, derniere_latitude, derniere_longitude, derniere_position_le, statut_trajet, statut_modifie_le)
 Identifiant relatif : un membre est identifié par son UTILISATEUR et son VOYAGE.
@@ -48,6 +48,7 @@ Identifiant relatif : un membre est identifié par son UTILISATEUR et son VOYAGE
 | visibilite (TODO) | privé, partagé |
 | devise | euro |
 | destinations_preferees, style_voyage | texte libre |
+| couverture (VOYAGE) | nom d'une image de la galerie fournie avec l'application |
 
 Les montants sont exprimés en centimes d'euro.
 
@@ -107,6 +108,7 @@ Cardinalités notées `(min,max)` du côté de chaque entité. `(1,1) R` marque 
 - **RG08** Les dates d'un voyage ne sont pas saisies : elles sont déduites de ses étapes (première arrivée, dernier départ).
 - **RG09** Seul le propriétaire peut supprimer un voyage. La suppression d'un voyage entraîne celle de tout son contenu : membres, invitations, étapes, transports, activités, dépenses, todos et messages.
 - **RG10** Un voyage peut être la copie d'au plus un autre voyage, jamais de lui-même. Un voyage peut être copié plusieurs fois. Si le voyage d'origine est supprimé, la copie est conservée.
+- **RG34** Un voyage a une image de couverture, choisie dans la galerie de l'application. Sans choix, une image par défaut est utilisée. Une copie garde la couverture du voyage d'origine.
 - **RG11** Quand un membre quitte un voyage ou en est exclu, ses données privées liées à ce voyage sont supprimées : dépenses personnelles, plafond de budget, todos privés, position et statut. Ses messages, ses todos partagés et ses dépenses partagées sont conservés.
 
 **Plans**
