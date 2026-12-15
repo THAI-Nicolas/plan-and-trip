@@ -1,2 +1,39 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+@theme static {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  /* Bleu marine : #16324F est la nuance 900 */
+  --color-navy-50: #F3F7FC;
+  --color-navy-100: #E4EEF9;
+  --color-navy-200: #CBDDF1;
+  --color-navy-300: #A7C4E4;
+  --color-navy-400: #7FA5CF;
+  --color-navy-500: #5C87B5;
+  --color-navy-600: #426C98;
+  --color-navy-700: #30567F;
+  --color-navy-800: #214366;
+  --color-navy-900: #16324F;
+  --color-navy-950: #0C2035;
+
+  /* Vert lagune : #176E70 est la nuance 700, #34AFB2 (sur fond foncé) la nuance 500 */
+  --color-lagoon-50: #F0FBFB;
+  --color-lagoon-100: #D8F5F5;
+  --color-lagoon-200: #B6ECEC;
+  --color-lagoon-300: #8BDDDE;
+  --color-lagoon-400: #5AC8CB;
+  --color-lagoon-500: #34AFB2;
+  --color-lagoon-600: #228F92;
+  --color-lagoon-700: #176E70;
+  --color-lagoon-800: #13595B;
+  --color-lagoon-900: #12494A;
+  --color-lagoon-950: #052D2E;
+}
+
+/* Nuxt UI utilise la nuance 500 par défaut : on pointe vers les couleurs exactes de la charte */
+:root {
+  --ui-primary: var(--ui-color-primary-900);
+  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-text-highlighted: var(--ui-color-primary-900);
+}
