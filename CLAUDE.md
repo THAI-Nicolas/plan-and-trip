@@ -98,7 +98,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 
 1. **Le contrôle d'accès est côté serveur, sur chaque route.** Le budget personnel n'est lisible que par son propriétaire ; une dépense partagée seulement par son payeur et ses participants. Un non-membre qui demande un voyage reçoit **404** (pas 403, pour ne pas révéler son existence).
 2. **Montants en centimes (entiers)** : `amount_cents integer`. Jamais de `float` pour l'argent. Monnaie unique : euro.
-3. **Dates en `timestamptz`** + fuseau IANA de l'étape (`timezone text`). Affichage dans le fuseau de l'étape.
+3. **Dates en `timestamptz`** + fuseau IANA de l'étape (`timezone text`). Affichage dans le fuseau de l'étape. Exception : le jour d'une dépense (`spent_on`) est une `date`, sans heure ni fuseau.
 4. **Verrouillage optimiste** sur les entités modifiables à plusieurs : colonne `version integer`, `UPDATE … WHERE id = … AND version = …` ; 0 ligne → **409** → toast « Un autre membre a modifié cet élément. Recharge la page. ».
 5. **Plans et limites** : seule source de vérité `shared/utils/plans.ts` + vérification serveur dans `server/utils/entitlements.ts`. C'est **le plan du propriétaire du voyage** qui s'applique au voyage. Passer en gratuit ou dépasser une limite **bloque les ajouts, ne supprime jamais de données**.
 6. **Aucun vrai paiement.** Le passage Pro est simulé et affiché comme tel.
@@ -108,7 +108,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 
 ## Base de données
 
-Schéma de référence : `server/db/migrations/001_init.sql` (testé sur PostgreSQL 16 ; contraintes commentées). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`, `is_done`). Certaines inclusions du MCD (auteur membre du voyage, élément d'une dépense dans le même voyage) sont vérifiées par l'API, pas par la base. Points d'attention :
+Schéma de référence : `server/db/migrations/001_init.sql` (testé sur PostgreSQL 18). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`). La base garantit que les éléments liés (transport, activité, dépense, étape visée) sont dans le même voyage. L'API doit vérifier elle-même que l'auteur, le payeur et les participants sont membres du voyage. Points d'attention :
 - **Transfert de propriété** : rétrograder l'ancien propriétaire **avant** de promouvoir le nouveau (index unique « un propriétaire par voyage »).
 - **Départ ou exclusion** : révoquer ses invitations actives, supprimer ses todos privés, puis supprimer la ligne `trip_members` (ses dépenses perso partent en cascade). Dernier membre parti : supprimer le voyage dans la même transaction.
 - **Suppression d'étape** : remettre à `none` les statuts qui la visent, puis supprimer (transports et activités partent en cascade). Sinon la base refuse.
