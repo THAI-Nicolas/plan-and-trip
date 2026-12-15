@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import type { RequestEvent } from 'nuxt/server'
 import type { CurrentUser } from '#shared/types/auth'
 
 interface SessionUser {
@@ -14,7 +15,7 @@ export function startUserSession(event: H3Event, user: SessionUser) {
 }
 
 // À appeler en premier dans chaque route privée
-export async function requireUser(event: H3Event) {
+export async function requireUser(event: H3Event | RequestEvent) {
   const { user: sessionUser, secure } = await getUserSession(event)
 
   if (!sessionUser || !secure) {

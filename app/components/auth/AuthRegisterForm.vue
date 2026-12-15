@@ -4,6 +4,7 @@ import { PASSWORD_MIN_LENGTH, registerSchema } from '#shared/schemas/auth'
 import type { RegisterInput } from '#shared/types/auth'
 
 const { register } = useAuth()
+const route = useRoute()
 const errorMessage = ref('')
 
 const fields: AuthFormField[] = [
@@ -37,7 +38,7 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
   errorMessage.value = ''
   try {
     await register(event.data)
-    await navigateTo('/voyages')
+    await navigateTo(getReturnPath(route.query.retour))
   } catch (error) {
     errorMessage.value = getApiErrorMessage(error)
   }
@@ -70,7 +71,7 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
     <template #footer>
       Tu as déjà un compte ?
       <ULink
-        to="/connexion"
+        :to="{ path: '/connexion', query: route.query }"
         class="font-semibold text-secondary"
       >
         Se connecter

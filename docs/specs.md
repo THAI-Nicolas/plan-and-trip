@@ -291,7 +291,8 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Navigation selon la connexion**
 - Toute page est protégée par défaut. Seules les pages marquées « public » ci-dessus sont ouvertes aux visiteurs.
-- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée.
+- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée (paramètre `retour` de l'adresse, limité aux pages du site).
+- Un utilisateur connecté qui ouvre `/connexion` ou `/inscription` est envoyé sur ses voyages.
 - Un utilisateur connecté qui ouvre `/` voit un bouton « Mes voyages » à la place de « Se connecter » et « Créer un compte ». Pas de redirection automatique.
 
 ## Contenu des écrans

@@ -4,6 +4,7 @@ import { loginSchema } from '#shared/schemas/auth'
 import type { LoginInput } from '#shared/types/auth'
 
 const { login } = useAuth()
+const route = useRoute()
 const errorMessage = ref('')
 
 const fields: AuthFormField[] = [
@@ -28,7 +29,7 @@ async function onSubmit(event: FormSubmitEvent<LoginInput>) {
   errorMessage.value = ''
   try {
     await login(event.data)
-    await navigateTo('/voyages')
+    await navigateTo(getReturnPath(route.query.retour))
   } catch (error) {
     errorMessage.value = getApiErrorMessage(error)
   }
@@ -65,7 +66,7 @@ async function onSubmit(event: FormSubmitEvent<LoginInput>) {
     <template #footer>
       Pas encore de compte ?
       <ULink
-        to="/inscription"
+        :to="{ path: '/inscription', query: route.query }"
         class="font-semibold text-secondary"
       >
         Créer un compte
