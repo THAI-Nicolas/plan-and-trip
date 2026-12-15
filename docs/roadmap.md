@@ -1,0 +1,130 @@
+# Roadmap
+
+> Rendu : **7 janvier 2027**. Chaque phase doit laisser l'app utilisable avant de passer à la suivante.
+> Les bonus (phase 6) et le OnePage (phase 7) passent en dernier.
+> Cocher les cases au fil de l'eau. Une branche + PR par phase (ou par gros module).
+
+## Phase 0 — Initialisation
+
+- [ ] Repo GitHub, `main` protégée, `.gitignore`, `.env.example`, README minimal
+- [ ] Projet Nuxt 4 + `@nuxt/ui` + `@nuxt/eslint` + TypeScript
+- [ ] `docs/` : `specs.md`, `roadmap.md`, `sae-501.pdf`, `CLAUDE.md` à la racine
+- [x] **`docs/mcd.md`** (MCD) — à faire **avant** la première migration
+- [ ] Vérifier la version de PostgreSQL (15 minimum) en local et sur le VPS
+- [ ] Connexion PostgreSQL (`server/utils/db.ts`, pilote `postgres`)
+- [x] `server/db/migrations/001_init.sql` (écrit et testé sur PostgreSQL 16)
+- [ ] Script de migration (`scripts/migrate.mjs`, table `schema_migrations`, chaque fichier dans une transaction)
+- [ ] Script de seed (`scripts/seed.mjs`) avec compte Gratuit et compte Pro de démo
+- [ ] Layouts `default` et `public`, thème Nuxt UI aux couleurs de la charte (`#16324F`, `#176E70`), Plus Jakarta Sans
+
+## Phase 1 — Socle
+
+- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth`
+- [ ] Page « Mot de passe oublié » (Bientôt disponible)
+- [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
+- [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
+- [ ] Mes voyages : liste, création, modification, suppression
+- [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
+- [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
+- [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
+- [ ] Activités : CRUD, catégories
+- [ ] Todos privés
+- [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
+
+## Phase 2 — Collaboratif
+
+- [ ] `shared/utils/permissions.ts` + `server/utils/access.ts` (matrice des rôles)
+- [ ] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
+- [ ] Gestion des membres : promotion, rétrogradation, exclusion
+- [ ] Quitter le voyage, transfert de propriété manuel et automatique
+- [ ] Messages (fil, suppression, rafraîchissement 30 s)
+- [ ] Todos partagés (visibilité private/shared)
+- [ ] Verrouillage optimiste (`version`) + toast de conflit
+
+## Phase 3 — Budget
+
+- [ ] Dépenses personnelles : CRUD, catégories et sous-catégories, montants en centimes
+- [ ] Équipement : dépenses à cocher, filtres
+- [ ] Plafond et barre de progression
+- [ ] Dépenses partagées : création, répartition égale, visibilité payeur/participants
+- [ ] Intégration de mes parts dans mon budget perso
+- [ ] Vue Équilibre (soldes + dettes simplifiées)
+
+## Phase 4 — Carte
+
+- [ ] Carte Leaflet côté client, tuiles OSM, attribution
+- [ ] Pins numérotés des étapes, lignes entre étapes consécutives
+- [ ] Bascule Liste/Carte (mobile), côte à côte (ordinateur)
+
+## Phase 5 — Copie, freemium et compte
+
+- [ ] Copie figée avec options à cocher, `source_trip_id`
+- [ ] `shared/utils/plans.ts` + `server/utils/entitlements.ts` : limites voyages et membres
+- [ ] Messages et bandeaux « limite atteinte », compteurs
+- [ ] Écran `/app/premium` + tunnel de paiement simulé + retour en Gratuit
+- [ ] Export JSON des données
+- [ ] Suppression de compte (transferts, suppression des données privées, anonymisation)
+
+## Phase 6 — Temps réel (bonus, Pro)
+
+- [ ] WebSocket Nitro + configuration Nginx (upgrade)
+- [ ] Consentement de partage de position par voyage
+- [ ] Envoi de la position quand l'app est ouverte, dernière position connue + « vu il y a… »
+- [ ] Statuts manuels « je pars / je suis arrivé »
+- [ ] Couleurs des pins selon les statuts
+- [ ] Purge des positions en fin de voyage
+
+## Phase 7 — OnePage
+
+- [ ] Landing `/` prérendue (layout `public`), animations GSAP (plugin `.client`)
+- [ ] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
+- [ ] Logo final (symbole + wordmark) et son animation appliqués
+
+## Finalisation
+
+- [ ] Relecture responsive de tous les écrans (mobile / tablette / ordinateur)
+- [ ] Vérification des contrôles d'accès (essayer d'accéder aux données d'un autre compte)
+- [ ] `docs/mcd.md` à jour avec les migrations
+- [ ] README : installation, variables d'environnement, identifiants de démo
+- [ ] Déploiement final + identifiants du compte Pro transmis au professeur
+
+---
+
+## Décisions
+
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-12-14 | Nuxt 4 (4.6.x), Nuxt UI (inclut Tailwind), PostgreSQL, Leaflet | Choix initial de la stack |
+| 2026-12-14 | Pas d'ORM : pilote `postgres` + migrations SQL maison | Montrer la maîtrise du SQL, rester léger |
+| 2026-12-14 | Zod partagé front/back ; pas de Pinia (composables + `useState`) | Une seule validation ; état surtout serveur |
+| 2026-12-14 | Pas de Docker, npm, pas de tests automatisés | Non attendus, outils non maîtrisés |
+| 2026-12-14 | Backend = routes Nitro dans le même projet | Suffisant pour l'évaluation backend |
+| 2026-12-14 | OnePage dans le même repo Nuxt, réalisé en dernier | Un seul build, pas de CORS ni de cookies inter-domaines |
+| 2026-12-14 | Géocodage Photon (OSM) via route serveur avec cache ; tuiles OSM | Gratuit, sans clé, adapté à l'autocomplétion |
+| 2026-12-14 | Copie figée, sans aucune synchronisation, options à cocher | Simplicité, non demandé |
+| 2026-12-14 | Euro uniquement ; montants en centimes | Éviter taux de change et erreurs d'arrondi |
+| 2026-12-14 | Dépenses partagées : répartition égale, visibles par les concernés, pas de remboursement en V1 | Version minimale |
+| 2026-12-14 | Une seule entité « dépense » (équipement = dépenses à cocher) | Moins de code, conforme au cahier des charges |
+| 2026-12-14 | Rôles propriétaire / éditeur / lecteur ; matrice dans `specs.md` §3.1 | — |
+| 2026-12-14 | Invitations par lien ou code, rôle porté par le lien, expiration 7 j, compte obligatoire | Pas d'envoi d'e-mail |
+| 2026-12-14 | Transfert auto : plus ancien éditeur, sinon plus ancien lecteur, sinon suppression | Comportement type Discord |
+| 2026-12-14 | Verrouillage optimiste (`version`) + toasts | Éditions concurrentes |
+| 2026-12-14 | Freemium : Gratuit 3 voyages / 5 membres / pas de temps réel ; plan du propriétaire ; paiement simulé | Modèle économique demandé, aucun paiement réel |
+| 2026-12-14 | Temps réel : position seulement app ouverte + statuts manuels | Le web ne suit pas en arrière-plan |
+| 2026-12-14 | Mot de passe oublié affiché mais non fonctionnel ; export JSON + suppression de compte par anonymisation | RGPD sans service d'e-mail |
+| 2026-12-14 | Mode sombre désactivé, pas d'i18n, messages sans WebSocket (rafraîchissement 30 s) | Hors priorités |
+| 2026-12-14 | Branche + PR pour les grosses fonctionnalités, merge commit, Conventional Commits en français | Commits séparés évalués |
+| 2026-12-14 | Upload d'avatar dès la V1, seul upload de l'app, stocké sur le VPS hors repo | Demandé dès le début |
+| 2026-12-14 | Éditeurs : modifient tous les todos partagés, suppriment les messages des lecteurs | Précision de la matrice des rôles |
+| 2026-12-14 | Prix fictifs : Pro 4,99 €/mois ou 49,90 €/an | Cohérence de l'écran Pro et de la landing |
+| 2026-12-14 | Règles de rédaction anti « texte IA » + tutoiement (`specs.md`) | Textes courts et naturels |
+| 2026-12-14 | Hébergement commun sur l'étape : hors V1 ; barre d'onglets en bas sur mobile | — |
+| 2026-12-14 | Navigation en 3 niveaux, 4 onglets fixes par voyage (Groupe visible même en solo), paramètres derrière ⚙️ | Même structure ordinateur et mobile |
+| 2026-12-14 | Nuxt UI au maximum ; tous les formulaires dans un `USlideover` | Cohérence, moins de composants maison |
+| 2026-12-14 | Nom : **plan&trip** (minuscules) ; nom technique `planandtrip` | Potentiel graphique et motion de l'esperluette ; le `&` est interdit dans les domaines et noms de fichiers |
+| 2026-12-14 | Charte : fond `#FFFFFF`, principale `#16324F`, accent `#176E70`, police Plus Jakarta Sans | Validée sur les maquettes de connexion et d'inscription |
+| 2026-12-14 | Logo provisoire : wordmark Plus Jakarta Sans Bold, esperluette en accent ; symbole en recherche | Le logo final pourra s'ajouter sans changer la charte |
+| 2026-12-14 | Accent sur fond foncé : `#34AFB2` (même teinte que `#176E70`, plus claire) | `#176E70` sur bleu marine n'atteint que 2,2:1 de contraste |
+| 2026-12-14 | MCD Merise validé (`docs/mcd.md`) : propriétaire = rôle de membre, identifiants `uuid`, valeurs fermées en `text` + CHECK, colonne `currency` dès la V1 | Évolutions futures sans modifier de colonne existante |
+| 2026-12-14 | PostgreSQL 15 minimum ; `session_version` pour invalider les sessions | Clé étrangère composite partielle ; déconnexion après suppression ou changement de mot de passe |
+| 2026-12-14 | Liens d'un membre révoqués quand il part, est exclu ou rétrogradé ; suppression d'étape en cascade sur transports et activités ; dates d'étape facultatives | Cas limites relevés par le MCD |
