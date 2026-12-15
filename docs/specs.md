@@ -11,7 +11,7 @@
 
 - Inscription obligatoire pour utiliser l'app (e-mail + mot de passe + nom affiché).
 - **Règles de saisie** : nom affiché de 2 à 50 caractères. Mot de passe de 12 à 128 caractères, tous acceptés, aucun imposé. Un seul champ avec un bouton pour afficher la saisie, pas de confirmation. La règle de longueur est affichée avant la saisie.
-- **Tentatives de connexion** : blocage temporaire après plusieurs échecs.
+- **Limite de tentatives** : blocage temporaire après plusieurs échecs de connexion, et nombre d'inscriptions limité sur une même période (contre les robots).
 - Connexion / déconnexion. Session par cookie (`nuxt-auth-utils`).
 - **Mot de passe oublié** : lien visible, mène à une page « Bientôt disponible ». Aucun envoi d'e-mail en V1.
 - **Profil** : nom affiché, e-mail, mot de passe (modification), biographie, **préférences de voyage** (destinations préférées, transport préféré, style de voyage). Les préférences sont **informatives** (affichées sur le profil), elles ne pilotent aucune logique.

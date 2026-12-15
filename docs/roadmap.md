@@ -22,6 +22,7 @@
 ## Phase 1 — Socle
 
 - [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
+- [ ] Limite de tentatives de connexion et d'inscription
 - [ ] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
@@ -135,3 +136,5 @@
 | 2026-12-15 | Pas de préfixe `/app` : `/voyages`, `/profil`, `/premium`. Pages protégées par défaut, liste des pages publiques | URL plus claires ; une page oubliée reste protégée |
 | 2026-12-15 | Phase 0 en deux branches : `feat/init` (configuration et interface), puis `feat/database` (schéma, seed, README) | PR ciblées, plus faciles à relire |
 | 2026-12-15 | Mot de passe : 12 caractères minimum, sans caractère imposé ni champ de confirmation ; tentatives de connexion limitées | La longueur protège mieux que la complexité, formulaire plus court |
+| 2026-12-15 | Limite de tentatives sur la connexion **et** l'inscription | Protéger les mots de passe, éviter les créations de comptes en masse |
+| 2026-12-15 | Tests de régression en local dans `tests/`, ignorés par Git, avec l'outil intégré à Node | Éviter les régressions sans ajouter de dépendance ni alourdir le repo |

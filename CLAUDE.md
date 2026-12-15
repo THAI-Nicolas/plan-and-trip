@@ -27,14 +27,14 @@ Ne pas dupliquer leur contenu ici. En cas de contradiction, `docs/specs.md` fait
 - **Nuxt UI** (module `@nuxt/ui`) — il **inclut Tailwind CSS** : ne pas installer Tailwind séparément. Mode sombre **désactivé** en V1 (`ui: { colorMode: false }`).
 - **PostgreSQL 15 minimum** via le pilote **`postgres`** (porsager), **sans ORM**. Requêtes SQL écrites à la main en template literals.
 - **Migrations** : fichiers SQL numérotés + script maison (voir Commandes).
-- **Zod** : un seul schéma par entité, partagé entre formulaires (`UForm`) et routes API (`readValidatedBody`).
+- **Zod** : un seul schéma par entité, partagé entre formulaires (`UForm`) et routes API (`readValidBody`, dans `server/utils/validation.ts`).
 - **Auth** : `nuxt-auth-utils` (session cookie scellée, `hashPassword` / `verifyPassword`).
 - **État** : composables + `useState` + `useFetch`. **Pas de Pinia.**
 - **Carte** : Leaflet (`@nuxtjs/leaflet`), tuiles OpenStreetMap, géocodage **Photon** (komoot) via une route serveur.
 - **Temps réel** (bonus, phase 6) : WebSocket Nitro (`defineWebSocketHandler`, option `nitro.experimental.websocket` — vérifier dans la doc de la version installée).
 - **Glisser-déposer** : `vue-draggable-plus`.
 - **Dates** : `Intl` natif, pas de librairie de dates. Fuseau d'une étape déduit des coordonnées (`@photostructure/tz-lookup`, côté serveur).
-- **Gestionnaire de paquets** : **npm**. **Pas de Docker.** Pas de tests automatisés attendus.
+- **Gestionnaire de paquets** : **npm**. **Pas de Docker.** Tests de régression en local uniquement (voir « Tests »).
 - **Hébergement** : VPS perso — Node + PM2 + Nginx (HTTPS obligatoire : géolocalisation et WebSocket) + PostgreSQL.
 
 ## Commandes
@@ -93,6 +93,14 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 - Erreurs via `createError({ statusCode, message })`, message en français lisible par l'utilisateur.
 - SQL : toujours via le template `sql\`…\`` (paramétré), jamais de concaténation de chaînes. Tables et colonnes en `snake_case`, au pluriel pour les tables. Le pilote convertit les colonnes en `camelCase` dans le code (`created_at` devient `createdAt`).
 - Toute modification de schéma = **nouvelle migration** (ne jamais modifier une migration déjà appliquée) + mise à jour de `docs/mcd.md`.
+
+## Tests
+
+- Dossier `tests/`, **ignoré par Git : ne jamais le commiter** ni le mentionner dans un commit. Outil intégré à Node (`node:test`), aucune dépendance.
+- Lancer : `node tests/run.mjs` (fait le build, puis teste l'application sur une base temporaire, supprimée à la fin). Ne jamais tester sur la base `planandtrip`.
+- En écrire quand c'est utile : routes API, droits d'accès, calculs (budget, répartition), règles de la base. Pas pour l'affichage.
+- Un bug corrigé = un test qui l'aurait détecté.
+- Lancer tous les tests avant de proposer un commit qui touche `server/`, `shared/` ou `scripts/`.
 
 ## Invariants critiques (ne jamais enfreindre)
 

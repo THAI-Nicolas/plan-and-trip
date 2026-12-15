@@ -13,7 +13,10 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     // Remplacé par NUXT_DATABASE_URL
-    databaseUrl: ''
+    databaseUrl: '',
+    session: {
+      maxAge: 60 * 60 * 24 * 30 // 30 jours
+    }
   },
   compatibilityDate: '2026-12-15',
   eslint: {
