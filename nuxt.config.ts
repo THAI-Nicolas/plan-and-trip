@@ -19,6 +19,14 @@ export default defineNuxtConfig({
     }
   },
   compatibilityDate: '2026-12-15',
+  hooks: {
+    // Par défaut, Nuxt précharge toutes les images importées, même celles qui ne s'affichent pas
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image') file.prefetch = false
+      }
+    }
+  },
   eslint: {
     config: {
       stylistic: {
