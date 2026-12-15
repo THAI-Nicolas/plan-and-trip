@@ -14,9 +14,11 @@
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.mjs"
   },
   "dependencies": {
+    "@adonisjs/hash": "^9.1.1",
     "@nuxt/ui": "^4.13.2",
     "nuxt": "^4.7.1",
     "postgres": "^4.3.0",
