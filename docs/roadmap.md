@@ -6,24 +6,27 @@
 
 ## Phase 0 — Initialisation
 
-- [ ] Repo GitHub, `main` protégée, `.gitignore`, `.env.example`, README minimal
-- [ ] Projet Nuxt 4 + `@nuxt/ui` + `@nuxt/eslint` + TypeScript
-- [ ] `docs/` : `specs.md`, `roadmap.md`, `sae-501.pdf`, `CLAUDE.md` à la racine
+- [x] Repo GitHub, `.gitignore`, `.env.example`
+- [ ] README minimal
+- [x] Projet Nuxt 4 + `@nuxt/ui` + `@nuxt/eslint` + TypeScript
+- [x] `docs/` : `specs.md`, `roadmap.md`, `sae-501.pdf`, `CLAUDE.md` à la racine
 - [x] **`docs/mcd.md`** (MCD) — à faire **avant** la première migration
-- [ ] Vérifier la version de PostgreSQL (15 minimum) en local et sur le VPS
-- [ ] Connexion PostgreSQL (`server/utils/db.ts`, pilote `postgres`)
-- [x] `server/db/migrations/001_init.sql` (écrit et testé sur PostgreSQL 16)
-- [ ] Script de migration (`scripts/migrate.mjs`, table `schema_migrations`, chaque fichier dans une transaction)
+- [x] Vérifier la version de PostgreSQL (15 minimum) en local : 18.7
+- [ ] Vérifier la version de PostgreSQL sur le VPS (18 de préférence)
+- [x] Connexion PostgreSQL (`server/utils/db.ts`, pilote `postgres`)
+- [ ] `server/db/migrations/001_init.sql` (à réécrire depuis le MCD)
+- [x] Script de migration (`scripts/migrate.mjs`, table `schema_migrations`, chaque fichier dans une transaction)
 - [ ] Script de seed (`scripts/seed.mjs`) avec compte Gratuit et compte Pro de démo
-- [ ] Layouts `default` et `public`, thème Nuxt UI aux couleurs de la charte (`#16324F`, `#176E70`), Plus Jakarta Sans
+- [x] Layouts `default` et `public`, thème Nuxt UI aux couleurs de la charte (`#16324F`, `#176E70`), Plus Jakarta Sans
 
 ## Phase 1 — Socle
 
-- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth`
+- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
 - [ ] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
+- [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
@@ -61,7 +64,7 @@
 - [ ] Copie figée avec options à cocher, `source_trip_id`
 - [ ] `shared/utils/plans.ts` + `server/utils/entitlements.ts` : limites voyages et membres
 - [ ] Messages et bandeaux « limite atteinte », compteurs
-- [ ] Écran `/app/premium` + tunnel de paiement simulé + retour en Gratuit
+- [ ] Écran `/premium` + tunnel de paiement simulé + retour en Gratuit
 - [ ] Export JSON des données
 - [ ] Suppression de compte (transferts, suppression des données privées, anonymisation)
 
@@ -128,3 +131,6 @@
 | 2026-12-14 | MCD Merise validé (`docs/mcd.md`) : propriétaire = rôle de membre, identifiants `uuid`, valeurs fermées en `text` + CHECK, colonne `currency` dès la V1 | Évolutions futures sans modifier de colonne existante |
 | 2026-12-14 | PostgreSQL 15 minimum ; `session_version` pour invalider les sessions | Clé étrangère composite partielle ; déconnexion après suppression ou changement de mot de passe |
 | 2026-12-14 | Liens d'un membre révoqués quand il part, est exclu ou rétrogradé ; suppression d'étape en cascade sur transports et activités ; dates d'étape facultatives | Cas limites relevés par le MCD |
+| 2026-12-15 | Image de couverture d'un voyage choisie dans une galerie fournie avec l'app | Cartes illustrées sans gérer d'upload supplémentaire |
+| 2026-12-15 | Pas de préfixe `/app` : `/voyages`, `/profil`, `/premium`. Pages protégées par défaut, liste des pages publiques | URL plus claires ; une page oubliée reste protégée |
+| 2026-12-15 | Phase 0 en deux branches : `feat/init` (configuration et interface), puis `feat/database` (schéma, seed, README) | PR ciblées, plus faciles à relire |

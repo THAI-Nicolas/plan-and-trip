@@ -54,11 +54,11 @@ Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité)
 
 ```
 app/
-  pages/            # / (landing), /connexion, /inscription, /app/**
+  pages/            # / (landing), /connexion, /inscription, /voyages/**, /profil, /premium
   layouts/          # default (app), public (landing + auth)
   components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, ui/
   composables/      # useTrip, useBudget, useRealtime… (logique côté client)
-  middleware/       # auth.ts (protège /app/**)
+  middleware/       # auth.global.ts (toute page est protégée, sauf la liste des pages publiques)
   assets/css/main.css   # @import "tailwindcss"; @import "@nuxt/ui";
 server/
   api/              # routes REST Nitro, une par fichier : trips/[id].patch.ts
@@ -82,7 +82,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 **Front**
 - Composants découpés par domaine, nommés en PascalCase et préfixés par leur domaine (`BudgetExpenseList.vue`). Une page assemble des composants, elle ne contient pas de logique métier.
 - **Nuxt UI au maximum** pour toute l'interface : navigation, onglets, menus, formulaires, modales, toasts, cartes, avatars, badges… Avant de créer un composant, vérifier qu'il n'existe pas dans Nuxt UI. Un composant maison n'est créé que si rien d'équivalent n'existe, et il est alors construit à partir de composants Nuxt UI. Personnalisation via le thème (`app.config.ts`) et la prop `ui`, pas en réécrivant le composant.
-- Style via classes Tailwind ; pas de CSS global sauf variables de thème.
+- Style via classes Tailwind ; pas de CSS global sauf variables de thème et styles par défaut des titres (`h1` à `h3`).
 - Accès aux données : `useFetch` / `$fetch` dans des composables, jamais d'appel API éparpillé dans les templates.
 - Leaflet uniquement côté client : composants `*.client.vue` ou `<ClientOnly>`.
 - Responsive mobile-first.
@@ -91,7 +91,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 **Back**
 - Chaque route : 1) `requireUser` (utilitaire unique : session valide, `session_version` identique en base, compte non supprimé), 2) contrôle d'accès via `server/utils/access.ts`, 3) validation Zod, 4) SQL, 5) réponse.
 - Erreurs via `createError({ statusCode, message })`, message en français lisible par l'utilisateur.
-- SQL : toujours via le template `sql\`…\`` (paramétré), jamais de concaténation de chaînes. Tables et colonnes en `snake_case`, au pluriel pour les tables.
+- SQL : toujours via le template `sql\`…\`` (paramétré), jamais de concaténation de chaînes. Tables et colonnes en `snake_case`, au pluriel pour les tables. Le pilote convertit les colonnes en `camelCase` dans le code (`created_at` devient `createdAt`).
 - Toute modification de schéma = **nouvelle migration** (ne jamais modifier une migration déjà appliquée) + mise à jour de `docs/mcd.md`.
 
 ## Invariants critiques (ne jamais enfreindre)
@@ -156,4 +156,14 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 | Accent sur fond foncé (logo et liens sur bleu marine, icône d'app) | `#34AFB2` vert lagune clair | nuance claire de `secondary` |
 
   Les gammes de nuances (50 à 950) se déclarent dans `app/assets/css/main.css` (`@theme`), la correspondance dans `app.config.ts`. Erreurs : un rouge franc distinct de l'accent (`error`). Contrastes : `#176E70` sur blanc ≈ 6:1 ; `#34AFB2` sur `#16324F` ≈ 4,9:1 (conformes AA). Ne jamais mettre `#176E70` sur fond bleu marine (≈ 2,2:1).
+- **Titres** (réglés dans `main.css`, espacement des lettres de -1 %, 0 pour les autres textes) : un seul `h1` par page.
+
+| Niveau | Usage | Mobile | À partir de 640 px |
+|---|---|---|---|
+| `h1` | titre de la page | 30 px | 36 px |
+| `h2` | section | 20 px | 24 px |
+| `h3` | carte, étape | 18 px | 18 px |
+
+  Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
+- **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire. Largeur et marges de page : `UContainer`. Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
 - **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, bleu marine, avec l'esperluette en vert lagune. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette verte.

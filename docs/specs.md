@@ -27,7 +27,8 @@
 
 ## 2. Voyages
 
-- Un voyage a : nom, description (facultative), propriétaire, membres, plan applicable (celui du propriétaire).
+- Un voyage a : nom, description (facultative), image de couverture, propriétaire, membres, plan applicable (celui du propriétaire).
+- **Image de couverture** : choisie dans une petite galerie d'images fournie avec l'app, avec une image par défaut. Aucun upload. Une copie garde la couverture d'origine. Modifiable par le propriétaire et les éditeurs, comme le nom.
 - Un voyage est **solo** tant qu'il n'a qu'un membre ; il devient **de groupe** dès qu'un deuxième membre rejoint. Pas de distinction à la création.
 - Les **dates du voyage** sont déduites des étapes (première arrivée → dernier départ), pas saisies à part.
 - Seul le propriétaire peut **supprimer** le voyage (confirmation obligatoire). La suppression vaut pour tous les membres.
@@ -41,7 +42,7 @@ Trois rôles : **propriétaire** (un seul par voyage), **éditeur**, **lecteur**
 | Action | Propriétaire | Éditeur | Lecteur |
 |---|:-:|:-:|:-:|
 | Voir le voyage (itinéraire, carte, membres, messages, todos partagés) | ✅ | ✅ | ✅ |
-| Modifier le voyage (nom, description) | ✅ | ✅ | ❌ |
+| Modifier le voyage (nom, description, couverture) | ✅ | ✅ | ❌ |
 | Créer / modifier / supprimer / réordonner étapes, transports, activités | ✅ | ✅ | ❌ |
 | Créer un lien d'invitation (rôle éditeur ou lecteur) | ✅ | ✅ | ❌ |
 | Révoquer un lien d'invitation | ✅ (tous) | ✅ (les siens) | ❌ |
@@ -164,7 +165,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 
 ### 8.2 Passage Pro (simulé)
 
-- Écran `/app/premium` : comparatif des plans, bouton « Passer Pro ».
+- Écran `/premium` : comparatif des plans, bouton « Passer Pro ».
 - **Prix affichés (fictifs)** : Gratuit 0 €. Pro **4,99 € par mois** ou **49,90 € par an** (2 mois offerts).
 - Tunnel : choix mensuel ou annuel, récapitulatif, bouton « Confirmer le paiement (simulé) ». Le plan passe à Pro en base.
 - Bandeau visible « Mode démo. Aucun paiement réel n'est effectué. » Aucune intégration Stripe ou autre.
@@ -173,7 +174,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 
 ### 8.3 Limites atteintes
 
-- Création d'un 4ᵉ voyage, copie, ou invitation au-delà de 5 membres : action **bloquée** avec message et lien vers `/app/premium`.
+- Création d'un 4ᵉ voyage, copie, ou invitation au-delà de 5 membres : action **bloquée** avec message et lien vers `/premium`.
 - Passage en Gratuit ou transfert vers un propriétaire Gratuit qui dépasse les limites : **rien n'est supprimé**, les ajouts concernés sont bloqués, un bandeau « limite atteinte » s'affiche.
 - Indicateurs visibles : « 2/3 voyages », « 4/5 membres ».
 
@@ -277,18 +278,23 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/connexion`, `/inscription` | Formulaires | public |
 | `/mot-de-passe-oublie` | « Bientôt disponible » | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
-| `/app` | **Mes voyages** | connecté |
-| `/app/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
-| `/app/voyages/[id]/budget` | Onglet Budget | membre |
-| `/app/voyages/[id]/notes` | Onglet Notes | membre |
-| `/app/voyages/[id]/groupe` | Onglet Groupe | membre |
-| `/app/voyages/[id]/parametres` | Paramètres du voyage | membre (actions selon rôle) |
-| `/app/profil` | Profil, préférences, plan, export, suppression | connecté |
-| `/app/premium` | Plans + tunnel de paiement simulé | connecté |
+| `/voyages` | **Mes voyages** | connecté |
+| `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
+| `/voyages/[id]/budget` | Onglet Budget | membre |
+| `/voyages/[id]/notes` | Onglet Notes | membre |
+| `/voyages/[id]/groupe` | Onglet Groupe | membre |
+| `/voyages/[id]/parametres` | Paramètres du voyage | membre (actions selon rôle) |
+| `/profil` | Profil, préférences, plan, export, suppression | connecté |
+| `/premium` | Plans + tunnel de paiement simulé | connecté |
+
+**Navigation selon la connexion**
+- Toute page est protégée par défaut. Seules les pages marquées « public » ci-dessus sont ouvertes aux visiteurs.
+- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée.
+- Un utilisateur connecté qui ouvre `/` voit un bouton « Mes voyages » à la place de « Se connecter » et « Créer un compte ». Pas de redirection automatique.
 
 ## Contenu des écrans
 
-**Mes voyages** — cartes de voyage (nom, dates, nombre de membres, mon rôle) ; bouton « Nouveau voyage » (slideover : nom + description) ; « Rejoindre avec un code » ; compteur « x/3 voyages » en gratuit.
+**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle) ; bouton « Nouveau voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages » en gratuit.
 
 **Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 
@@ -301,7 +307,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Groupe** (en solo : état vide avec bouton d'invitation) — fil de messages ; liste des membres (rôle, actions selon la matrice) ; liens d'invitation (créer, copier, révoquer, voir l'expiration) ; compteur « x/5 membres » en gratuit.
 
-**Paramètres du voyage** — nom et description ; copier le voyage (cases à cocher) ; transférer la propriété ; quitter ; supprimer ; consentement de partage de position (Pro).
+**Paramètres du voyage** — nom, description et couverture ; copier le voyage (cases à cocher) ; transférer la propriété ; quitter ; supprimer ; consentement de partage de position (Pro).
 
 ---
 

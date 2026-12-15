@@ -1,0 +1,27 @@
+export default defineNuxtConfig({
+  modules: ['@nuxt/eslint', '@nuxt/ui'],
+  devtools: { enabled: true },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+    }
+  },
+  css: ['~/assets/css/main.css'],
+  ui: {
+    colorMode: false
+  },
+  runtimeConfig: {
+    // Remplacé par NUXT_DATABASE_URL
+    databaseUrl: ''
+  },
+  compatibilityDate: '2026-12-15',
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  }
+})
