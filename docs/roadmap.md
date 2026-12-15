@@ -14,7 +14,7 @@
 - [x] Vérifier la version de PostgreSQL (15 minimum) en local : 18.7
 - [ ] Vérifier la version de PostgreSQL sur le VPS (18 de préférence)
 - [x] Connexion PostgreSQL (`server/utils/db.ts`, pilote `postgres`)
-- [ ] `server/db/migrations/001_init.sql` (à réécrire depuis le MCD)
+- [x] `server/db/migrations/001_init.sql` (testé sur PostgreSQL 18)
 - [x] Script de migration (`scripts/migrate.mjs`, table `schema_migrations`, chaque fichier dans une transaction)
 - [ ] Script de seed (`scripts/seed.mjs`) avec compte Gratuit et compte Pro de démo
 - [x] Layouts `default` et `public`, thème Nuxt UI aux couleurs de la charte (`#16324F`, `#176E70`), Plus Jakarta Sans
