@@ -1,5 +1,5 @@
 import postgres from 'postgres'
-import type { RegisterInput } from '#shared/types/auth'
+import type { LoginInput, RegisterInput } from '#shared/types/auth'
 
 const UNIQUE_VIOLATION = '23505'
 
@@ -22,4 +22,25 @@ export async function createUser({ displayName, email, password }: RegisterInput
     }
     throw error
   }
+}
+
+export async function authenticateUser({ email, password }: LoginInput) {
+  const [user] = await sql<{ id: string, sessionVersion: number, passwordHash: string }[]>`
+    SELECT id, session_version, password_hash
+    FROM users
+    WHERE lower(email) = ${email} AND deleted_at IS NULL
+  `
+
+  // Sans compte, on hache quand même : le temps de réponse ne révèle pas si l'adresse est inscrite
+  const isValid = user
+    ? await verifyPassword(user.passwordHash, password)
+    : await hashPassword(password).then(() => false)
+
+  if (!user || !isValid) {
+    throw createError({
+      statusCode: 401,
+      message: 'E-mail ou mot de passe incorrect.'
+    })
+  }
+  return { id: user.id, sessionVersion: user.sessionVersion }
 }
