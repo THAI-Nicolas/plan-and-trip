@@ -24,7 +24,7 @@
 - [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
 - [x] Limite de tentatives de connexion et d'inscription
 - [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
-- [ ] Page « Mot de passe oublié » (Bientôt disponible)
+- [x] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression

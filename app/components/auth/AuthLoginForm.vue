@@ -49,7 +49,7 @@ async function onSubmit(event: FormSubmitEvent<LoginInput>) {
   >
     <template #validation>
       <ULink
-        to="/mot-de-passe-oublie"
+        :to="{ path: '/mot-de-passe-oublie', query: route.query }"
         class="inline-block text-sm font-medium text-secondary"
       >
         Mot de passe oublié ?
