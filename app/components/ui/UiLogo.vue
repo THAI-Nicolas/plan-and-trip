@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// inverted : version pour fond foncé (texte blanc, esperluette vert lagune clair)
 const { inverted = false } = defineProps<{ inverted?: boolean }>()
 
 const textClass = computed(() => inverted ? 'fill-white' : 'fill-primary')
