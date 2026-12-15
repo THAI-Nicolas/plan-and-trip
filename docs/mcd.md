@@ -103,7 +103,7 @@ Cardinalités notées `(min,max)` du côté de chaque entité. `(1,1) R` marque 
 **Voyages et membres**
 - **RG05** Un voyage a au moins un membre. Un utilisateur peut être membre de zéro ou plusieurs voyages, et au plus une fois du même voyage à un instant donné. Un membre parti ou exclu peut revenir avec une nouvelle invitation.
 - **RG06** Chaque membre a un seul rôle : propriétaire, éditeur ou lecteur. Un voyage a exactement un propriétaire.
-- **RG07** Le propriétaire peut transférer la propriété à un autre membre ; il devient alors éditeur. S'il quitte le voyage ou supprime son compte, le plus ancien éditeur devient propriétaire, à défaut le plus ancien lecteur. S'il ne reste aucun membre, le voyage est supprimé.
+- **RG07** Le propriétaire peut transférer la propriété à un autre membre. L'ancien propriétaire devient alors éditeur. S'il quitte le voyage ou supprime son compte, le plus ancien éditeur devient propriétaire, à défaut le plus ancien lecteur. S'il ne reste aucun membre, le voyage est supprimé.
 - **RG08** Les dates d'un voyage ne sont pas saisies : elles sont déduites de ses étapes (première arrivée, dernier départ).
 - **RG09** Seul le propriétaire peut supprimer un voyage. La suppression d'un voyage entraîne celle de tout son contenu : membres, invitations, étapes, transports, activités, dépenses, todos et messages.
 - **RG10** Un voyage peut être la copie d'au plus un autre voyage, jamais de lui-même. Un voyage peut être copié plusieurs fois. Si le voyage d'origine est supprimé, la copie est conservée.
