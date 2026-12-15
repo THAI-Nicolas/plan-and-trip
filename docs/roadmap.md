@@ -22,7 +22,7 @@
 ## Phase 1 — Socle
 
 - [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
-- [ ] Limite de tentatives de connexion et d'inscription
+- [x] Limite de tentatives de connexion et d'inscription
 - [ ] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
@@ -34,6 +34,7 @@
 - [ ] Activités : CRUD, catégories
 - [ ] Todos privés
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
+  - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
 
 ## Phase 2 — Collaboratif
 
