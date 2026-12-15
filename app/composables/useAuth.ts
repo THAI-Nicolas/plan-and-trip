@@ -13,5 +13,13 @@ export function useAuth() {
     await refreshSession()
   }
 
-  return { login, register }
+  async function logout() {
+    await $fetch('/api/auth/logout', { method: 'POST' })
+    await refreshSession()
+    await navigateTo('/')
+    // Les données du compte ne doivent pas rester en mémoire pour la personne suivante
+    clearNuxtData()
+  }
+
+  return { login, register, logout }
 }

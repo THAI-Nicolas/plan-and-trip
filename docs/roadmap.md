@@ -21,7 +21,7 @@
 
 ## Phase 1 — Socle
 
-- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
+- [x] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
 - [x] Limite de tentatives de connexion et d'inscription
 - [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
 - [x] Page « Mot de passe oublié » (Bientôt disponible)

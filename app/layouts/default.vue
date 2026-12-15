@@ -21,6 +21,9 @@ const items: NavigationMenuItem[] = [
           class="hidden sm:flex"
         />
       </template>
+      <template #right>
+        <AuthUserMenu />
+      </template>
     </UHeader>
 
     <UMain>
