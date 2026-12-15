@@ -62,4 +62,7 @@
   h3 {
     @apply text-lg font-semibold;
   }
+  a, button {
+    @apply cursor-pointer;
+  }
 }

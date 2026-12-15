@@ -296,6 +296,8 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 ## Contenu des écrans
 
+**Connexion et inscription** (maquettes : `maquettes/connexion.png`, `maquettes/inscription.png`) — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
+
 **Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle) ; bouton « Nouveau voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages » en gratuit.
 
 **Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
