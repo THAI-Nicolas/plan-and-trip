@@ -19,7 +19,7 @@
 
 ## Phase 1 — Socle
 
-- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth`
+- [ ] Inscription, connexion, déconnexion (`nuxt-auth-utils`), middleware `auth` (retour sur la page demandée après connexion, bouton « Mes voyages » sur l'accueil)
 - [ ] Page « Mot de passe oublié » (Bientôt disponible)
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
@@ -62,7 +62,7 @@
 - [ ] Copie figée avec options à cocher, `source_trip_id`
 - [ ] `shared/utils/plans.ts` + `server/utils/entitlements.ts` : limites voyages et membres
 - [ ] Messages et bandeaux « limite atteinte », compteurs
-- [ ] Écran `/app/premium` + tunnel de paiement simulé + retour en Gratuit
+- [ ] Écran `/premium` + tunnel de paiement simulé + retour en Gratuit
 - [ ] Export JSON des données
 - [ ] Suppression de compte (transferts, suppression des données privées, anonymisation)
 
@@ -130,3 +130,4 @@
 | 2026-12-14 | PostgreSQL 15 minimum ; `session_version` pour invalider les sessions | Clé étrangère composite partielle ; déconnexion après suppression ou changement de mot de passe |
 | 2026-12-14 | Liens d'un membre révoqués quand il part, est exclu ou rétrogradé ; suppression d'étape en cascade sur transports et activités ; dates d'étape facultatives | Cas limites relevés par le MCD |
 | 2026-12-15 | Image de couverture d'un voyage choisie dans une galerie fournie avec l'app | Cartes illustrées sans gérer d'upload supplémentaire |
+| 2026-12-15 | Pas de préfixe `/app` : `/voyages`, `/profil`, `/premium`. Pages protégées par défaut, liste des pages publiques | URL plus claires ; une page oubliée reste protégée |

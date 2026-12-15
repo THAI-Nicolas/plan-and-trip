@@ -165,7 +165,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 
 ### 8.2 Passage Pro (simulé)
 
-- Écran `/app/premium` : comparatif des plans, bouton « Passer Pro ».
+- Écran `/premium` : comparatif des plans, bouton « Passer Pro ».
 - **Prix affichés (fictifs)** : Gratuit 0 €. Pro **4,99 € par mois** ou **49,90 € par an** (2 mois offerts).
 - Tunnel : choix mensuel ou annuel, récapitulatif, bouton « Confirmer le paiement (simulé) ». Le plan passe à Pro en base.
 - Bandeau visible « Mode démo. Aucun paiement réel n'est effectué. » Aucune intégration Stripe ou autre.
@@ -174,7 +174,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 
 ### 8.3 Limites atteintes
 
-- Création d'un 4ᵉ voyage, copie, ou invitation au-delà de 5 membres : action **bloquée** avec message et lien vers `/app/premium`.
+- Création d'un 4ᵉ voyage, copie, ou invitation au-delà de 5 membres : action **bloquée** avec message et lien vers `/premium`.
 - Passage en Gratuit ou transfert vers un propriétaire Gratuit qui dépasse les limites : **rien n'est supprimé**, les ajouts concernés sont bloqués, un bandeau « limite atteinte » s'affiche.
 - Indicateurs visibles : « 2/3 voyages », « 4/5 membres ».
 
@@ -278,14 +278,19 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/connexion`, `/inscription` | Formulaires | public |
 | `/mot-de-passe-oublie` | « Bientôt disponible » | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
-| `/app` | **Mes voyages** | connecté |
-| `/app/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
-| `/app/voyages/[id]/budget` | Onglet Budget | membre |
-| `/app/voyages/[id]/notes` | Onglet Notes | membre |
-| `/app/voyages/[id]/groupe` | Onglet Groupe | membre |
-| `/app/voyages/[id]/parametres` | Paramètres du voyage | membre (actions selon rôle) |
-| `/app/profil` | Profil, préférences, plan, export, suppression | connecté |
-| `/app/premium` | Plans + tunnel de paiement simulé | connecté |
+| `/voyages` | **Mes voyages** | connecté |
+| `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
+| `/voyages/[id]/budget` | Onglet Budget | membre |
+| `/voyages/[id]/notes` | Onglet Notes | membre |
+| `/voyages/[id]/groupe` | Onglet Groupe | membre |
+| `/voyages/[id]/parametres` | Paramètres du voyage | membre (actions selon rôle) |
+| `/profil` | Profil, préférences, plan, export, suppression | connecté |
+| `/premium` | Plans + tunnel de paiement simulé | connecté |
+
+**Navigation selon la connexion**
+- Toute page est protégée par défaut. Seules les pages marquées « public » ci-dessus sont ouvertes aux visiteurs.
+- Un visiteur qui ouvre une page protégée passe par la connexion (ou l'inscription), puis revient sur la page demandée.
+- Un utilisateur connecté qui ouvre `/` voit un bouton « Mes voyages » à la place de « Se connecter » et « Créer un compte ». Pas de redirection automatique.
 
 ## Contenu des écrans
 

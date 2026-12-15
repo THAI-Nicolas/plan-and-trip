@@ -54,11 +54,11 @@ Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité)
 
 ```
 app/
-  pages/            # / (landing), /connexion, /inscription, /app/**
+  pages/            # / (landing), /connexion, /inscription, /voyages/**, /profil, /premium
   layouts/          # default (app), public (landing + auth)
   components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, ui/
   composables/      # useTrip, useBudget, useRealtime… (logique côté client)
-  middleware/       # auth.ts (protège /app/**)
+  middleware/       # auth.global.ts (toute page est protégée, sauf la liste des pages publiques)
   assets/css/main.css   # @import "tailwindcss"; @import "@nuxt/ui";
 server/
   api/              # routes REST Nitro, une par fichier : trips/[id].patch.ts

@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { fr } from "@nuxt/ui/locale";
+import { fr } from '@nuxt/ui/locale'
+
+useHead({
+  titleTemplate: title => title ? `${title} | plan&trip` : 'plan&trip'
+})
 </script>
 
 <template>
   <UApp :locale="fr">
-    <main>
-      <h1>plan&amp;trip</h1>
-    </main>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </UApp>
 </template>
