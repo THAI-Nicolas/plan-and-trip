@@ -16,12 +16,6 @@ const transportItems: SelectItem[] = [
   ...TRANSPORT_MODES.map(mode => ({ label: TRANSPORT_LABELS[mode], value: mode }))
 ]
 
-// Le compteur n'apparaît qu'à l'approche de la limite
-const bioHint = computed(() => {
-  const length = state.bio?.length ?? 0
-  return length > BIO_MAX_LENGTH * 0.9 ? `${length}/${BIO_MAX_LENGTH}` : undefined
-})
-
 async function onSubmit(event: FormSubmitEvent<ProfileInput>) {
   try {
     await save(event.data)
@@ -59,7 +53,7 @@ async function onSubmit(event: FormSubmitEvent<ProfileInput>) {
       <UFormField
         name="bio"
         label="Biographie"
-        :hint="bioHint"
+        :hint="getLengthHint(state.bio, BIO_MAX_LENGTH)"
         size="lg"
       >
         <UTextarea
