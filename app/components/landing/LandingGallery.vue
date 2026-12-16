@@ -56,6 +56,7 @@ useGsap(root, (gsap) => {
       <!-- Sans animation et sur écran tactile, les photos se parcourent en balayant -->
       <div
         ref="frame"
+        data-scroller
         class="@container snap-x snap-mandatory scroll-px-6 overflow-x-auto pointer-coarse:[scrollbar-width:none] lg:min-h-0 lg:flex-1 lg:snap-none"
       >
         <ul

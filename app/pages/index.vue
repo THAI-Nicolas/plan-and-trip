@@ -10,5 +10,7 @@ useSmoothScroll()
     <LandingStatement />
     <LandingFeatures />
     <LandingGallery />
+    <LandingPricing />
+    <LandingQuestions />
   </div>
 </template>

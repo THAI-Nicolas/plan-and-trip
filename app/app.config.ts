@@ -66,6 +66,11 @@ export default defineAppConfig({
         { square: true, size: ['md', 'lg', 'xl'], class: 'justify-center pointer-coarse:min-h-11 pointer-coarse:min-w-11' }
       ]
     },
+    tabs: {
+      variants: {
+        size: { md: { trigger: touchHeight } }
+      }
+    },
     avatar: {
       variants: {
         color: { neutral: { fallback: 'font-semibold text-primary' } }

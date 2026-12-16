@@ -10,3 +10,17 @@ export const PLAN_TRIP_LIMITS: Record<Plan, number> = {
   free: 3,
   pro: Infinity
 }
+
+// Membres d'un voyage, propriétaire compris
+export const PLAN_MEMBER_LIMITS: Record<Plan, number> = {
+  free: 5,
+  pro: Infinity
+}
+
+export type BillingPeriod = 'month' | 'year'
+
+// Prix fictifs du plan Pro, en centimes
+export const PRO_PRICES: Record<BillingPeriod, number> = {
+  month: 499,
+  year: 4990
+}
