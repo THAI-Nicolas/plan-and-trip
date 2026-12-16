@@ -11,7 +11,7 @@ if (import.meta.server) {
   <!-- Caché tant que loader.js ne l'affiche pas. Le contenu de la page est déjà dessous. -->
   <div
     aria-hidden="true"
-    class="fixed inset-0 z-90 hidden items-center justify-center bg-primary loading:flex loading:transition-opacity loading:duration-150 loading:starting:opacity-0 leaving:flex leaving:-translate-y-full leaving:transition-transform leaving:duration-700 leaving:ease-in-out [&>svg]:h-8 sm:[&>svg]:h-10"
+    class="fixed inset-0 z-90 hidden items-center justify-center bg-primary loading:flex leaving:flex leaving:-translate-y-full leaving:transition-transform leaving:duration-700 leaving:ease-in-out [&>svg]:h-8 sm:[&>svg]:h-10"
   >
     <UiLogo
       inverted
