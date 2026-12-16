@@ -29,6 +29,22 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
       </NuxtLink>
     </template>
 
+    <nav aria-label="Sections de la page">
+      <ul class="flex gap-6">
+        <li
+          v-for="section in LANDING_SECTIONS"
+          :key="section.to"
+        >
+          <ULink
+            :to="section.to"
+            class="text-sm font-medium text-highlighted underline-offset-4 hover:underline"
+          >
+            {{ section.label }}
+          </ULink>
+        </li>
+      </ul>
+    </nav>
+
     <!-- En haut de page, ces boutons sont déjà dans le premier écran -->
     <template #right>
       <Transition

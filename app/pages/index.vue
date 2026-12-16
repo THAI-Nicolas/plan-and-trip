@@ -8,5 +8,6 @@ useSmoothScroll()
   <div>
     <LandingHero />
     <LandingStatement />
+    <LandingFeatures />
   </div>
 </template>

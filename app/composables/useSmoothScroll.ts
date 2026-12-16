@@ -11,7 +11,7 @@ export function useSmoothScroll() {
     if (!isActive) return
 
     // Une seule horloge pour le défilement et les animations
-    const lenis = new Lenis()
+    const lenis = new Lenis({ anchors: true })
     const update = (time: number) => lenis.raf(time * 1000)
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(update)
