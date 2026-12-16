@@ -3,6 +3,8 @@ import type { RadioGroupItem } from '@nuxt/ui'
 import { TRIP_DESCRIPTION_MAX_LENGTH } from '#shared/schemas/trip'
 import type { TripForm } from '#shared/types/trip'
 
+defineProps<{ autofocus?: boolean }>()
+
 const form = defineModel<TripForm>({ required: true })
 
 const covers = TRIP_COVERS.map(cover => ({ value: cover, label: TRIP_COVER_LABELS[cover] })) satisfies RadioGroupItem[]
@@ -18,7 +20,7 @@ const covers = TRIP_COVERS.map(cover => ({ value: cover, label: TRIP_COVER_LABEL
       <UInput
         v-model="form.name"
         autocomplete="off"
-        autofocus
+        :autofocus="autofocus"
         placeholder="Japon au printemps"
         class="w-full"
       />

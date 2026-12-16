@@ -52,7 +52,10 @@ async function onSubmit(event: FormSubmitEvent<TripInput>) {
         @submit="onSubmit"
         @error="focusFirstError"
       >
-        <TripFormFields v-model="state" />
+        <TripFormFields
+          v-model="state"
+          autofocus
+        />
       </UForm>
     </template>
     <template #footer>
