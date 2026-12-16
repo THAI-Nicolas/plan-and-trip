@@ -5,5 +5,8 @@ useSmoothScroll()
 </script>
 
 <template>
-  <LandingHero />
+  <div>
+    <LandingHero />
+    <LandingStatement />
+  </div>
 </template>
