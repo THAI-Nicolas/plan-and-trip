@@ -1,8 +1,13 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Fenêtre peu haute (petit laptop) : short:pt-8 */
+@custom-variant short (@media (max-height: 45rem));
+
 @theme static {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --text-xs: max(12px, 0.75rem);
 
   /* Bleu marine : #16324F est la nuance 900 */
   --color-navy-50: #F3F7FC;
@@ -36,9 +41,19 @@
   --ui-primary: var(--ui-color-primary-900);
   --ui-secondary: var(--ui-color-secondary-700);
   --ui-text-highlighted: var(--ui-color-primary-900);
+  /* Exemples dans les champs : la nuance 400 par défaut est trop pâle (2,6:1) */
+  --ui-text-dimmed: var(--ui-color-neutral-500);
 
   /* rounded-md (boutons, champs) vaut 1,5 fois cette valeur, soit 10px */
   --ui-radius: calc(0.625rem / 1.5);
+}
+
+@layer base {
+  @media (min-width: 64rem) and (pointer: fine) {
+    html {
+      font-size: clamp(0.875rem, 0.3475rem + 0.5495vw, 1rem);
+    }
+  }
 }
 
 /* Titres par défaut, modifiables au cas par cas avec les classes Tailwind */
@@ -52,7 +67,7 @@
   }
 
   h1 {
-    @apply text-3xl font-bold sm:text-4xl;
+    @apply text-2xl font-bold sm:text-4xl;
   }
 
   h2 {
@@ -60,9 +75,18 @@
   }
 
   h3 {
-    @apply text-lg font-semibold;
+    @apply text-base font-semibold sm:text-lg;
   }
   a, button {
     @apply cursor-pointer;
+  }
+}
+
+/* Sous 16px, l'iPhone zoome quand on touche un champ. Hors de @layer pour passer devant les classes text-sm. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
   }
 }

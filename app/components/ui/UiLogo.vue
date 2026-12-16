@@ -11,8 +11,7 @@ const ampersandClass = computed(() => inverted ? 'fill-secondary-500' : 'fill-se
     viewBox="0 0 247 55"
     role="img"
     aria-label="plan&amp;trip"
-    height="24"
-    class="w-auto"
+    class="h-6 w-auto"
   >
     <g
       data-part="plan"

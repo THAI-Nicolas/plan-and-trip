@@ -25,6 +25,7 @@
 - [x] Limite de tentatives de connexion et d'inscription
 - [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
 - [x] Page « Mot de passe oublié » (Bientôt disponible)
+- [x] Responsive : échelle de l'interface, tailles mobiles, écrans tactiles, contrôle par ESLint
 - [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
@@ -36,6 +37,7 @@
 - [ ] Todos privés
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
+  - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
 
@@ -85,10 +87,13 @@
 - [ ] Landing `/` prérendue (layout `public`), animations GSAP (plugin `.client`)
 - [ ] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
 - [ ] Logo final (symbole + wordmark) et son animation appliqués
+- [ ] Contrôle avec les skills `seo` et `core-web-vitals`
 
 ## Finalisation
 
 - [ ] Relecture responsive de tous les écrans (mobile / tablette / ordinateur)
+- [ ] Cohérence entre tous les écrans (skill `perfect-ux-ui`, audit complet)
+- [ ] Bilan qualité (skill `web-quality-audit`) : accessibilité au clavier, performance, sécurité, référencement
 - [ ] Vérification des contrôles d'accès (essayer d'accéder aux données d'un autre compte)
 - [ ] `docs/mcd.md` à jour avec les migrations
 - [ ] README : installation, variables d'environnement, identifiants de démo
@@ -141,3 +146,6 @@
 | 2026-12-15 | Limite de tentatives sur la connexion **et** l'inscription | Protéger les mots de passe, éviter les créations de comptes en masse |
 | 2026-12-15 | Tests de régression en local dans `tests/`, ignorés par Git, avec l'outil intégré à Node | Éviter les régressions sans ajouter de dépendance ni alourdir le repo |
 | 2026-12-15 | Photo de connexion et d'inscription : plusieurs lieux qui défilent, avec pause possible | Donner envie de voyager sans gêner la saisie ni l'accessibilité |
+| 2026-12-16 | Interface réduite d'un bloc sur les petits écrans d'ordinateur (16 px à 14 px) | Rendu net à 125 % et sur laptop. Contrepartie : les zooms de 110 à 175 % agrandissent moins, 200 % reste efficace |
+| 2026-12-16 | Écrans tactiles : 44 px de haut minimum pour les boutons et les champs, réglé dans le thème | Facile à toucher sur tous les écrans, sans réglage par page |
+| 2026-12-16 | `xl:`, `2xl:`, tailles en pixels et `innerWidth` interdits par ESLint | Garder le responsive correct sur les prochains écrans |

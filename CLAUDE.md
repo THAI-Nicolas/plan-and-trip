@@ -82,10 +82,10 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 **Front**
 - Composants découpés par domaine, nommés en PascalCase et préfixés par leur domaine (`BudgetExpenseList.vue`). Une page assemble des composants, elle ne contient pas de logique métier.
 - **Nuxt UI au maximum** pour toute l'interface : navigation, onglets, menus, formulaires, modales, toasts, cartes, avatars, badges… Avant de créer un composant, vérifier qu'il n'existe pas dans Nuxt UI. Un composant maison n'est créé que si rien d'équivalent n'existe, et il est alors construit à partir de composants Nuxt UI. Personnalisation via le thème (`app.config.ts`) et la prop `ui`, pas en réécrivant le composant.
-- Style via classes Tailwind ; pas de CSS global sauf variables de thème et styles par défaut des titres (`h1` à `h3`).
+- Style via classes Tailwind ; pas de CSS global sauf variables de thème et styles par défaut des titres (`h1` à `h3`), échelle de l'interface et règle des champs tactiles.
 - Accès aux données : `useFetch` / `$fetch` dans des composables, jamais d'appel API éparpillé dans les templates.
 - Leaflet uniquement côté client : composants `*.client.vue` ou `<ClientOnly>`.
-- Responsive mobile-first.
+- Responsive mobile-first : voir la section « Responsive ».
 - **Tout texte affiché** suit les règles de rédaction de `docs/specs.md` (phrases courtes, tutoiement, pas de tiret ni de point médian ni de deux-points pour enchaîner deux idées).
 
 **Back**
@@ -98,9 +98,44 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 
 - Dossier `tests/`, **ignoré par Git : ne jamais le commiter** ni le mentionner dans un commit. Outil intégré à Node (`node:test`), aucune dépendance.
 - Lancer : `node tests/run.mjs` (fait le build, puis teste l'application sur une base temporaire, supprimée à la fin). Ne jamais tester sur la base `planandtrip`.
-- En écrire quand c'est utile : routes API, droits d'accès, calculs (budget, répartition), règles de la base. Pas pour l'affichage.
+- En écrire quand c'est utile : routes API, droits d'accès, calculs (budget, répartition), règles de la base. Pas pour l'affichage, sauf le responsive.
 - Un bug corrigé = un test qui l'aurait détecté.
-- Lancer tous les tests avant de proposer un commit qui touche `server/`, `shared/` ou `scripts/`.
+- `responsive.test.mjs` ouvre chaque page de `app/pages/` à toutes les tailles. Dans `tests/screens.mjs`, déclarer l'adresse réelle des pages à paramètre, les nouvelles pages publiques, et chaque menu, slideover ou modale à ouvrir.
+- Lancer tous les tests avant de proposer un commit qui touche `server/`, `shared/` ou `scripts/`, ou qui ajoute un écran.
+
+## Responsive
+
+Référence : écran de 1920 px à 100 %. Tout est réglé dans le thème (`main.css`, `app.config.ts`) : corriger une taille là, jamais page par page.
+
+| Écran | Comportement |
+|---|---|
+| Mobile (< 640 px) | mise en page et tailles mobiles |
+| Tablette (640 à 1023 px), zoom 200 % | mise en page tablette, taille normale |
+| Tablette tactile en paysage (≥ 1024 px) | mise en page ordinateur, taille normale |
+| Ordinateur avec souris (≥ 1024 px) | tout se réduit d'un bloc : `html` passe de 16 px (≥ 1900 px) à 14 px (≤ 1536 px) |
+
+**Règles** (les trois premières sont contrôlées par ESLint) :
+- Seuils : `sm:` et `lg:`. Jamais `xl:` ni `2xl:`, qui se déclenchent pile aux zooms 150 et 125 %.
+- Tailles en classes Tailwind ou en `rem`. Les pixels sont réservés aux bordures, anneaux et ombres.
+- Jamais de largeur de fenêtre lue en JS (`innerWidth`) : une classe, ou `matchMedia('(min-width: 64rem)')`.
+- Une bibliothèque qui reçoit une taille en nombre (carte, graphique) ignore la réduction : passer par le CSS.
+- Écran tactile : 44 px de haut minimum, déjà réglé pour les tailles `md`, `lg` et `xl`. Les tailles `xs` et `sm` sont réservées aux listes denses.
+- Texte saisi dans un champ : 16 px minimum sur écran tactile, sinon l'iPhone zoome.
+- Fenêtre peu haute (petit laptop) : variante `short:`.
+
+| Cas | Faire |
+|---|---|
+| Grille de cartes (voyages) | `repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`, sans seuil par écran |
+| Composant dans un panneau (étape, dépense) | l'adapter à son conteneur (`@container`), pas à l'écran |
+| Liste et carte | côte à côte dès `lg:`, sinon bascule Liste / Carte |
+| Slideover et modale | le corps défile, le titre et les boutons restent visibles |
+| Barre d'onglets mobile | respecter `env(safe-area-inset-bottom)` |
+| Hauteur plein écran | `dvh`, jamais `vh` |
+| Nom, e-mail ou lien long | `min-w-0` et `truncate`, ou retour à la ligne |
+| Épingle Leaflet | `L.divIcon` avec `iconSize: null`, taille en CSS |
+| Action au survol | toujours visible sur écran tactile (`pointer-coarse:`) |
+
+Un écran est terminé quand il passe `tests/responsive.test.mjs`.
 
 ## Invariants critiques (ne jamais enfreindre)
 
@@ -145,10 +180,42 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 - **Chercher des fichiers UNIQUEMENT dans le dossier de ce projet.** Ne jamais fouiller ni ouvrir de fichiers ailleurs sur le PC (Téléchargements, Documents, autres projets, autres disques…) : tout ce qui est utile est ici. Si un fichier manque, le signaler et demander, sans le chercher ailleurs.
 - Lire `docs/roadmap.md` en début de session ; lire `docs/specs.md` avant toute fonctionnalité.
 - **Ne jamais commiter ni pousser sans demande explicite.** Avant tout développement, proposer un découpage en commits avec leurs messages et attendre la validation (voir « Git et commits »).
+- Utiliser les skills au moment prévu : voir la section « Skills ».
 - Ne pas ajouter de dépendance sans le signaler et justifier.
 - Ne rien coder hors du périmètre de `docs/specs.md` ; en cas de doute, demander.
 - En fin de fonctionnalité : cocher `docs/roadmap.md`. Toute nouvelle décision prise en session : une ligne dans la section « Décisions » de la roadmap.
 - Si une règle de ce fichier semble fausse ou bloquante, le dire plutôt que la contourner.
+
+## Skills — lequel, à quel moment
+
+Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
+
+**Pour chaque écran**
+
+| Moment | Skill | Pour quoi |
+|---|---|---|
+| Avant de créer ou de modifier un écran, un composant ou un texte affiché | `perfect-ux-ui` | Interface sobre, sans marque d'interface générée par IA : tâche de l'écran d'abord, puis sa grille sur chaque élément (`references/regles.md`) |
+| Une fois l'écran codé, avant de rendre la main | `web-design-guidelines` | Relire les fichiers modifiés : focus, formulaires, textes longs, animations, états |
+
+**Quand le sujet se présente**
+
+| Situation | Skill |
+|---|---|
+| Composant interactif que Nuxt UI ne fournit pas tel quel (glisser-déposer, carte, messages en direct) ou problème d'accessibilité | `accessibility` |
+| Sécurité : envoi de fichier, en-têtes HTTP, géolocalisation, configuration Nginx | `best-practices` |
+| Page lente ou lourde : images, polices, carte, cache, requêtes | `performance` |
+| Affichage qui saute, image principale lente, clic qui répond tard | `core-web-vitals` |
+| Pages publiques seulement (landing, titres, descriptions, `robots.txt`) | `seo` |
+
+**Pour un bilan complet** : `web-quality-audit`, avant le rendu ou sur demande. Il couvre les cinq précédents. Les moments prévus sont dans `docs/roadmap.md`.
+
+**Règles communes**
+- `docs/specs.md` et ce fichier priment toujours sur un skill. À ignorer dans `web-design-guidelines` : majuscule à chaque mot, « … » à la fin des exemples de champ, `&` à la place de « et », mode sombre, détection de la langue. À ignorer dans les autres : les exemples React et Next.js.
+- Ne rien installer pour un skill (Playwright, Lighthouse, axe, serveur MCP) sans demander. Les captures se font avec `tests/capture.mjs`.
+- Un audit donne une liste de défauts classés. Corriger ensuite, avec un découpage en commits validé. Dire ce qui a été mesuré et ce qui vient seulement de la lecture du code.
+- Corriger un défaut réel, pas un score.
+- Le chantier en six étapes de `perfect-ux-ui` ne sert qu'à la finalisation ou sur demande.
+- Ces skills sont installés sur le PC du développeur, pas dans le repo. S'il en manque un, le signaler.
 
 ## Identité visuelle
 
@@ -168,10 +235,10 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 
 | Niveau | Usage | Mobile | À partir de 640 px |
 |---|---|---|---|
-| `h1` | titre de la page | 30 px | 36 px |
+| `h1` | titre de la page | 24 px | 36 px |
 | `h2` | section | 20 px | 24 px |
-| `h3` | carte, étape | 18 px | 18 px |
+| `h3` | carte, étape | 16 px | 18 px |
 
   Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
-- **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire. Largeur et marges de page : `UContainer`. Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
+- **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
 - **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, bleu marine, avec l'esperluette en vert lagune. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette verte.

@@ -5,7 +5,7 @@ const { loggedIn } = useUserSession()
 </script>
 
 <template>
-  <UContainer class="flex flex-1 flex-col items-center justify-center gap-8 py-8 text-center">
+  <UContainer class="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-8 text-center">
     <div class="flex flex-col gap-3">
       <h1>Prépare ton voyage</h1>
       <p class="text-muted">
