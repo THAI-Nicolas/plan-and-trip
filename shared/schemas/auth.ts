@@ -22,6 +22,12 @@ export const newPasswordSchema = z
   .min(PASSWORD_MIN_LENGTH, `Ton mot de passe doit contenir au moins ${PASSWORD_MIN_LENGTH} caractères.`)
   .max(PASSWORD_MAX_LENGTH, `Ton mot de passe ne peut pas dépasser ${PASSWORD_MAX_LENGTH} caractères.`)
 
+// Pas de longueur minimum : on vérifie un mot de passe existant, on n'en choisit pas un nouveau
+export const currentPasswordSchema = z
+  .string('Indique ton mot de passe.')
+  .min(1, 'Indique ton mot de passe.')
+  .max(PASSWORD_MAX_LENGTH, `Ton mot de passe ne peut pas dépasser ${PASSWORD_MAX_LENGTH} caractères.`)
+
 export const registerSchema = z.object({
   displayName: displayNameSchema,
   email: emailSchema,
@@ -30,8 +36,5 @@ export const registerSchema = z.object({
 
 export const loginSchema = z.object({
   email: emailSchema,
-  password: z
-    .string('Indique ton mot de passe.')
-    .min(1, 'Indique ton mot de passe.')
-    .max(PASSWORD_MAX_LENGTH, `Ton mot de passe ne peut pas dépasser ${PASSWORD_MAX_LENGTH} caractères.`)
+  password: currentPasswordSchema
 })

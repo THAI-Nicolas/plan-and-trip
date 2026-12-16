@@ -48,7 +48,7 @@ npm run db:migrate   # applique les migrations de server/db/migrations dans l'or
 npm run db:seed      # données de démo (dont le compte Pro du correcteur)
 ```
 
-Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité) : `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` (chiffre les sessions, 32 caractères min., inutile en local), `SEED_PASSWORD` (facultatif), `NUXT_UPLOAD_DIR` (dossier des avatars, hors du repo).
+Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité) : `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` (chiffre les sessions, 32 caractères min., inutile en local), `SEED_PASSWORD` (facultatif), `NUXT_UPLOAD_DIR` (dossier des avatars, hors du repo en production, `.data/uploads` par défaut en local).
 
 ## Arborescence
 
@@ -179,7 +179,13 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 
 - **Chercher des fichiers UNIQUEMENT dans le dossier de ce projet.** Ne jamais fouiller ni ouvrir de fichiers ailleurs sur le PC (Téléchargements, Documents, autres projets, autres disques…) : tout ce qui est utile est ici. Si un fichier manque, le signaler et demander, sans le chercher ailleurs.
 - Lire `docs/roadmap.md` en début de session ; lire `docs/specs.md` avant toute fonctionnalité.
-- **Ne jamais commiter ni pousser sans demande explicite.** Avant tout développement, proposer un découpage en commits avec leurs messages et attendre la validation (voir « Git et commits »).
+- **Commits** : avant tout développement, donner à l'avance tous les noms de commit de la branche et attendre la validation (voir « Git et commits »). Ne jamais commiter sous un nom non validé. Ensuite, l'agent commite lui-même :
+  - uniquement sur une branche `feat/…`, jamais sur `main` ;
+  - un commit à la fois, une fois les tests, le lint et les types validés, en ajoutant les fichiers par leur nom ;
+  - pas de commit réservé à la documentation : `CLAUDE.md` et `docs/` partent avec le commit de la fonctionnalité, sans être cités dans son nom ;
+  - sans ligne `Co-Authored-By` ni autre mention de l'outil ;
+  - puis s'arrêter, lister les fichiers à relire et attendre l'accord avant le commit suivant.
+- **Push, PR et fusion** : réservés au développeur. Ne jamais réécrire un commit déjà poussé.
 - Utiliser les skills au moment prévu : voir la section « Skills ».
 - Ne pas ajouter de dépendance sans le signaler et justifier.
 - Ne rien coder hors du périmètre de `docs/specs.md` ; en cas de doute, demander.

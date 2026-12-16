@@ -26,8 +26,8 @@
 - [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
 - [x] Page « Mot de passe oublié » (Bientôt disponible)
 - [x] Responsive : échelle de l'interface, tailles mobiles, écrans tactiles, contrôle par ESLint
-- [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
-- [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
+- [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
+- [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
 - [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
@@ -37,6 +37,7 @@
 - [ ] Todos privés
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
+  - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
   - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
@@ -149,3 +150,7 @@
 | 2026-12-16 | Interface réduite d'un bloc sur les petits écrans d'ordinateur (16 px à 14 px) | Rendu net à 125 % et sur laptop. Contrepartie : les zooms de 110 à 175 % agrandissent moins, 200 % reste efficace |
 | 2026-12-16 | Écrans tactiles : 44 px de haut minimum pour les boutons et les champs, réglé dans le thème | Facile à toucher sur tous les écrans, sans réglage par page |
 | 2026-12-16 | `xl:`, `2xl:`, tailles en pixels et `innerWidth` interdits par ESLint | Garder le responsive correct sur les prochains écrans |
+| 2026-12-16 | `/profil` : formulaires dans la page, sans panneau latéral | Toute la page sert à modifier ses informations |
+| 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
+| 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |
+| 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
