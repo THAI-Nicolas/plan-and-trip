@@ -149,3 +149,6 @@
 | 2026-12-16 | Interface réduite d'un bloc sur les petits écrans d'ordinateur (16 px à 14 px) | Rendu net à 125 % et sur laptop. Contrepartie : les zooms de 110 à 175 % agrandissent moins, 200 % reste efficace |
 | 2026-12-16 | Écrans tactiles : 44 px de haut minimum pour les boutons et les champs, réglé dans le thème | Facile à toucher sur tous les écrans, sans réglage par page |
 | 2026-12-16 | `xl:`, `2xl:`, tailles en pixels et `innerWidth` interdits par ESLint | Garder le responsive correct sur les prochains écrans |
+| 2026-12-16 | `/profil` : formulaires dans la page, sans panneau latéral | Toute la page sert à modifier ses informations |
+| 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
+| 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |

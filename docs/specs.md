@@ -15,8 +15,11 @@
 - Connexion / déconnexion. Session par cookie (`nuxt-auth-utils`).
 - **Mot de passe oublié** : lien visible, mène à une page « Bientôt disponible ». Aucun envoi d'e-mail en V1.
 - **Profil** : nom affiché, e-mail, mot de passe (modification), biographie, **préférences de voyage** (destinations préférées, transport préféré, style de voyage). Les préférences sont **informatives** (affichées sur le profil), elles ne pilotent aucune logique.
+  - Biographie : 500 caractères maximum. Destinations préférées : 200. Style de voyage : 100. Ces trois champs sont en texte libre et facultatifs. Transport préféré : une liste (mêmes valeurs que les types de transport).
+  - Changer d'e-mail ou de mot de passe demande le mot de passe actuel.
 - **Avatar** : upload possible dès la V1 (seul fichier envoyé par les utilisateurs dans l'app).
   - Formats JPEG, PNG ou WebP, 2 Mo maximum. Le type est vérifié sur le contenu du fichier, pas sur l'extension.
+  - La photo est recadrée en carré et réduite à 512 px dans le navigateur avant l'envoi. Les données cachées (position GPS) sont ainsi retirées.
   - Stocké sur le VPS dans un dossier hors du code (`NUXT_UPLOAD_DIR`, ignoré par Git), nom de fichier aléatoire.
   - Servi par une route serveur. Remplacer l'avatar supprime l'ancien fichier.
   - Sans avatar, on affiche les initiales (`UAvatar`).
@@ -25,7 +28,7 @@
   1. Pour chaque voyage dont il est propriétaire : règle de transfert de propriété (§3.4).
   2. Suppression réelle : avatar, dépenses personnelles, todos privés, positions, liens d'invitation actifs, session.
   3. **Anonymisation** de la ligne utilisateur (nom « Utilisateur supprimé », e-mail, mot de passe, bio, préférences et avatar effacés, `deleted_at` renseigné). Ses dépenses partagées, ses messages et ses todos partagés restent, attribués à « Utilisateur supprimé », pour que les soldes des autres restent justes. L'e-mail redevient libre pour un nouveau compte.
-- **Sessions** : changer de mot de passe ou supprimer son compte déconnecte toutes ses sessions ouvertes (sur tous les appareils).
+- **Sessions** : changer de mot de passe déconnecte tous les autres appareils. Supprimer son compte les déconnecte tous.
 
 ## 2. Voyages
 
@@ -262,7 +265,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 | Barre du haut, onglets du voyage (ce sont des routes) | `UNavigationMenu` |
 | Sous-onglets dans une page | `UTabs` |
 | Bascule Liste / Carte, filtre des notes | `UTabs` (version compacte) |
-| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. |
+| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. Exception : `/profil`, où les formulaires sont dans la page. |
 | Confirmation d'une action destructrice | `UModal` |
 | Actions sur une ligne (modifier, supprimer…) | `UDropdownMenu` derrière une icône ⋯ |
 | Retour après action, conflit de version | `useToast()` |
