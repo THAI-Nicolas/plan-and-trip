@@ -64,3 +64,18 @@ export async function updateEmail(userId: string, email: string) {
     throw error
   }
 }
+
+// Changer session_version ferme toutes les sessions ouvertes du compte
+export async function updatePassword(userId: string, password: string) {
+  const passwordHash = await hashPassword(password)
+
+  const [user] = await sql<[{ id: string, sessionVersion: number }]>`
+    UPDATE users
+    SET password_hash = ${passwordHash},
+        session_version = session_version + 1,
+        updated_at = now()
+    WHERE id = ${userId} AND deleted_at IS NULL
+    RETURNING id, session_version
+  `
+  return user
+}
