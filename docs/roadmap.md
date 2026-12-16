@@ -26,7 +26,7 @@
 - [x] Pages de connexion et d'inscription, avec changement automatique de la photo et du lieu
 - [x] Page « Mot de passe oublié » (Bientôt disponible)
 - [x] Responsive : échelle de l'interface, tailles mobiles, écrans tactiles, contrôle par ESLint
-- [ ] Profil : infos, biographie, préférences de voyage, changement de mot de passe
+- [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
 - [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
@@ -152,3 +152,4 @@
 | 2026-12-16 | `/profil` : formulaires dans la page, sans panneau latéral | Toute la page sert à modifier ses informations |
 | 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
 | 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |
+| 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
