@@ -1,5 +1,10 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
+  $development: {
+    runtimeConfig: {
+      uploadDir: '.data/uploads'
+    }
+  },
   devtools: { enabled: true },
   app: {
     head: {
@@ -14,6 +19,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Remplacé par NUXT_DATABASE_URL
     databaseUrl: '',
+    // Remplacé par NUXT_UPLOAD_DIR
+    uploadDir: '',
     session: {
       maxAge: 60 * 60 * 24 * 30 // 30 jours
     }

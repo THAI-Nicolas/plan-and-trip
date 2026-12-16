@@ -48,7 +48,7 @@ npm run db:migrate   # applique les migrations de server/db/migrations dans l'or
 npm run db:seed      # données de démo (dont le compte Pro du correcteur)
 ```
 
-Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité) : `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` (chiffre les sessions, 32 caractères min., inutile en local), `SEED_PASSWORD` (facultatif), `NUXT_UPLOAD_DIR` (dossier des avatars, hors du repo).
+Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité) : `NUXT_DATABASE_URL`, `NUXT_APP_SECRET` (chiffre les sessions, 32 caractères min., inutile en local), `SEED_PASSWORD` (facultatif), `NUXT_UPLOAD_DIR` (dossier des avatars, hors du repo en production, `.data/uploads` par défaut en local).
 
 ## Arborescence
 

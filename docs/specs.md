@@ -21,7 +21,7 @@
   - Formats JPEG, PNG ou WebP, 2 Mo maximum. Le type est vérifié sur le contenu du fichier, pas sur l'extension.
   - La photo est recadrée en carré et réduite à 512 px dans le navigateur avant l'envoi. Les données cachées (position GPS) sont ainsi retirées.
   - Stocké sur le VPS dans un dossier hors du code (`NUXT_UPLOAD_DIR`, ignoré par Git), nom de fichier aléatoire.
-  - Servi par une route serveur. Remplacer l'avatar supprime l'ancien fichier.
+  - Servi par une route serveur, à tout utilisateur connecté qui connaît le nom du fichier (les membres d'un voyage voient les photos des autres). Remplacer l'avatar supprime l'ancien fichier.
   - Sans avatar, on affiche les initiales (`UAvatar`).
 - **Export des données** : bouton qui télécharge un fichier JSON contenant toutes les données de l'utilisateur (profil, voyages dont il est membre, ses dépenses, ses todos, ses messages).
 - **Suppression du compte** (avec confirmation) :
