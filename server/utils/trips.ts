@@ -1,0 +1,63 @@
+import type { TripInput } from '#shared/types/trip'
+
+interface TripSummary {
+  id: string
+  name: string
+  cover: TripCover
+  role: TripRole
+  memberCount: number
+  startsAt: Date | null
+  startTimezone: string | null
+  endsAt: Date | null
+  endTimezone: string | null
+}
+
+// Les dates d'un voyage viennent de ses étapes, chacune avec son fuseau horaire.
+// Ordre : en cours et à venir (le plus proche d'abord), sans dates, puis passés (le plus récent d'abord).
+export function getTrips(userId: string) {
+  return sql<TripSummary[]>`
+    SELECT
+      trips.id, trips.name, trips.cover, me.role,
+      (SELECT count(*)::integer FROM trip_members WHERE trip_id = trips.id) AS member_count,
+      first_step.starts_at, first_step.start_timezone,
+      last_step.ends_at, last_step.end_timezone
+    FROM trip_members AS me
+    JOIN trips ON trips.id = me.trip_id
+    LEFT JOIN LATERAL (
+      SELECT coalesce(arrival_at, departure_at) AS starts_at, timezone AS start_timezone
+      FROM steps
+      WHERE trip_id = trips.id AND num_nonnulls(arrival_at, departure_at) > 0
+      ORDER BY starts_at
+      LIMIT 1
+    ) AS first_step ON true
+    LEFT JOIN LATERAL (
+      SELECT coalesce(departure_at, arrival_at) AS ends_at, timezone AS end_timezone
+      FROM steps
+      WHERE trip_id = trips.id AND num_nonnulls(arrival_at, departure_at) > 0
+      ORDER BY ends_at DESC
+      LIMIT 1
+    ) AS last_step ON true
+    WHERE me.user_id = ${userId}
+    ORDER BY
+      CASE WHEN ends_at < now() THEN ends_at END DESC NULLS FIRST,
+      starts_at NULLS LAST,
+      trips.created_at DESC
+  `
+}
+
+export function createTrip(userId: string, { name, description, cover }: TripInput) {
+  return sql.begin(async (tx) => {
+    await requireTripSlot(tx, userId)
+
+    const [trip] = await tx<[{ id: string }]>`
+      INSERT INTO trips (name, description, cover)
+      VALUES (${name}, ${description}, ${cover})
+      RETURNING id
+    `
+    await tx`
+      INSERT INTO trip_members (trip_id, user_id, role)
+      VALUES (${trip.id}, ${userId}, 'owner')
+    `
+    return trip
+  })
+}
