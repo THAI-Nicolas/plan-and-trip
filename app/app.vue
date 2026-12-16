@@ -8,6 +8,7 @@ useHead({
 
 <template>
   <UApp :locale="fr">
+    <NuxtLoadingIndicator color="var(--ui-secondary)" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

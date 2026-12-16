@@ -32,7 +32,13 @@ export default defineAppConfig({
       slots: { title: 'text-lg' }
     },
     slideover: {
-      slots: { title: 'text-lg' }
+      slots: {
+        title: 'text-lg',
+        header: 'px-5',
+        body: 'px-5',
+        footer: 'px-5',
+        close: 'pointer-coarse:top-2.5 pointer-coarse:end-2'
+      }
     },
     input: field,
     textarea: field,

@@ -5,6 +5,12 @@ interface FormWithErrors {
   getErrors: () => FormErrorEvent['errors']
 }
 
+// Le compteur n'apparaît qu'à l'approche de la limite
+export function getLengthHint(text: string | null, maxLength: number) {
+  const length = text?.length ?? 0
+  return length > maxLength * 0.9 ? `${length}/${maxLength}` : undefined
+}
+
 // Le champ en erreur peut être hors de l'écran ou caché par la barre du haut, surtout sur mobile
 export function focusFirstError({ errors }: Pick<FormErrorEvent, 'errors'>) {
   const id = errors.find(error => error.id)?.id

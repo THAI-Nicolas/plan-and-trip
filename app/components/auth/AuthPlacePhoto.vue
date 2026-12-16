@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import chefchaouen from '~/assets/img/chefchaouen.webp'
-import cuzco from '~/assets/img/cuzco.webp'
+import lauterbrunnen from '~/assets/img/lauterbrunnen.webp'
 import kyoto from '~/assets/img/kyoto.webp'
 import manarola from '~/assets/img/manarola.webp'
 
@@ -13,7 +13,7 @@ const places = [
   { name: 'Manarola, Italie', image: manarola },
   { name: 'Kyoto, Japon', image: kyoto },
   { name: 'Chefchaouen, Maroc', image: chefchaouen },
-  { name: 'Lauterbrunnen, Suisse', image: cuzco }
+  { name: 'Lauterbrunnen, Suisse', image: lauterbrunnen }
 ] as const
 
 const index = ref(0)

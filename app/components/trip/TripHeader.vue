@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import type { TripDetails } from '#shared/types/trip'
+
+const { trip } = defineProps<{ trip: TripDetails }>()
+
+const route = useRoute()
+
+const dates = computed(() => formatTripDates(trip) ?? 'Pas encore de dates')
+const tripPath = computed(() => `/voyages/${trip.id}`)
+const settingsPath = computed(() => `${tripPath.value}/parametres`)
+// Les paramètres ne sont pas un onglet : leur lien de retour ramène au voyage
+const backLink = computed(() => route.path === settingsPath.value
+  ? { label: 'Retour au voyage', to: tripPath.value }
+  : { label: 'Mes voyages', to: '/voyages' })
+</script>
+
+<template>
+  <header class="flex flex-col items-start gap-3">
+    <ULink
+      :to="backLink.to"
+      class="-ms-1 inline-flex items-center gap-1 text-sm font-semibold text-secondary pointer-coarse:min-h-11"
+    >
+      <UIcon
+        name="i-lucide-chevron-left"
+        class="size-4"
+      />
+      {{ backLink.label }}
+    </ULink>
+    <div class="flex w-full items-start justify-between gap-4">
+      <div class="flex min-w-0 flex-col gap-1">
+        <h1 class="wrap-anywhere">
+          {{ trip.name }}
+        </h1>
+        <p class="text-sm text-muted">
+          {{ dates }}
+        </p>
+      </div>
+      <UTooltip
+        v-if="canDo(trip.role, 'updateTrip')"
+        text="Paramètres du voyage"
+      >
+        <UButton
+          :to="settingsPath"
+          icon="i-lucide-settings"
+          color="neutral"
+          variant="ghost"
+          active-variant="soft"
+          size="lg"
+          aria-label="Paramètres du voyage"
+        />
+      </UTooltip>
+    </div>
+  </header>
+</template>

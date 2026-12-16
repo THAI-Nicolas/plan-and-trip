@@ -28,8 +28,8 @@
 - [x] Responsive : échelle de l'interface, tailles mobiles, écrans tactiles, contrôle par ESLint
 - [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
-- [ ] Mes voyages : liste, création, modification, suppression
-- [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
+- [x] Mes voyages : liste, création, modification, suppression
+- [x] Galerie d'images de couverture des voyages (libres de droits, 960 × 640 dans `app/assets/img/covers`, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
@@ -45,7 +45,7 @@
 - [ ] `shared/utils/permissions.ts` + `server/utils/access.ts` (matrice des rôles)
 - [ ] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
 - [ ] Gestion des membres : promotion, rétrogradation, exclusion
-- [ ] Quitter le voyage, transfert de propriété manuel et automatique
+- [ ] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
 - [ ] Messages (fil, suppression, rafraîchissement 30 s)
 - [ ] Todos partagés (visibilité private/shared)
 - [ ] Verrouillage optimiste (`version`) + toast de conflit

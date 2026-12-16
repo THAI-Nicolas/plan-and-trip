@@ -1,20 +1,11 @@
 import { z } from 'zod'
 import { TRANSPORT_MODES } from '../utils/transports'
 import { currentPasswordSchema, displayNameSchema, emailSchema, newPasswordSchema } from './auth'
+import { optionalText } from './text'
 
 export const BIO_MAX_LENGTH = 500
 export const DESTINATIONS_MAX_LENGTH = 200
 export const TRAVEL_STYLE_MAX_LENGTH = 100
-
-// Un champ laissé vide est enregistré comme absent
-function optionalText(maxLength: number) {
-  return z
-    .string('Ce champ doit contenir du texte.')
-    .trim()
-    .max(maxLength, `${maxLength} caractères maximum.`)
-    .transform(value => value || null)
-    .nullable()
-}
 
 export const profileSchema = z.object({
   displayName: displayNameSchema,
