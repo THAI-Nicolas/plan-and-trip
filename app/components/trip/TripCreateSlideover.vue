@@ -3,7 +3,7 @@ import type { FormSubmitEvent } from '@nuxt/ui'
 import { tripSchema } from '#shared/schemas/trip'
 import type { TripForm, TripInput } from '#shared/types/trip'
 
-const { save } = defineProps<{ save: (input: TripInput) => Promise<void> }>()
+const { save } = defineProps<{ save: (input: TripInput) => Promise<{ id: string }> }>()
 
 const isOpen = defineModel<boolean>('open', { required: true })
 
@@ -22,10 +22,11 @@ async function onSubmit(event: FormSubmitEvent<TripInput>) {
   isSaving.value = true
 
   try {
-    await save(event.data)
+    const trip = await save(event.data)
     isOpen.value = false
     state.value = createEmptyForm()
     toast.add({ title: 'Voyage créé.', color: 'success' })
+    await navigateTo(`/voyages/${trip.id}`)
   } catch (error) {
     if (showApiFieldErrors(form.value, error)) return
     toast.add({ title: getApiErrorMessage(error), color: 'error' })

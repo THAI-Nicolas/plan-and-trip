@@ -8,9 +8,8 @@ export function useTrips() {
   const tripLimit = computed(() => user.value ? PLAN_TRIP_LIMITS[user.value.plan] : Infinity)
   const ownedCount = computed(() => request.data.value?.filter(trip => trip.role === 'owner').length ?? 0)
 
-  async function createTrip(input: TripInput) {
-    await $fetch('/api/trips', { method: 'POST', body: input })
-    await request.refresh()
+  function createTrip(input: TripInput) {
+    return $fetch('/api/trips', { method: 'POST', body: input })
   }
 
   return { ...request, tripLimit, ownedCount, createTrip }
