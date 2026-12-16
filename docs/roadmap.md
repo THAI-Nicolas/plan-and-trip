@@ -154,4 +154,6 @@
 | 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
 | 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |
 | 2026-12-16 | OnePage commencée avant la phase 7. Fil conducteur : un même voyage d'exemple, de Paris à Manarola, se prépare au fil de la page | Montrer le produit plutôt que le décrire. Aperçus à comparer aux vrais écrans en finalisation |
+| 2026-12-16 | OnePage : titres plus grands que dans l'application, boutons de l'en-tête visibles seulement après le premier écran | Donner plus de présence à la page, ne pas répéter deux fois les mêmes boutons |
+| 2026-12-16 | Photos de la OnePage en AVIF et WebP, de 800 à 2560 px, créées hors du repo | Chaque écran charge une image à sa taille, sans dépendance de plus |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |

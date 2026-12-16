@@ -1,10 +1,26 @@
 <script setup lang="ts">
 const { loggedIn } = useUserSession()
+
+// Transparent en haut de page, pour laisser voir la photo du premier écran
+const isAtTop = ref(true)
+
+function updateIsAtTop() {
+  isAtTop.value = window.scrollY < 8
+}
+
+onMounted(() => {
+  updateIsAtTop()
+  window.addEventListener('scroll', updateIsAtTop, { passive: true })
+})
+
+onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
 </script>
 
 <template>
   <UHeader
     :toggle="false"
+    class="transition-colors"
+    :class="isAtTop && 'border-transparent bg-transparent'"
     :ui="{ container: 'px-6' }"
   >
     <template #left>
@@ -13,26 +29,35 @@ const { loggedIn } = useUserSession()
       </NuxtLink>
     </template>
 
+    <!-- En haut de page, ces boutons sont déjà dans le premier écran -->
     <template #right>
-      <UButton
-        v-if="loggedIn"
-        to="/voyages"
-        label="Mes voyages"
-      />
-      <template v-else>
-        <UButton
-          to="/connexion"
-          variant="ghost"
-          label="Se connecter"
-          class="-me-2.5 sm:me-0"
-        />
-        <!-- Sur mobile, ce bouton est déjà dans la page -->
-        <UButton
-          to="/inscription"
-          label="Créer un compte"
-          class="hidden sm:inline-flex"
-        />
-      </template>
+      <Transition
+        enter-active-class="transition-opacity"
+        enter-from-class="opacity-0"
+      >
+        <div
+          v-if="!isAtTop"
+          class="flex items-center gap-1.5"
+        >
+          <UButton
+            v-if="loggedIn"
+            to="/voyages"
+            label="Mes voyages"
+          />
+          <template v-else>
+            <UButton
+              to="/connexion"
+              variant="ghost"
+              label="Se connecter"
+              class="hidden sm:inline-flex"
+            />
+            <UButton
+              to="/inscription"
+              label="Créer un compte"
+            />
+          </template>
+        </div>
+      </Transition>
     </template>
   </UHeader>
 </template>
