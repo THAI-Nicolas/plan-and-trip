@@ -153,4 +153,5 @@
 | 2026-12-16 | `/profil` : formulaires dans la page, sans panneau latéral | Toute la page sert à modifier ses informations |
 | 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
 | 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |
+| 2026-12-16 | OnePage commencée avant la phase 7. Fil conducteur : un même voyage d'exemple, de Paris à Manarola, se prépare au fil de la page | Montrer le produit plutôt que le décrire. Aperçus à comparer aux vrais écrans en finalisation |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |

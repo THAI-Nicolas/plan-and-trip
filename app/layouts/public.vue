@@ -1,15 +1,22 @@
 <template>
   <div class="flex min-h-dvh flex-col">
-    <header>
-      <UContainer class="flex px-6 py-6">
-        <NuxtLink to="/">
-          <UiLogo />
-        </NuxtLink>
-      </UContainer>
-    </header>
+    <a
+      href="#contenu"
+      class="sr-only rounded-md bg-primary font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-6 focus:z-100 focus:px-4 focus:py-3"
+    >
+      Aller au contenu
+    </a>
 
-    <main class="flex flex-1 flex-col">
+    <LandingHeader />
+
+    <main
+      id="contenu"
+      tabindex="-1"
+      class="flex flex-1 flex-col outline-none"
+    >
       <slot />
     </main>
+
+    <LandingFooter />
   </div>
 </template>

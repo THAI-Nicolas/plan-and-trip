@@ -55,8 +55,8 @@ Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité)
 ```
 app/
   pages/            # / (landing), /connexion, /inscription, /voyages/**, /profil, /premium
-  layouts/          # default (app), public (landing + auth)
-  components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, ui/
+  layouts/          # default (app), public (landing), auth (connexion, inscription)
+  components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, landing/, ui/
   composables/      # useTrip, useBudget, useRealtime… (logique côté client)
   middleware/       # auth.global.ts (toute page est protégée, sauf la liste des pages publiques)
   assets/css/main.css   # @import "tailwindcss"; @import "@nuxt/ui";
