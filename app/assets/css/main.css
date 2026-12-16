@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+/* Fenêtre peu haute (petit laptop) : short:pt-8 */
+@custom-variant short (@media (max-height: 45rem));
+
 @theme static {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
 

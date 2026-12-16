@@ -1,7 +1,7 @@
 <template>
   <div class="flex min-h-dvh flex-col">
     <header>
-      <UContainer class="flex py-6">
+      <UContainer class="flex px-6 py-6">
         <NuxtLink to="/">
           <UiLogo />
         </NuxtLink>
