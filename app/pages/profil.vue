@@ -20,12 +20,10 @@ const { data: profile, error, updateProfile } = useProfile()
       v-else-if="profile"
       class="divide-y divide-default"
     >
-      <UiFormSection title="Informations">
-        <ProfileInfoForm
-          :profile="profile"
-          :save="updateProfile"
-        />
-      </UiFormSection>
+      <ProfileInfoForm
+        :profile="profile"
+        :save="updateProfile"
+      />
     </div>
   </div>
 </template>

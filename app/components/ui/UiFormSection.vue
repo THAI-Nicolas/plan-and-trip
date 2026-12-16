@@ -12,7 +12,7 @@ const titleId = useId()
     <h2 :id="titleId">
       {{ title }}
     </h2>
-    <div class="max-w-xl lg:col-span-2">
+    <div class="flex max-w-xl flex-col gap-6 lg:col-span-2">
       <slot />
     </div>
   </section>

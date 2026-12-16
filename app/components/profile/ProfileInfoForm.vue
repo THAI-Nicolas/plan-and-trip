@@ -38,83 +38,89 @@ async function onSubmit(event: FormSubmitEvent<ProfileInput>) {
     :schema="profileSchema"
     :state="state"
     method="post"
-    class="flex flex-col gap-6"
+    class="divide-y divide-default"
     @submit="onSubmit"
     @error="focusFirstError"
   >
-    <UFormField
-      name="displayName"
-      label="Nom affiché"
-      help="Visible par les membres de tes voyages."
-      size="lg"
-    >
-      <UInput
-        v-model="state.displayName"
-        autocomplete="name"
-        class="w-full"
-      />
-    </UFormField>
+    <UiFormSection title="Informations personnelles">
+      <UFormField
+        name="displayName"
+        label="Nom affiché"
+        help="Visible par les membres de tes voyages."
+        size="lg"
+      >
+        <UInput
+          v-model="state.displayName"
+          autocomplete="name"
+          class="w-full"
+        />
+      </UFormField>
 
-    <UFormField
-      name="bio"
-      label="Biographie"
-      :hint="bioHint"
-      size="lg"
-    >
-      <UTextarea
-        v-model.nullable="state.bio"
-        autocomplete="off"
-        :rows="3"
-        autoresize
-        :maxrows="10"
-        class="w-full"
-      />
-    </UFormField>
+      <UFormField
+        name="bio"
+        label="Biographie"
+        :hint="bioHint"
+        size="lg"
+      >
+        <UTextarea
+          v-model.nullable="state.bio"
+          autocomplete="off"
+          :rows="3"
+          autoresize
+          :maxrows="10"
+          class="w-full"
+        />
+      </UFormField>
+    </UiFormSection>
 
-    <UFormField
-      name="favoriteDestinations"
-      label="Destinations préférées"
-      size="lg"
-    >
-      <UInput
-        v-model.nullable="state.favoriteDestinations"
-        autocomplete="off"
-        placeholder="Japon, Pérou, Écosse"
-        class="w-full"
-      />
-    </UFormField>
+    <UiFormSection title="Préférences de voyage">
+      <UFormField
+        name="favoriteDestinations"
+        label="Destinations préférées"
+        size="lg"
+      >
+        <UInput
+          v-model.nullable="state.favoriteDestinations"
+          autocomplete="off"
+          placeholder="Japon, Pérou, Écosse"
+          class="w-full"
+        />
+      </UFormField>
 
-    <UFormField
-      name="preferredTransport"
-      label="Transport préféré"
-      size="lg"
-    >
-      <USelect
-        v-model="state.preferredTransport"
-        :items="transportItems"
-        class="w-full sm:w-48"
-      />
-    </UFormField>
+      <UFormField
+        name="preferredTransport"
+        label="Transport préféré"
+        size="lg"
+      >
+        <USelect
+          v-model="state.preferredTransport"
+          :items="transportItems"
+          class="w-full sm:w-48"
+        />
+      </UFormField>
 
-    <UFormField
-      name="travelStyle"
-      label="Style de voyage"
-      size="lg"
-    >
-      <UInput
-        v-model.nullable="state.travelStyle"
-        autocomplete="off"
-        placeholder="Randonnée, petit budget"
-        class="w-full"
-      />
-    </UFormField>
+      <UFormField
+        name="travelStyle"
+        label="Style de voyage"
+        size="lg"
+      >
+        <UInput
+          v-model.nullable="state.travelStyle"
+          autocomplete="off"
+          placeholder="Randonnée, petit budget"
+          class="w-full"
+        />
+      </UFormField>
+    </UiFormSection>
 
-    <UButton
-      type="submit"
-      size="lg"
-      label="Enregistrer"
-      loading-auto
-      class="justify-center sm:self-start"
-    />
+    <div class="grid py-6 lg:grid-cols-3 lg:gap-8">
+      <UButton
+        type="submit"
+        size="lg"
+        label="Enregistrer"
+        loading-auto
+        class="justify-center sm:justify-self-start lg:col-start-2"
+      />
+    </div>
   </UForm>
 </template>
