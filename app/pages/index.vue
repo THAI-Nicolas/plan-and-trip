@@ -6,6 +6,7 @@ useSmoothScroll()
 
 <template>
   <div>
+    <LandingLoader />
     <LandingHero />
     <LandingStatement />
     <LandingFeatures />

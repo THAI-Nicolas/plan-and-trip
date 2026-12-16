@@ -75,6 +75,9 @@ definePageMeta({ layout: 'public' })
         Un seul cookie est utilisé, pour garder ta connexion ouverte pendant 30 jours.
         Il est indispensable, donc ton accord n'est pas demandé.
       </p>
+      <p>
+        Ton navigateur retient aussi que tu as déjà vu l'accueil, jusqu'à la fermeture de l'onglet.
+      </p>
     </LegalSection>
   </LegalPage>
 </template>

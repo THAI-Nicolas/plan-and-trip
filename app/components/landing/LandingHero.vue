@@ -26,15 +26,15 @@ useGsap(root, (gsap) => {
       class="relative z-10 w-full px-6 pt-8 pb-10 sm:pt-16 lg:pt-14 lg:short:pt-6"
     >
       <h1 class="text-4xl sm:text-6xl">
-        <!-- La marge du bas évite de couper les jambages (p, g) pendant l'animation -->
+        <!-- L'entrée attend la fin de l'écran de chargement. La marge du bas évite de couper les jambages (p, g) pendant l'animation -->
         <span
           v-for="(line, i) in ['Planifie ton voyage,', 'seul ou en groupe']"
           :key="line"
           class="-mb-2 block overflow-hidden pb-2"
         >
           <span
-            class="block motion-safe:animate-rise"
-            :style="{ animationDelay: `${i * 0.1}s` }"
+            class="block motion-safe:animate-rise loading:animate-none"
+            :style="{ animationDelay: `calc(var(--entrance-delay, 0s) + ${i * 0.1}s)` }"
           >{{ line }}{{ ' ' }}</span>
         </span>
       </h1>
@@ -75,7 +75,7 @@ useGsap(root, (gsap) => {
       alt="Sommet enneigé du Cervin au-dessus de Zermatt, en Suisse"
       sizes="(min-width: 64rem) max(100vw, 150svh), 100vw"
       priority
-      class="min-h-72 flex-1 motion-safe:*:[img]:animate-settle lg:absolute lg:inset-0 lg:min-h-0"
+      class="min-h-72 flex-1 motion-safe:*:[img]:animate-settle loading:*:[img]:animate-none lg:absolute lg:inset-0 lg:min-h-0"
     />
   </section>
 </template>
