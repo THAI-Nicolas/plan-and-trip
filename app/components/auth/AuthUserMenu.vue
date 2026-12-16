@@ -44,9 +44,9 @@ async function onLogout() {
         class="px-1.5"
       >
         <UAvatar
+          :src="getAvatarUrl(user.avatarFilename)"
           :alt="user.displayName"
           size="md"
-          :ui="{ fallback: 'font-semibold text-primary' }"
         />
       </UButton>
     </UDropdownMenu>

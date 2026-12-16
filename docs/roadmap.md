@@ -27,7 +27,7 @@
 - [x] Page « Mot de passe oublié » (Bientôt disponible)
 - [x] Responsive : échelle de l'interface, tailles mobiles, écrans tactiles, contrôle par ESLint
 - [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
-- [ ] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
+- [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [ ] Mes voyages : liste, création, modification, suppression
 - [ ] Galerie d'images de couverture des voyages (images libres de droits, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion

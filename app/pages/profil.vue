@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({ title: 'Profil' })
 
-const { data: profile, error, updateProfile, changeEmail, changePassword } = useProfile()
+const { data: profile, error, updateProfile, changeEmail, changePassword, changeAvatar, removeAvatar } = useProfile()
 const { data: user, error: userError } = useCurrentUser()
 </script>
 
@@ -21,6 +21,12 @@ const { data: user, error: userError } = useCurrentUser()
       v-else-if="profile && user"
       class="divide-y divide-default"
     >
+      <ProfileAvatar
+        :display-name="user.displayName"
+        :filename="user.avatarFilename"
+        :save="changeAvatar"
+        :remove="removeAvatar"
+      />
       <ProfileInfoForm
         :profile="profile"
         :save="updateProfile"

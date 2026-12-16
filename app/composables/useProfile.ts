@@ -3,7 +3,7 @@ import type { EmailChangeInput, PasswordChangeInput, ProfileInput } from '#share
 export function useProfile() {
   const request = useFetch('/api/profile', { key: 'profile' })
 
-  // Le nom et l'adresse e-mail sont aussi affichés dans le menu du compte
+  // Le nom, l'adresse e-mail et la photo sont aussi affichés dans le menu du compte
   const refreshCurrentUser = () => refreshNuxtData('current-user')
 
   async function updateProfile(input: ProfileInput) {
@@ -20,5 +20,15 @@ export function useProfile() {
     await $fetch('/api/profile/password', { method: 'PUT', body: input })
   }
 
-  return { ...request, updateProfile, changeEmail, changePassword }
+  async function changeAvatar(photo: Blob) {
+    await $fetch('/api/profile/avatar', { method: 'PUT', body: photo })
+    await refreshCurrentUser()
+  }
+
+  async function removeAvatar() {
+    await $fetch('/api/profile/avatar', { method: 'DELETE' })
+    await refreshCurrentUser()
+  }
+
+  return { ...request, updateProfile, changeEmail, changePassword, changeAvatar, removeAvatar }
 }
