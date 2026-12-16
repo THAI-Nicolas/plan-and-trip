@@ -125,7 +125,7 @@ Référence : écran de 1920 px à 100 %. Tout est réglé dans le thème (`main
 
 | Cas | Faire |
 |---|---|
-| Grille de cartes (voyages) | `repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`, sans seuil par écran |
+| Grille de cartes (voyages) | `repeat(auto-fill, minmax(min(100%, 18rem), 1fr))`, sans seuil par écran. Pas `auto-fit` : une carte seule prendrait toute la largeur |
 | Composant dans un panneau (étape, dépense) | l'adapter à son conteneur (`@container`), pas à l'écran |
 | Liste et carte | côte à côte dès `lg:`, sinon bascule Liste / Carte |
 | Slideover et modale | le corps défile, le titre et les boutons restent visibles |

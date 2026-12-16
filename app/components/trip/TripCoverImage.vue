@@ -26,6 +26,6 @@ const IMAGES: Record<TripCover, string> = {
     height="640"
     loading="lazy"
     decoding="async"
-    class="aspect-3/2 w-full object-cover"
+    class="aspect-2/1 w-full object-cover sm:aspect-3/2"
   >
 </template>

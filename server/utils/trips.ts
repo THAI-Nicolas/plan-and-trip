@@ -1,21 +1,4 @@
-import type { TripInput, TripUpdateInput } from '#shared/types/trip'
-
-interface TripSummary {
-  id: string
-  name: string
-  cover: TripCover
-  role: TripRole
-  memberCount: number
-  startsAt: Date | null
-  startTimezone: string | null
-  endsAt: Date | null
-  endTimezone: string | null
-}
-
-interface TripDetails extends TripSummary {
-  description: string | null
-  version: number
-}
+import type { TripDetails, TripInput, TripSummary, TripUpdateInput } from '#shared/types/trip'
 
 const summaryColumns = sql`
   trips.id, trips.name, trips.cover, me.role,
@@ -46,7 +29,7 @@ const myTrips = sql`
 
 // Ordre : en cours et à venir (le plus proche d'abord), sans dates, puis passés (le plus récent d'abord)
 export function getTrips(userId: string) {
-  return sql<TripSummary[]>`
+  return sql<TripSummary<Date>[]>`
     SELECT ${summaryColumns}
     FROM ${myTrips}
     WHERE me.user_id = ${userId}
@@ -58,7 +41,7 @@ export function getTrips(userId: string) {
 }
 
 export async function getTrip(tripId: string, userId: string) {
-  const [trip] = await sql<[TripDetails]>`
+  const [trip] = await sql<[TripDetails<Date>]>`
     SELECT ${summaryColumns}, trips.description, trips.version
     FROM ${myTrips}
     WHERE me.user_id = ${userId} AND trips.id = ${tripId}
