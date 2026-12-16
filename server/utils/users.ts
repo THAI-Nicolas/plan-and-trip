@@ -3,6 +3,10 @@ import type { LoginInput, RegisterInput } from '#shared/types/auth'
 
 const UNIQUE_VIOLATION = '23505'
 
+function isUniqueViolation(error: unknown) {
+  return error instanceof postgres.PostgresError && error.code === UNIQUE_VIOLATION
+}
+
 export async function createUser({ displayName, email, password }: RegisterInput) {
   const passwordHash = await hashPassword(password)
 
@@ -14,7 +18,7 @@ export async function createUser({ displayName, email, password }: RegisterInput
     `
     return user
   } catch (error) {
-    if (error instanceof postgres.PostgresError && error.code === UNIQUE_VIOLATION) {
+    if (isUniqueViolation(error)) {
       throw createError({
         statusCode: 409,
         message: 'Un compte existe déjà avec cette adresse. Connecte-toi.'
@@ -43,4 +47,20 @@ export async function authenticateUser({ email, password }: LoginInput) {
     })
   }
   return { id: user.id, sessionVersion: user.sessionVersion }
+}
+
+export async function updateEmail(userId: string, email: string) {
+  try {
+    await sql`
+      UPDATE users
+      SET email = ${email}, updated_at = now()
+      WHERE id = ${userId} AND deleted_at IS NULL
+    `
+  } catch (error) {
+    if (isUniqueViolation(error)) {
+      const message = 'Un autre compte utilise déjà cette adresse.'
+      throw createError({ statusCode: 409, message, data: { email: [message] } })
+    }
+    throw error
+  }
 }

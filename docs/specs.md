@@ -16,7 +16,7 @@
 - **Mot de passe oublié** : lien visible, mène à une page « Bientôt disponible ». Aucun envoi d'e-mail en V1.
 - **Profil** : nom affiché, e-mail, mot de passe (modification), biographie, **préférences de voyage** (destinations préférées, transport préféré, style de voyage). Les préférences sont **informatives** (affichées sur le profil), elles ne pilotent aucune logique.
   - Biographie : 500 caractères maximum. Destinations préférées : 200. Style de voyage : 100. Ces trois champs sont en texte libre et facultatifs. Transport préféré : une liste (mêmes valeurs que les types de transport).
-  - Changer d'e-mail ou de mot de passe demande le mot de passe actuel.
+  - Changer d'e-mail ou de mot de passe demande le mot de passe actuel. Après 5 échecs en 15 min sur un même compte, ces deux changements sont bloqués jusqu'à la fin de la période.
 - **Avatar** : upload possible dès la V1 (seul fichier envoyé par les utilisateurs dans l'app).
   - Formats JPEG, PNG ou WebP, 2 Mo maximum. Le type est vérifié sur le contenu du fichier, pas sur l'extension.
   - La photo est recadrée en carré et réduite à 512 px dans le navigateur avant l'envoi. Les données cachées (position GPS) sont ainsi retirées.
