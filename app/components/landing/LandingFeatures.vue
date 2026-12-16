@@ -43,7 +43,7 @@ useGsap(root, (gsap) => {
     timeline
       .fromTo(photo, { clipPath: features[i]!.opening }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' })
       .from(photo!.querySelector('img'), { scale: 1.25, duration: 1.6, ease: 'power3.out' }, 0.1)
-    if (check) timeline.from(check, { strokeDashoffset: 1.2, duration: 0.5, ease: 'power2.out' }, 0.9)
+    if (check) timeline.from(check, { strokeDashoffset: 1200, duration: 0.5, ease: 'power2.out' }, 0.9)
   })
 })
 
@@ -96,8 +96,8 @@ useGsap(root, (gsap) => {
               <path
                 data-check
                 d="M4 12.5l5.5 5.5L20 6.5"
-                pathLength="1"
-                stroke-dasharray="1 2"
+                pathLength="1000"
+                stroke-dasharray="1000 2000"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />

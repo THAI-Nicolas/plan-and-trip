@@ -12,5 +12,11 @@ export const PHOTO_CREDITS = [
     author: 'Fbrandao.1963',
     source: 'https://commons.wikimedia.org/wiki/File:2018_01_(Blue)_-_Chaouen.jpg',
     license: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'
+  },
+  {
+    place: 'Manarola',
+    author: 'chensiyuan',
+    source: 'https://commons.wikimedia.org/wiki/File:1_manarola_evening_2012.jpg',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'
   }
 ]
