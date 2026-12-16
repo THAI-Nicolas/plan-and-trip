@@ -10,10 +10,7 @@ const route = useRoute()
     <div class="flex flex-col gap-3">
       <h1>Mot de passe oublié</h1>
       <p>
-        Bientôt disponible. Tu ne peux pas encore réinitialiser ton mot de passe.
-      </p>
-      <p class="text-muted">
-        Regarde s'il est enregistré dans ton navigateur ou sur ton téléphone.
+        Bientôt disponible. En attendant, regarde si ton mot de passe est enregistré dans ton navigateur ou sur ton téléphone.
       </p>
     </div>
 

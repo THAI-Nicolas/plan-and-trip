@@ -37,6 +37,7 @@
 - [ ] Todos privés
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
+  - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
 
@@ -86,10 +87,13 @@
 - [ ] Landing `/` prérendue (layout `public`), animations GSAP (plugin `.client`)
 - [ ] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
 - [ ] Logo final (symbole + wordmark) et son animation appliqués
+- [ ] Contrôle avec les skills `seo` et `core-web-vitals`
 
 ## Finalisation
 
 - [ ] Relecture responsive de tous les écrans (mobile / tablette / ordinateur)
+- [ ] Cohérence entre tous les écrans (skill `perfect-ux-ui`, audit complet)
+- [ ] Bilan qualité (skill `web-quality-audit`) : accessibilité au clavier, performance, sécurité, référencement
 - [ ] Vérification des contrôles d'accès (essayer d'accéder aux données d'un autre compte)
 - [ ] `docs/mcd.md` à jour avec les migrations
 - [ ] README : installation, variables d'environnement, identifiants de démo

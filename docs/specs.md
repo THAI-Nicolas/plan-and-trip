@@ -240,7 +240,7 @@ Objectif : des textes courts et naturels, qui ne sonnent pas « générés par I
 
 Trois niveaux. La même structure sur ordinateur et sur mobile.
 
-**Niveau 1 : hors voyage.** Barre en haut : logo, « Mes voyages », badge du plan, menu avatar (Profil, Passer Pro, Déconnexion). Pas de barre latérale (trois destinations seulement, et elle disparaîtrait sur mobile). Sur mobile : logo et menu avatar.
+**Niveau 1 : hors voyage.** Barre en haut : logo, « Mes voyages », badge du plan, menu avatar (Profil, Passer Pro, Se déconnecter). Pas de barre latérale (trois destinations seulement, et elle disparaîtrait sur mobile). Sur mobile : logo et menu avatar.
 
 **Niveau 2 : dans un voyage.**
 - En-tête du voyage : retour vers Mes voyages, nom, dates, avatars des membres, icône ⚙️ vers les paramètres.

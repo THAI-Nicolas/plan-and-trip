@@ -20,6 +20,7 @@ const index = ref(0)
 const isDesktop = ref(false)
 const isPaused = ref(false)
 const place = computed(() => places[index.value] ?? places[0])
+const pauseLabel = computed(() => isPaused.value ? 'Relancer le défilement des photos' : 'Mettre en pause le défilement des photos')
 
 let timer: ReturnType<typeof setTimeout> | undefined
 let desktopMedia: MediaQueryList | undefined
@@ -83,11 +84,13 @@ onBeforeUnmount(() => {
       <p class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-white">
         {{ place.name }}
       </p>
-      <UButton
-        :icon="isPaused ? 'i-lucide-play' : 'i-lucide-pause'"
-        :aria-label="isPaused ? 'Relancer le défilement des photos' : 'Mettre en pause le défilement des photos'"
-        @click="isPaused = !isPaused"
-      />
+      <UTooltip :text="pauseLabel">
+        <UButton
+          :icon="isPaused ? 'i-lucide-play' : 'i-lucide-pause'"
+          :aria-label="pauseLabel"
+          @click="isPaused = !isPaused"
+        />
+      </UTooltip>
     </div>
   </div>
 </template>

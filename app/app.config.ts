@@ -25,6 +25,9 @@ export default defineAppConfig({
     container: {
       base: 'px-5'
     },
+    header: {
+      slots: { root: 'bg-default backdrop-blur-none' }
+    },
     modal: {
       slots: { title: 'text-lg' }
     },
@@ -38,11 +41,11 @@ export default defineAppConfig({
     select: { ...field, slots: touchItem },
     selectMenu: { ...field, slots: touchItem },
     inputMenu: { ...field, slots: touchItem },
-    dropdownMenu: { slots: touchItem },
+    dropdownMenu: { slots: { ...touchItem, itemDescription: 'font-normal' } },
     formField: {
       slots: { label: 'font-semibold text-highlighted' },
       variants: {
-        size: { xl: { root: 'text-sm sm:text-base' } }
+        size: { xl: { root: 'text-sm sm:text-base', help: 'text-sm', error: 'text-sm' } }
       }
     },
     button: {

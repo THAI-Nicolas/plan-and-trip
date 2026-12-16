@@ -180,16 +180,42 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 - **Chercher des fichiers UNIQUEMENT dans le dossier de ce projet.** Ne jamais fouiller ni ouvrir de fichiers ailleurs sur le PC (Téléchargements, Documents, autres projets, autres disques…) : tout ce qui est utile est ici. Si un fichier manque, le signaler et demander, sans le chercher ailleurs.
 - Lire `docs/roadmap.md` en début de session ; lire `docs/specs.md` avant toute fonctionnalité.
 - **Ne jamais commiter ni pousser sans demande explicite.** Avant tout développement, proposer un découpage en commits avec leurs messages et attendre la validation (voir « Git et commits »).
-- **Avant de créer ou de modifier un écran, un composant ou un texte affiché, charger le skill `perfect-ux-ui`** et appliquer ses règles (`references/regles.md`), pour une interface sobre, sans marque d'interface générée par IA.
-  - Pour un nouvel écran : définir d'abord sa tâche et ce qu'on doit y voir en premier, puis passer chaque élément à la grille du skill. Le relire sur captures avant de rendre la main.
-  - En cas de contradiction, `docs/specs.md` et ce fichier priment (charte, rédaction, responsive, commits).
-  - Les captures se font avec `tests/capture.mjs` : ne pas installer Playwright ni les scripts du skill.
-  - Son chantier en six étapes ne sert que pour un audit complet, sur demande.
-  - Si le skill n'est pas installé, le signaler au développeur.
+- Utiliser les skills au moment prévu : voir la section « Skills ».
 - Ne pas ajouter de dépendance sans le signaler et justifier.
 - Ne rien coder hors du périmètre de `docs/specs.md` ; en cas de doute, demander.
 - En fin de fonctionnalité : cocher `docs/roadmap.md`. Toute nouvelle décision prise en session : une ligne dans la section « Décisions » de la roadmap.
 - Si une règle de ce fichier semble fausse ou bloquante, le dire plutôt que la contourner.
+
+## Skills — lequel, à quel moment
+
+Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
+
+**Pour chaque écran**
+
+| Moment | Skill | Pour quoi |
+|---|---|---|
+| Avant de créer ou de modifier un écran, un composant ou un texte affiché | `perfect-ux-ui` | Interface sobre, sans marque d'interface générée par IA : tâche de l'écran d'abord, puis sa grille sur chaque élément (`references/regles.md`) |
+| Une fois l'écran codé, avant de rendre la main | `web-design-guidelines` | Relire les fichiers modifiés : focus, formulaires, textes longs, animations, états |
+
+**Quand le sujet se présente**
+
+| Situation | Skill |
+|---|---|
+| Composant interactif que Nuxt UI ne fournit pas tel quel (glisser-déposer, carte, messages en direct) ou problème d'accessibilité | `accessibility` |
+| Sécurité : envoi de fichier, en-têtes HTTP, géolocalisation, configuration Nginx | `best-practices` |
+| Page lente ou lourde : images, polices, carte, cache, requêtes | `performance` |
+| Affichage qui saute, image principale lente, clic qui répond tard | `core-web-vitals` |
+| Pages publiques seulement (landing, titres, descriptions, `robots.txt`) | `seo` |
+
+**Pour un bilan complet** : `web-quality-audit`, avant le rendu ou sur demande. Il couvre les cinq précédents. Les moments prévus sont dans `docs/roadmap.md`.
+
+**Règles communes**
+- `docs/specs.md` et ce fichier priment toujours sur un skill. À ignorer dans `web-design-guidelines` : majuscule à chaque mot, « … » à la fin des exemples de champ, `&` à la place de « et », mode sombre, détection de la langue. À ignorer dans les autres : les exemples React et Next.js.
+- Ne rien installer pour un skill (Playwright, Lighthouse, axe, serveur MCP) sans demander. Les captures se font avec `tests/capture.mjs`.
+- Un audit donne une liste de défauts classés. Corriger ensuite, avec un découpage en commits validé. Dire ce qui a été mesuré et ce qui vient seulement de la lecture du code.
+- Corriger un défaut réel, pas un score.
+- Le chantier en six étapes de `perfect-ux-ui` ne sert qu'à la finalisation ou sur demande.
+- Ces skills sont installés sur le PC du développeur, pas dans le repo. S'il en manque un, le signaler.
 
 ## Identité visuelle
 
