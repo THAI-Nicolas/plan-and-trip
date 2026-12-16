@@ -25,7 +25,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
   >
     <template #left>
       <NuxtLink to="/">
-        <UiLogo />
+        <UiLogo animated />
       </NuxtLink>
     </template>
 

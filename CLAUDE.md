@@ -33,6 +33,7 @@ Ne pas dupliquer leur contenu ici. En cas de contradiction, `docs/specs.md` fait
 - **Carte** : Leaflet (`@nuxtjs/leaflet`), tuiles OpenStreetMap, géocodage **Photon** (komoot) via une route serveur.
 - **Temps réel** (bonus, phase 6) : WebSocket Nitro (`defineWebSocketHandler`, option `nitro.experimental.websocket` — vérifier dans la doc de la version installée).
 - **Glisser-déposer** : `vue-draggable-plus`.
+- **Animations** : GSAP et Lenis (défilement fluide), sur la OnePage seulement, chargés à la demande par `useGsap` et `useSmoothScroll`.
 - **Dates** : `Intl` natif, pas de librairie de dates. Fuseau d'une étape déduit des coordonnées (`@photostructure/tz-lookup`, côté serveur).
 - **Gestionnaire de paquets** : **npm**. **Pas de Docker.** Tests de régression en local uniquement (voir « Tests »).
 - **Hébergement** : VPS perso — Node + PM2 + Nginx (HTTPS obligatoire : géolocalisation et WebSocket) + PostgreSQL.
