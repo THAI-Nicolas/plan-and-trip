@@ -13,36 +13,27 @@
       <p class="text-sm text-navy-200">
         Projet étudiant de BUT MMI.
       </p>
-      <p
-        v-for="credit in PHOTO_CREDITS"
-        :key="credit.place"
-        class="text-sm text-navy-200"
-      >
-        Photo de {{ credit.place }} recadrée, par
-        <a
-          :href="credit.source"
-          class="rounded-sm underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-        >{{ credit.author }}</a>,
-        licence
-        <a
-          :href="credit.license"
-          class="rounded-sm underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-        >CC BY-SA 4.0</a>.
-      </p>
     </template>
 
     <template #right>
-      <nav aria-label="Pied de page">
-        <ul class="flex flex-wrap gap-x-6">
+      <nav
+        aria-label="Pied de page"
+        class="flex flex-col gap-3"
+      >
+        <ul
+          v-for="(links, i) in [LANDING_SECTIONS, LEGAL_PAGES]"
+          :key="i"
+          class="flex flex-wrap gap-x-6 gap-y-2"
+        >
           <li
-            v-for="section in LANDING_SECTIONS"
-            :key="section.to"
+            v-for="link in links"
+            :key="link.to"
           >
             <NuxtLink
-              :to="section.to"
+              :to="link.to"
               class="inline-flex items-center rounded-sm text-sm font-semibold text-white underline-offset-4 outline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white pointer-coarse:min-h-11"
             >
-              {{ section.label }}
+              {{ link.label }}
             </NuxtLink>
           </li>
         </ul>

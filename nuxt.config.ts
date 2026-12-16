@@ -2,7 +2,8 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
   $development: {
     runtimeConfig: {
-      uploadDir: '.data/uploads'
+      uploadDir: '.data/uploads',
+      public: { contactEmail: 'contact@planandtrip.test' }
     }
   },
   devtools: { enabled: true },
@@ -21,6 +22,10 @@ export default defineNuxtConfig({
     databaseUrl: '',
     // Remplacé par NUXT_UPLOAD_DIR
     uploadDir: '',
+    public: {
+      // Remplacé par NUXT_PUBLIC_CONTACT_EMAIL
+      contactEmail: ''
+    },
     session: {
       maxAge: 60 * 60 * 24 * 30 // 30 jours
     }

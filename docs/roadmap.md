@@ -38,6 +38,7 @@
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
   - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
+  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL`, ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes
   - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
@@ -62,6 +63,7 @@
 ## Phase 4 — Carte
 
 - [ ] Carte Leaflet côté client, tuiles OSM, attribution
+- [ ] `/confidentialite` : ajouter OpenStreetMap (adresse IP envoyée) et Photon, dès que la carte ou le géocodage est en ligne
 - [ ] Pins numérotés des étapes, lignes entre étapes consécutives
 - [ ] Bascule Liste/Carte (mobile), côte à côte (ordinateur)
 
@@ -72,6 +74,7 @@
 - [ ] Messages et bandeaux « limite atteinte », compteurs
 - [ ] Écran `/premium` + tunnel de paiement simulé + retour en Gratuit
 - [ ] Export JSON des données
+- [ ] `/confidentialite` et `/conditions` : remplacer la demande par e-mail par les boutons d'export et de suppression
 - [ ] Suppression de compte (transferts, suppression des données privées, anonymisation)
 
 ## Phase 6 — Temps réel (bonus, Pro)
@@ -82,6 +85,7 @@
 - [ ] Statuts manuels « je pars / je suis arrivé »
 - [ ] Couleurs des pins selon les statuts
 - [ ] Purge des positions en fin de voyage
+- [ ] `/confidentialite` : ajouter la position (accord, durée, qui la voit)
 
 ## Phase 7 — OnePage
 
@@ -158,4 +162,5 @@
 | 2026-12-16 | Photos de la OnePage en AVIF et WebP, de 800 à 2560 px, créées hors du repo | Chaque écran charge une image à sa taille, sans dépendance de plus |
 | 2026-12-16 | GSAP et Lenis ajoutés, chargés à la demande par `useGsap` et `useSmoothScroll`, sans plugin global | L'application ne les télécharge pas. Page fixe si les animations sont réduites, défilement naturel sur écran tactile |
 | 2026-12-16 | Photos remplacées par des originaux de 4800 px ou plus, en licence libre, sur la OnePage, la connexion et les couvertures. Zermatt remplace Lauterbrunnen, l'identifiant `lauterbrunnen` reste en base | Les anciennes photos manquaient de détail en grand écran. Pas de migration pour un simple nom |
+| 2026-12-16 | Pages légales : mentions, confidentialité, conditions. Ni bandeau de cookies ni conditions de vente | Le seul cookie est indispensable, et le paiement est simulé |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |

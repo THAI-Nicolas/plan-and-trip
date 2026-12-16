@@ -1,8 +1,10 @@
 <script setup lang="ts">
 const { loggedIn } = useUserSession()
 
-// Transparent en haut de page, pour laisser voir la photo du premier écran
+// Transparent en haut de l'accueil, pour laisser voir la photo du premier écran
+const route = useRoute()
 const isAtTop = ref(true)
+const isOverHero = computed(() => route.path === '/' && isAtTop.value)
 
 function updateIsAtTop() {
   isAtTop.value = window.scrollY < 8
@@ -20,7 +22,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
   <UHeader
     :toggle="false"
     class="transition-colors"
-    :class="isAtTop && 'border-transparent bg-transparent'"
+    :class="isOverHero && 'border-transparent bg-transparent'"
     :ui="{ container: 'px-6' }"
   >
     <template #left>
@@ -45,14 +47,14 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
       </ul>
     </nav>
 
-    <!-- En haut de page, ces boutons sont déjà dans le premier écran -->
+    <!-- En haut de l'accueil, ces boutons sont déjà dans le premier écran -->
     <template #right>
       <Transition
         enter-active-class="transition-opacity"
         enter-from-class="opacity-0"
       >
         <div
-          v-if="!isAtTop"
+          v-if="!isOverHero"
           class="flex items-center gap-1.5"
         >
           <UButton

@@ -282,6 +282,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/` | OnePage (phase 7). En attendant : page simple avec « Se connecter » / « Créer un compte » | public, prérendu |
 | `/connexion`, `/inscription` | Formulaires | public |
 | `/mot-de-passe-oublie` | « Bientôt disponible » | public |
+| `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales, liées depuis le pied de page et l'inscription | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
 | `/voyages` | **Mes voyages** | connecté |
 | `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |

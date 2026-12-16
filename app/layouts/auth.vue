@@ -7,7 +7,7 @@
         </NuxtLink>
       </header>
 
-      <main class="flex flex-1 justify-center px-6 py-8 lg:pt-28 lg:short:pt-8">
+      <main class="flex flex-1 justify-center px-6 py-8 lg:pt-28 lg:short:py-4">
         <div class="w-full max-w-104">
           <slot />
         </div>

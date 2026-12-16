@@ -76,6 +76,21 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
       >
         Se connecter
       </ULink>
+      <!-- Nouvel onglet, pour ne pas perdre la saisie en cours -->
+      <p class="mt-6 short:mt-2">
+        En créant un compte, tu acceptes les
+        <a
+          href="/conditions"
+          target="_blank"
+          class="text-secondary underline underline-offset-2"
+        >conditions d'utilisation</a>.
+        Lis aussi la page
+        <a
+          href="/confidentialite"
+          target="_blank"
+          class="text-secondary underline underline-offset-2"
+        >Confidentialité</a>.
+      </p>
     </template>
   </UAuthForm>
 </template>

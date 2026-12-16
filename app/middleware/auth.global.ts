@@ -1,4 +1,7 @@
-const PUBLIC_PAGES = ['index', 'connexion', 'inscription', 'mot-de-passe-oublie']
+const PUBLIC_PAGES = [
+  'index', 'connexion', 'inscription', 'mot-de-passe-oublie',
+  'mentions-legales', 'confidentialite', 'conditions'
+]
 const GUEST_PAGES = ['connexion', 'inscription']
 
 export default defineNuxtRouteMiddleware((to) => {
