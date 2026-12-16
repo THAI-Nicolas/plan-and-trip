@@ -4,6 +4,8 @@
 @theme static {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
 
+  --text-xs: max(12px, 0.75rem);
+
   /* Bleu marine : #16324F est la nuance 900 */
   --color-navy-50: #F3F7FC;
   --color-navy-100: #E4EEF9;
@@ -39,6 +41,14 @@
 
   /* rounded-md (boutons, champs) vaut 1,5 fois cette valeur, soit 10px */
   --ui-radius: calc(0.625rem / 1.5);
+}
+
+@layer base {
+  @media (min-width: 64rem) and (pointer: fine) {
+    html {
+      font-size: clamp(0.875rem, 0.3475rem + 0.5495vw, 1rem);
+    }
+  }
 }
 
 /* Titres par défaut, modifiables au cas par cas avec les classes Tailwind */
