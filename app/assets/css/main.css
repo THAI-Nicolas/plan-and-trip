@@ -76,3 +76,12 @@
     @apply cursor-pointer;
   }
 }
+
+/* Sous 16px, l'iPhone zoome quand on touche un champ. Hors de @layer pour passer devant les classes text-sm. */
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
