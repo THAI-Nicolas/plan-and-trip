@@ -7,6 +7,7 @@ const toast = useToast()
 
 const items = computed<DropdownMenuItem[][]>(() => [
   [{ type: 'label', label: user.value?.displayName, description: user.value?.email }],
+  [{ label: 'Profil', to: '/profil' }],
   [{ label: 'Se déconnecter', onSelect: onLogout }]
 ])
 
