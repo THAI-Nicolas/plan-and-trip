@@ -13,6 +13,22 @@
       <p class="text-sm text-navy-200">
         Projet étudiant de BUT MMI.
       </p>
+      <p
+        v-for="credit in PHOTO_CREDITS"
+        :key="credit.place"
+        class="text-sm text-navy-200"
+      >
+        Photo de {{ credit.place }} recadrée, par
+        <a
+          :href="credit.source"
+          class="rounded-sm underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+        >{{ credit.author }}</a>,
+        licence
+        <a
+          :href="credit.license"
+          class="rounded-sm underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+        >CC BY-SA 4.0</a>.
+      </p>
     </template>
 
     <template #right>

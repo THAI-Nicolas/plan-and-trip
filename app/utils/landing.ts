@@ -2,3 +2,13 @@
 export const LANDING_SECTIONS = [
   { label: 'Fonctions', to: '/#fonctions' }
 ]
+
+// Photos dont la licence impose de citer l'auteur. Les autres sont en CC0.
+export const PHOTO_CREDITS = [
+  {
+    place: 'Chefchaouen',
+    author: 'Fbrandao.1963',
+    source: 'https://commons.wikimedia.org/wiki/File:2018_01_(Blue)_-_Chaouen.jpg',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'
+  }
+]
