@@ -71,8 +71,8 @@ useGsap(root, (gsap) => {
 
     <LandingPhoto
       data-photo
-      name="lauterbrunnen"
-      alt="Village de Lauterbrunnen et sa cascade, en Suisse"
+      name="zermatt"
+      alt="Sommet enneigé du Cervin au-dessus de Zermatt, en Suisse"
       sizes="(min-width: 64rem) max(100vw, 150svh), 100vw"
       priority
       class="min-h-72 flex-1 motion-safe:*:[img]:animate-settle lg:absolute lg:inset-0 lg:min-h-0"

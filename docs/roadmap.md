@@ -157,4 +157,5 @@
 | 2026-12-16 | OnePage : titres plus grands que dans l'application, boutons de l'en-tête visibles seulement après le premier écran | Donner plus de présence à la page, ne pas répéter deux fois les mêmes boutons |
 | 2026-12-16 | Photos de la OnePage en AVIF et WebP, de 800 à 2560 px, créées hors du repo | Chaque écran charge une image à sa taille, sans dépendance de plus |
 | 2026-12-16 | GSAP et Lenis ajoutés, chargés à la demande par `useGsap` et `useSmoothScroll`, sans plugin global | L'application ne les télécharge pas. Page fixe si les animations sont réduites, défilement naturel sur écran tactile |
+| 2026-12-16 | Photos remplacées par des originaux de 4800 px ou plus, en licence libre, sur la OnePage, la connexion et les couvertures. Zermatt remplace Lauterbrunnen, l'identifiant `lauterbrunnen` reste en base | Les anciennes photos manquaient de détail en grand écran. Pas de migration pour un simple nom |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
