@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { name, alt = '', ratio = 3 / 2, priority = false } = defineProps<{
+const { name, alt = '', sizes, ratio = 3 / 2, priority = false } = defineProps<{
   name: string
   // Texte vide quand la photo n'apporte pas d'information
   alt?: string
@@ -11,6 +11,20 @@ const { name, alt = '', ratio = 3 / 2, priority = false } = defineProps<{
 }>()
 
 const WIDTH = 1920
+
+// Demandée dès l'en-tête de la page, sinon elle attend derrière les fichiers JavaScript
+if (priority) {
+  useHead({
+    link: [{
+      rel: 'preload',
+      as: 'image',
+      type: 'image/avif',
+      imagesrcset: getPhotoSrcset(name, 'avif'),
+      imagesizes: sizes,
+      fetchpriority: 'high'
+    }]
+  })
+}
 </script>
 
 <template>

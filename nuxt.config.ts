@@ -35,8 +35,25 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 24 * 30 // 30 jours
     }
   },
+  // Créées une fois au build : le serveur n'a plus qu'à envoyer le fichier
+  routeRules: {
+    '/': { prerender: true },
+    '/mentions-legales': { prerender: true },
+    '/confidentialite': { prerender: true },
+    '/conditions': { prerender: true }
+  },
   compatibilityDate: '2026-12-15',
+  nitro: {
+    compressPublicAssets: { gzip: true, brotli: true }
+  },
   hooks: {
+    // Ces valeurs sont écrites dans les pages créées au build : les ajouter après ne change rien
+    'build:before'() {
+      if (process.env.NODE_ENV !== 'production') return
+      for (const name of ['NUXT_PUBLIC_SITE_URL', 'NUXT_PUBLIC_CONTACT_EMAIL']) {
+        if (!process.env[name]) console.warn(`${name} est vide. À remplir dans le .env avant le build de mise en ligne.`)
+      }
+    },
     // Par défaut, Nuxt précharge toutes les images importées, même celles qui ne s'affichent pas.
     'build:manifest'(manifest) {
       for (const file of Object.values(manifest)) {

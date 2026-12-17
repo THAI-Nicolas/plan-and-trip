@@ -38,8 +38,9 @@
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
   - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
-  - Référencement : remplir `NUXT_PUBLIC_SITE_URL`, puis déclarer `/sitemap.xml` dans la Search Console
-  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL`, ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes
+  - Référencement : remplir `NUXT_PUBLIC_SITE_URL` **avant le build** (les pages publiques sont créées à ce moment), puis déclarer `/sitemap.xml` dans la Search Console
+  - Vitesse : HTTP/2 et compression des réponses du serveur (`gzip_types`, dont JSON) dans Nginx. Les fichiers, eux, sont déjà compressés au build
+  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build, ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes
   - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
@@ -90,8 +91,8 @@
 
 ## Phase 7 — OnePage
 
-- [ ] Landing `/` prérendue (layout `public`), animations GSAP (composable `useGsap`), défilement fluide Lenis
-- [ ] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
+- [x] Landing `/` prérendue (layout `public`), animations GSAP (composable `useGsap`), défilement fluide Lenis
+- [x] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
 - [ ] Logo final (symbole + wordmark) et son animation appliqués
 - [ ] Contrôle avec les skills `seo` et `core-web-vitals`
 
@@ -166,4 +167,5 @@
 | 2026-12-16 | Pages légales : mentions, confidentialité, conditions. Ni bandeau de cookies ni conditions de vente | Le seul cookie est indispensable, et le paiement est simulé |
 | 2026-12-16 | OnePage : écran de chargement une fois par visite, de 1 à 2 secondes | Présenter la marque et masquer l'arrivée de la photo, sans ralentir les visites suivantes |
 | 2026-12-17 | Pages en `noindex` par défaut, les pages publiques s'ouvrent aux moteurs avec `usePublicSeo` | Une page oubliée reste hors des moteurs de recherche, comme elle reste protégée |
+| 2026-12-17 | Accueil et pages légales créés au build, fichiers compressés en gzip et brotli | En 4G lente, l'accueil s'affiche en 1,5 s au lieu de 4,5 s |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
