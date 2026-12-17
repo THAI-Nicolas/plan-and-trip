@@ -38,6 +38,9 @@
 - [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
   - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
+  - Référencement : remplir `NUXT_PUBLIC_SITE_URL` **avant le build** (les pages publiques sont créées à ce moment), puis déclarer `/sitemap.xml` dans la Search Console
+  - Vitesse : HTTP/2 et compression des réponses du serveur (`gzip_types`, dont JSON) dans Nginx. Les fichiers, eux, sont déjà compressés au build
+  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build, ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes
   - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
@@ -62,6 +65,7 @@
 ## Phase 4 — Carte
 
 - [ ] Carte Leaflet côté client, tuiles OSM, attribution
+- [ ] `/confidentialite` : ajouter OpenStreetMap (adresse IP envoyée) et Photon, dès que la carte ou le géocodage est en ligne
 - [ ] Pins numérotés des étapes, lignes entre étapes consécutives
 - [ ] Bascule Liste/Carte (mobile), côte à côte (ordinateur)
 
@@ -72,6 +76,7 @@
 - [ ] Messages et bandeaux « limite atteinte », compteurs
 - [ ] Écran `/premium` + tunnel de paiement simulé + retour en Gratuit
 - [ ] Export JSON des données
+- [ ] `/confidentialite` et `/conditions` : remplacer la demande par e-mail par les boutons d'export et de suppression
 - [ ] Suppression de compte (transferts, suppression des données privées, anonymisation)
 
 ## Phase 6 — Temps réel (bonus, Pro)
@@ -82,11 +87,13 @@
 - [ ] Statuts manuels « je pars / je suis arrivé »
 - [ ] Couleurs des pins selon les statuts
 - [ ] Purge des positions en fin de voyage
+- [ ] `/confidentialite` : ajouter la position (accord, durée, qui la voit)
 
 ## Phase 7 — OnePage
 
-- [ ] Landing `/` prérendue (layout `public`), animations GSAP (plugin `.client`)
-- [ ] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
+- [x] Landing `/` prérendue (layout `public`), animations GSAP (composable `useGsap`), défilement fluide Lenis
+- [x] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
+- [ ] Aperçus provisoires de l'application (`LandingApp*.vue`) remplacés par les vrais écrans
 - [ ] Logo final (symbole + wordmark) et son animation appliqués
 - [ ] Contrôle avec les skills `seo` et `core-web-vitals`
 
@@ -153,4 +160,16 @@
 | 2026-12-16 | `/profil` : formulaires dans la page, sans panneau latéral | Toute la page sert à modifier ses informations |
 | 2026-12-16 | Changer de mot de passe garde la session de l'appareil utilisé | L'utilisateur vient de prouver son identité sur cet appareil |
 | 2026-12-16 | Avatar recadré et réduit à 512 px dans le navigateur | Image légère, position GPS retirée, sans dépendance côté serveur |
+| 2026-12-16 | OnePage commencée avant la phase 7. Page classique avec de grandes photos, sans aperçu de l'application | La démonstration au fil de la page était trop compliquée, et les écrans finaux n'existent pas encore |
+| 2026-12-16 | OnePage : titres plus grands que dans l'application, boutons de l'en-tête visibles seulement après le premier écran | Donner plus de présence à la page, ne pas répéter deux fois les mêmes boutons |
+| 2026-12-16 | Photos de la OnePage en AVIF et WebP, de 800 à 2560 px, créées hors du repo | Chaque écran charge une image à sa taille, sans dépendance de plus |
+| 2026-12-16 | GSAP et Lenis ajoutés, chargés à la demande par `useGsap` et `useSmoothScroll`, sans plugin global | L'application ne les télécharge pas. Page fixe si les animations sont réduites, défilement naturel sur écran tactile |
+| 2026-12-16 | Photos remplacées par des originaux de 4800 px ou plus, en licence libre, sur la OnePage, la connexion et les couvertures. Zermatt remplace Lauterbrunnen, l'identifiant `lauterbrunnen` reste en base | Les anciennes photos manquaient de détail en grand écran. Pas de migration pour un simple nom |
+| 2026-12-16 | Pages légales : mentions, confidentialité, conditions. Ni bandeau de cookies ni conditions de vente | Le seul cookie est indispensable, et le paiement est simulé |
+| 2026-12-16 | OnePage : écran de chargement une fois par visite, de 1 à 2 secondes | Présenter la marque et masquer l'arrivée de la photo, sans ralentir les visites suivantes |
+| 2026-12-17 | Pages en `noindex` par défaut, les pages publiques s'ouvrent aux moteurs avec `usePublicSeo` | Une page oubliée reste hors des moteurs de recherche, comme elle reste protégée |
+| 2026-12-17 | Accueil et pages légales créés au build, fichiers compressés en gzip et brotli | En 4G lente, l'accueil s'affiche en 1,5 s au lieu de 4,5 s |
+| 2026-12-17 | Page suivante chargée au survol du lien, et non dès qu'il est visible | 35 % de JavaScript en moins sur l'accueil, sans ralentir le passage d'une page à l'autre |
+| 2026-12-17 | OnePage : premier écran avec la photo du lac Moraine, le texte au centre et un aperçu provisoire de l'application. « Se connecter » toujours visible dans l'en-tête | Montrer tout de suite à quoi sert l'application. L'aperçu remplace la page sans aperçu décidée la veille |
+| 2026-12-17 | Pied de page : deux colonnes, « Le site » et « Informations », avec la phrase « Ton voyage, étape par étape. » | Seule phrase d'accroche du site. Le projet étudiant reste cité dans les mentions légales |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |

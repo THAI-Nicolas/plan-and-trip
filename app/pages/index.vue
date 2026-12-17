@@ -1,41 +1,52 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'public' })
 
-const { loggedIn } = useUserSession()
+useSmoothScroll()
+
+const siteUrl = useSiteUrl()
+const description = `Prépare ton itinéraire, tes activités et ton budget, seul ou avec tes amis. Gratuit jusqu'à ${PLAN_TRIP_LIMITS.free} voyages.`
+
+usePublicSeo({ title: 'Planifier un voyage seul ou en groupe', description })
+
+// Données lues par les moteurs de recherche pour identifier le site et l'application
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          'name': 'plan&trip',
+          'alternateName': 'planandtrip',
+          'url': siteUrl,
+          'inLanguage': 'fr'
+        },
+        {
+          '@type': 'WebApplication',
+          'name': 'plan&trip',
+          'url': siteUrl,
+          description,
+          'applicationCategory': 'TravelApplication',
+          'operatingSystem': 'Web',
+          'inLanguage': 'fr',
+          'offers': { '@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR' }
+        }
+      ]
+    })
+  }]
+})
 </script>
 
 <template>
-  <UContainer class="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-8 text-center">
-    <div class="flex flex-col gap-3">
-      <h1>Prépare ton voyage</h1>
-      <p class="text-muted">
-        Organise tes étapes, ton budget et tes notes. Pars seul ou en groupe.
-      </p>
-    </div>
-
-    <UButton
-      v-if="loggedIn"
-      to="/voyages"
-      size="lg"
-      label="Mes voyages"
-    />
-    <div
-      v-else
-      class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
-    >
-      <UButton
-        to="/inscription"
-        size="lg"
-        label="Créer un compte"
-        class="justify-center"
-      />
-      <UButton
-        to="/connexion"
-        size="lg"
-        variant="outline"
-        label="Se connecter"
-        class="justify-center"
-      />
-    </div>
-  </UContainer>
+  <div>
+    <LandingLoader />
+    <LandingHero />
+    <LandingStatement />
+    <LandingFeatures />
+    <LandingGallery />
+    <LandingPricing />
+    <LandingQuestions />
+    <LandingClosing />
+  </div>
 </template>

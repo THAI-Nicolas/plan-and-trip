@@ -66,6 +66,13 @@ export default defineAppConfig({
         { square: true, size: ['md', 'lg', 'xl'], class: 'justify-center pointer-coarse:min-h-11 pointer-coarse:min-w-11' }
       ]
     },
+    tabs: {
+      // Le gris par défaut des onglets inactifs est trop pâle (4,35:1)
+      slots: { trigger: 'data-[state=inactive]:text-default' },
+      variants: {
+        size: { md: { trigger: touchHeight } }
+      }
+    },
     avatar: {
       variants: {
         color: { neutral: { fallback: 'font-semibold text-primary' } }

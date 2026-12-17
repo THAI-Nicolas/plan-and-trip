@@ -282,6 +282,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/` | OnePage (phase 7). En attendant : page simple avec « Se connecter » / « Créer un compte » | public, prérendu |
 | `/connexion`, `/inscription` | Formulaires | public |
 | `/mot-de-passe-oublie` | « Bientôt disponible » | public |
+| `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales, liées depuis le pied de page et l'inscription | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
 | `/voyages` | **Mes voyages** | connecté |
 | `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
@@ -323,7 +324,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 - **Logo** : `plan&trip` en Plus Jakarta Sans Bold. Esperluette en `#176E70` sur fond clair, en `#34AFB2` sur fond foncé. Favicon et icône d'app : l'esperluette seule.
 - **Apparition du logo** (landing, connexion) : « plan » glisse, l'esperluette apparaît avec un léger rebond, puis « trip » suit. 1 seconde maximum.
-- **Écran de chargement** : le contour de l'esperluette se dessine comme un trajet, puis se remplit. En boucle.
+- **Écran de chargement** (OnePage, une fois par visite) : fond bleu marine, le logo s'assemble, puis le rideau monte. Il part quand la photo est prête, après 1 à 2 secondes. Jamais avec les animations réduites, ni en arrivant d'une autre page du site.
 - **Variante trajet** : un point (ou un petit avion) suit le contour de l'esperluette. Le logo fixe ne contient jamais d'avion.
 - Avec `prefers-reduced-motion` : logo affiché directement, sans animation.
 

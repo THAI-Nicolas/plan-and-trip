@@ -4,6 +4,9 @@ import { fr } from '@nuxt/ui/locale'
 useHead({
   titleTemplate: title => title ? `${title} | plan&trip` : 'plan&trip'
 })
+
+// Par défaut, une page reste hors des moteurs de recherche. Les pages publiques utilisent usePublicSeo.
+useSeoMeta({ robots: 'noindex' })
 </script>
 
 <template>

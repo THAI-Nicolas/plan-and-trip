@@ -1,0 +1,84 @@
+<script setup lang="ts">
+definePageMeta({ layout: 'public' })
+</script>
+
+<template>
+  <LegalPage
+    title="Confidentialité"
+    description="Données enregistrées par plan&amp;trip, durée de conservation et droits sur tes données."
+    updated-at="16 décembre 2026"
+  >
+    <LegalSection title="Responsable de tes données">
+      <p>
+        Nicolas Thaï, éditeur de plan&amp;trip, est responsable de tes données.
+        Pour toute question, écris à <LegalContact />.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Données enregistrées">
+      <ul>
+        <li>Ton nom affiché et ton adresse e-mail</li>
+        <li>Ton mot de passe, sous une forme chiffrée que personne ne peut lire</li>
+        <li>Les informations facultatives de ton profil, comme ta photo ou tes préférences de voyage</li>
+        <li>Tes voyages et tout ce que tu y ajoutes</li>
+      </ul>
+    </LegalSection>
+
+    <LegalSection title="Utilisation">
+      <p>
+        Ces données servent à faire fonctionner ton compte et tes voyages, selon les conditions d'utilisation.
+        Elles ne sont ni vendues, ni utilisées pour de la publicité.
+      </p>
+      <p>
+        Ton adresse IP sert à bloquer les tentatives de connexion trop nombreuses.
+        Elle protège les comptes, dans l'intérêt de tous.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Accès à tes données">
+      <p>
+        Les membres d'un voyage voient son contenu, ton nom et ta photo.
+        Tes dépenses personnelles restent visibles par toi seul.
+      </p>
+      <p>
+        Les données sont stockées chez <NuxtLink to="/mentions-legales">notre hébergeur</NuxtLink>.
+        Elles ne sont transmises à aucun autre service.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Durée de conservation">
+      <p>
+        Les données de ton compte sont gardées jusqu'à sa suppression.
+        Ton adresse IP ne sert plus après une heure, et n'est pas enregistrée en base.
+      </p>
+      <p>
+        Après la suppression, tes dépenses partagées et tes messages restent visibles sans ton nom.
+        Les comptes des autres membres restent ainsi justes.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Tes droits">
+      <p>
+        Tu peux consulter, corriger, récupérer ou supprimer tes données.
+        Tu peux aussi t'opposer à leur utilisation ou la limiter.
+      </p>
+      <p>
+        Ton profil se modifie dans ton compte.
+        Pour le reste, écris à <LegalContact />, la réponse arrive sous un mois.
+      </p>
+      <p>
+        Si la réponse ne te convient pas, tu peux <a href="https://www.cnil.fr/fr/plaintes">adresser une plainte à la CNIL</a>.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Cookie">
+      <p>
+        Un seul cookie est utilisé, pour garder ta connexion ouverte pendant 30 jours.
+        Il est indispensable, donc ton accord n'est pas demandé.
+      </p>
+      <p>
+        Ton navigateur retient aussi que tu as déjà vu l'accueil, jusqu'à la fermeture de l'onglet.
+      </p>
+    </LegalSection>
+  </LegalPage>
+</template>

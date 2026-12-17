@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth' })
-useHead({ title: 'Se connecter' })
+usePublicSeo({ title: 'Se connecter', description: 'Connecte-toi à plan&trip pour retrouver tes voyages.' })
 </script>
 
 <template>

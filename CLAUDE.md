@@ -33,6 +33,7 @@ Ne pas dupliquer leur contenu ici. En cas de contradiction, `docs/specs.md` fait
 - **Carte** : Leaflet (`@nuxtjs/leaflet`), tuiles OpenStreetMap, géocodage **Photon** (komoot) via une route serveur.
 - **Temps réel** (bonus, phase 6) : WebSocket Nitro (`defineWebSocketHandler`, option `nitro.experimental.websocket` — vérifier dans la doc de la version installée).
 - **Glisser-déposer** : `vue-draggable-plus`.
+- **Animations** : GSAP et Lenis (défilement fluide), sur la OnePage seulement, chargés à la demande par `useGsap` et `useSmoothScroll`.
 - **Dates** : `Intl` natif, pas de librairie de dates. Fuseau d'une étape déduit des coordonnées (`@photostructure/tz-lookup`, côté serveur).
 - **Gestionnaire de paquets** : **npm**. **Pas de Docker.** Tests de régression en local uniquement (voir « Tests »).
 - **Hébergement** : VPS perso — Node + PM2 + Nginx (HTTPS obligatoire : géolocalisation et WebSocket) + PostgreSQL.
@@ -55,8 +56,8 @@ Variables d'environnement (`.env`, modèle dans `.env.example`, jamais commité)
 ```
 app/
   pages/            # / (landing), /connexion, /inscription, /voyages/**, /profil, /premium
-  layouts/          # default (app), public (landing + auth)
-  components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, ui/
+  layouts/          # default (app), public (landing), auth (connexion, inscription)
+  components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, landing/, ui/
   composables/      # useTrip, useBudget, useRealtime… (logique côté client)
   middleware/       # auth.global.ts (toute page est protégée, sauf la liste des pages publiques)
   assets/css/main.css   # @import "tailwindcss"; @import "@nuxt/ui";
@@ -130,7 +131,7 @@ Référence : écran de 1920 px à 100 %. Tout est réglé dans le thème (`main
 | Liste et carte | côte à côte dès `lg:`, sinon bascule Liste / Carte |
 | Slideover et modale | le corps défile, le titre et les boutons restent visibles |
 | Barre d'onglets mobile | respecter `env(safe-area-inset-bottom)` |
-| Hauteur plein écran | `dvh`, jamais `vh` |
+| Hauteur plein écran | `dvh`, jamais `vh`. `svh` pour une photo plein écran dans une page qui défile, sinon elle change de taille pendant le défilement |
 | Nom, e-mail ou lien long | `min-w-0` et `truncate`, ou retour à la ligne |
 | Épingle Leaflet | `L.divIcon` avec `iconSize: null`, taille en CSS |
 | Action au survol | toujours visible sur écran tactile (`pointer-coarse:`) |
@@ -215,6 +216,8 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 
 **Pour un bilan complet** : `web-quality-audit`, avant le rendu ou sur demande. Il couvre les cinq précédents. Les moments prévus sont dans `docs/roadmap.md`.
 
+**OnePage (`/`)** : `design-taste-frontend` remplace `perfect-ux-ui`. La charte, Nuxt UI et les règles de rédaction priment sur ce skill : ne reprendre ni ses palettes, ni ses polices, ni son kit CSS et JS.
+
 **Règles communes**
 - `docs/specs.md` et ce fichier priment toujours sur un skill. À ignorer dans `web-design-guidelines` : majuscule à chaque mot, « … » à la fin des exemples de champ, `&` à la place de « et », mode sombre, détection de la langue. À ignorer dans les autres : les exemples React et Next.js.
 - Ne rien installer pour un skill (Playwright, Lighthouse, axe, serveur MCP) sans demander. Les captures se font avec `tests/capture.mjs`.
@@ -244,6 +247,8 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | `h1` | titre de la page | 24 px | 36 px |
 | `h2` | section | 20 px | 24 px |
 | `h3` | carte, étape | 16 px | 18 px |
+
+  Sur la OnePage seulement, les titres sont plus grands : `h1` en `text-4xl sm:text-6xl`, `h2` en `text-3xl sm:text-5xl`.
 
   Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
 - **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.

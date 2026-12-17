@@ -1,19 +1,16 @@
 <script setup lang="ts">
-import chefchaouen from '~/assets/img/chefchaouen.webp'
-import lauterbrunnen from '~/assets/img/lauterbrunnen.webp'
-import kyoto from '~/assets/img/kyoto.webp'
-import manarola from '~/assets/img/manarola.webp'
-
 const DESKTOP_QUERY = '(min-width: 64rem)'
 const DISPLAY_DURATION = 7000
+// Moitié de l'écran en largeur, ou plus si la hauteur l'impose (photos en 3:2)
+const SIZES = 'max(50vw, 150vh)'
 // Image vide : sous 64rem (1024 px), la photo est masquée et ne doit pas être téléchargée
 const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 const places = [
-  { name: 'Manarola, Italie', image: manarola },
-  { name: 'Kyoto, Japon', image: kyoto },
-  { name: 'Chefchaouen, Maroc', image: chefchaouen },
-  { name: 'Lauterbrunnen, Suisse', image: lauterbrunnen }
+  { name: 'Manarola, Italie', photo: 'manarola' },
+  { name: 'Kyoto, Japon', photo: 'kyoto' },
+  { name: 'Chefchaouen, Maroc', photo: 'chefchaouen' },
+  { name: 'Zermatt, Suisse', photo: 'zermatt' }
 ] as const
 
 const index = ref(0)
@@ -28,7 +25,8 @@ let desktopMedia: MediaQueryList | undefined
 async function showNextPlace() {
   const nextIndex = (index.value + 1) % places.length
   const image = new Image()
-  image.src = places[nextIndex]!.image
+  image.sizes = SIZES
+  image.srcset = getPhotoSrcset(places[nextIndex]!.photo, 'avif')
   await image.decode().catch(() => {})
 
   if (isDesktop.value && !isPaused.value) index.value = nextIndex
@@ -69,8 +67,12 @@ onBeforeUnmount(() => {
         class="absolute inset-0"
       >
         <source
+          v-for="format in (['avif', 'webp'] as const)"
+          :key="format"
+          :type="`image/${format}`"
           :media="DESKTOP_QUERY"
-          :srcset="place.image"
+          :sizes="SIZES"
+          :srcset="getPhotoSrcset(place.photo, format)"
         >
         <img
           :src="EMPTY_IMAGE"
