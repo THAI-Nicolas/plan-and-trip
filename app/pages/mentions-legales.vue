@@ -5,6 +5,7 @@ definePageMeta({ layout: 'public' })
 <template>
   <LegalPage
     title="Mentions légales"
+    description="Éditeur, hébergeur et crédits photo du site plan&amp;trip."
     updated-at="16 décembre 2026"
   >
     <LegalSection title="Éditeur">

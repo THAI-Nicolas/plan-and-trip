@@ -5,6 +5,7 @@ definePageMeta({ layout: 'public' })
 <template>
   <LegalPage
     title="Confidentialité"
+    description="Données enregistrées par plan&amp;trip, durée de conservation et droits sur tes données."
     updated-at="16 décembre 2026"
   >
     <LegalSection title="Responsable de tes données">

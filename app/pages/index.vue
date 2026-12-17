@@ -2,6 +2,40 @@
 definePageMeta({ layout: 'public' })
 
 useSmoothScroll()
+
+const siteUrl = useSiteUrl()
+const description = `Prépare ton itinéraire, tes activités et ton budget, seul ou avec tes amis. Gratuit jusqu'à ${PLAN_TRIP_LIMITS.free} voyages.`
+
+usePublicSeo({ title: 'Planifier un voyage seul ou en groupe', description })
+
+// Données lues par les moteurs de recherche pour identifier le site et l'application
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          'name': 'plan&trip',
+          'alternateName': 'planandtrip',
+          'url': siteUrl,
+          'inLanguage': 'fr'
+        },
+        {
+          '@type': 'WebApplication',
+          'name': 'plan&trip',
+          'url': siteUrl,
+          description,
+          'applicationCategory': 'TravelApplication',
+          'operatingSystem': 'Web',
+          'inLanguage': 'fr',
+          'offers': { '@type': 'Offer', 'price': 0, 'priceCurrency': 'EUR' }
+        }
+      ]
+    })
+  }]
+})
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'auth' })
-useHead({ title: 'Créer un compte' })
+usePublicSeo({ title: 'Créer un compte', description: 'Crée ton compte plan&trip et prépare ton premier voyage gratuitement.' })
 </script>
 
 <template>

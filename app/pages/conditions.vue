@@ -5,6 +5,7 @@ definePageMeta({ layout: 'public' })
 <template>
   <LegalPage
     title="Conditions d'utilisation"
+    description="Règles d'utilisation de plan&amp;trip, compte, contenus et plan Pro."
     updated-at="16 décembre 2026"
   >
     <LegalSection title="Service">

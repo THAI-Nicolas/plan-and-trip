@@ -1,7 +1,7 @@
 <script setup lang="ts">
-const { title } = defineProps<{ title: string, updatedAt: string }>()
+const { title, description } = defineProps<{ title: string, description: string, updatedAt: string }>()
 
-useHead({ title: () => title })
+usePublicSeo({ title, description })
 </script>
 
 <template>

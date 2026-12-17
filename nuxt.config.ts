@@ -3,7 +3,10 @@ export default defineNuxtConfig({
   $development: {
     runtimeConfig: {
       uploadDir: '.data/uploads',
-      public: { contactEmail: 'contact@planandtrip.test' }
+      public: {
+        siteUrl: 'http://localhost:3000',
+        contactEmail: 'contact@planandtrip.test'
+      }
     }
   },
   devtools: { enabled: true },
@@ -23,6 +26,8 @@ export default defineNuxtConfig({
     // Remplacé par NUXT_UPLOAD_DIR
     uploadDir: '',
     public: {
+      // Remplacé par NUXT_PUBLIC_SITE_URL
+      siteUrl: '',
       // Remplacé par NUXT_PUBLIC_CONTACT_EMAIL
       contactEmail: ''
     },
