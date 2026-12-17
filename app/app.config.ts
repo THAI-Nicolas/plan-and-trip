@@ -67,6 +67,8 @@ export default defineAppConfig({
       ]
     },
     tabs: {
+      // Le gris par défaut des onglets inactifs est trop pâle (4,35:1)
+      slots: { trigger: 'data-[state=inactive]:text-default' },
       variants: {
         size: { md: { trigger: touchHeight } }
       }

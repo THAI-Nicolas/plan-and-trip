@@ -12,7 +12,7 @@ const track = useTemplateRef<HTMLElement>('track')
 
 // Sur ordinateur, la section reste à l'écran et les photos avancent à l'horizontale
 useGsap(root, (gsap) => {
-  gsap.set(frame.value, { overflow: 'hidden', scrollLeft: 0 })
+  gsap.set(frame.value, { overflow: 'hidden', scrollLeft: 0, attr: { tabindex: -1 } })
 
   const slide = gsap.to(track.value, {
     x: () => frame.value!.clientWidth - track.value!.offsetWidth,
@@ -48,7 +48,10 @@ useGsap(root, (gsap) => {
   >
     <div class="flex flex-col gap-8 py-20 sm:gap-12 sm:py-28 lg:py-12 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-svh lg:motion-safe:pt-[calc(var(--ui-header-height)+2rem)] lg:short:gap-6 lg:short:pb-6">
       <UContainer class="w-full px-6">
-        <h2 class="text-3xl text-white sm:text-5xl">
+        <h2
+          id="titre-galerie"
+          class="text-3xl text-white sm:text-5xl"
+        >
           Quatre idées de voyage
         </h2>
       </UContainer>
@@ -57,7 +60,10 @@ useGsap(root, (gsap) => {
       <div
         ref="frame"
         data-scroller
-        class="@container snap-x snap-mandatory scroll-px-6 overflow-x-auto pointer-coarse:[scrollbar-width:none] lg:min-h-0 lg:flex-1 lg:snap-none"
+        role="region"
+        aria-labelledby="titre-galerie"
+        tabindex="0"
+        class="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white @container snap-x snap-mandatory scroll-px-6 overflow-x-auto pointer-coarse:[scrollbar-width:none] lg:min-h-0 lg:flex-1 lg:snap-none"
       >
         <ul
           ref="track"

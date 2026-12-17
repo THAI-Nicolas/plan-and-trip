@@ -26,7 +26,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
     :ui="{ container: 'px-6' }"
   >
     <template #left>
-      <NuxtLink to="/">
+      <NuxtLink
+        to="/"
+        class="flex items-center rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary pointer-coarse:min-h-11"
+      >
         <UiLogo animated />
       </NuxtLink>
     </template>

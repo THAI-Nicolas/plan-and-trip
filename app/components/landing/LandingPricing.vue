@@ -20,6 +20,7 @@ const period = ref<BillingPeriod>('month')
           v-model="period"
           :items="periods"
           :content="false"
+          role="group"
           aria-label="Prix du plan Pro"
           class="w-full sm:w-72"
         />
