@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { loggedIn } = useUserSession()
 
-// Transparent en haut de l'accueil, pour laisser voir la photo du premier écran
+// Transparent et écrit en blanc en haut de l'accueil, sur la photo du premier écran
 const route = useRoute()
 const isAtTop = ref(true)
 const isOverHero = computed(() => route.path === '/' && isAtTop.value)
@@ -28,9 +28,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
     <template #left>
       <NuxtLink
         to="/"
-        class="flex items-center rounded-sm outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary pointer-coarse:min-h-11"
+        class="flex items-center rounded-sm outline-offset-4 focus-visible:outline-2 pointer-coarse:min-h-11"
+        :class="isOverHero ? 'outline-white' : 'outline-primary'"
       >
-        <UiLogo animated />
+        <UiLogo
+          animated
+          :class="isOverHero && '[&_g]:fill-white'"
+        />
       </NuxtLink>
     </template>
 
@@ -42,7 +46,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
         >
           <ULink
             :to="section.to"
-            class="text-sm font-medium text-highlighted underline-offset-4 hover:underline"
+            class="text-sm font-semibold underline-offset-4 hover:underline"
+            :class="isOverHero ? 'text-white outline-white' : 'text-highlighted'"
           >
             {{ section.label }}
           </ULink>
@@ -50,34 +55,25 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateIsAtTop))
       </ul>
     </nav>
 
-    <!-- En haut de l'accueil, ces boutons sont déjà dans le premier écran -->
     <template #right>
+      <!-- En haut de l'accueil, le bouton principal est déjà dans le premier écran -->
+      <UButton
+        v-if="!loggedIn"
+        to="/connexion"
+        :variant="isOverHero ? 'outline' : 'ghost'"
+        label="Se connecter"
+        :class="isOverHero && 'bg-transparent text-white ring-white/70 hover:bg-white/15 focus-visible:ring-white active:bg-white/15'"
+      />
       <Transition
         enter-active-class="transition-opacity"
         enter-from-class="opacity-0"
       >
-        <div
+        <UButton
           v-if="!isOverHero"
-          class="flex items-center gap-1.5"
-        >
-          <UButton
-            v-if="loggedIn"
-            to="/voyages"
-            label="Mes voyages"
-          />
-          <template v-else>
-            <UButton
-              to="/connexion"
-              variant="ghost"
-              label="Se connecter"
-              class="hidden sm:inline-flex"
-            />
-            <UButton
-              to="/inscription"
-              label="Créer un compte"
-            />
-          </template>
-        </div>
+          :to="loggedIn ? '/voyages' : '/inscription'"
+          :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
+          :class="!loggedIn && 'hidden sm:inline-flex'"
+        />
       </Transition>
     </template>
   </UHeader>

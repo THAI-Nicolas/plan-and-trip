@@ -93,6 +93,7 @@
 
 - [x] Landing `/` prérendue (layout `public`), animations GSAP (composable `useGsap`), défilement fluide Lenis
 - [x] Section présentation, fonctionnalités, **tarifs** (Gratuit / Pro), appels à l'action
+- [ ] Aperçus provisoires de l'application (`LandingApp*.vue`) remplacés par les vrais écrans
 - [ ] Logo final (symbole + wordmark) et son animation appliqués
 - [ ] Contrôle avec les skills `seo` et `core-web-vitals`
 
@@ -169,4 +170,5 @@
 | 2026-12-17 | Pages en `noindex` par défaut, les pages publiques s'ouvrent aux moteurs avec `usePublicSeo` | Une page oubliée reste hors des moteurs de recherche, comme elle reste protégée |
 | 2026-12-17 | Accueil et pages légales créés au build, fichiers compressés en gzip et brotli | En 4G lente, l'accueil s'affiche en 1,5 s au lieu de 4,5 s |
 | 2026-12-17 | Page suivante chargée au survol du lien, et non dès qu'il est visible | 35 % de JavaScript en moins sur l'accueil, sans ralentir le passage d'une page à l'autre |
+| 2026-12-17 | OnePage : premier écran avec la photo du lac Moraine, le texte au centre et un aperçu provisoire de l'application. « Se connecter » toujours visible dans l'en-tête | Montrer tout de suite à quoi sert l'application. L'aperçu remplace la page sans aperçu décidée la veille |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
