@@ -42,6 +42,12 @@ export default defineNuxtConfig({
     '/confidentialite': { prerender: true },
     '/conditions': { prerender: true }
   },
+  experimental: {
+    defaults: {
+      // La page suivante se charge au survol, au toucher ou au clavier, pas dès que son lien est visible
+      nuxtLink: { prefetchOn: { visibility: false, interaction: true } }
+    }
+  },
   compatibilityDate: '2026-12-15',
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true }
@@ -54,9 +60,10 @@ export default defineNuxtConfig({
         if (!process.env[name]) console.warn(`${name} est vide. À remplir dans le .env avant le build de mise en ligne.`)
       }
     },
-    // Par défaut, Nuxt précharge toutes les images importées, même celles qui ne s'affichent pas.
+    // Par défaut, Nuxt précharge les images et les fichiers JavaScript importés, même ceux qui ne servent pas à la page.
     'build:manifest'(manifest) {
       for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'script') file.prefetch = false
         // Le format AVIF n'est pas reconnu comme une image
         if (file.resourceType === 'image' || file.file.endsWith('.avif')) file.prefetch = file.preload = false
       }
