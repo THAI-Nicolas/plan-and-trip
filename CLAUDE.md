@@ -250,6 +250,10 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | Traits | `#E3E5E8` | `border-default` |
 
   Une seule gamme, `ink` (50 à 950), déclarée dans `app/assets/css/main.css` (`@theme`) et utilisée dans `app.config.ts` pour `primary`, `secondary` et `neutral`. Erreurs : un rouge franc (`error`). Contrastes : `#5C636D` sur blanc ≈ 6:1, sur `#EDEFF2` ≈ 5,3:1 (conformes AA).
+- **Couleurs des personnes** : bleu `#2F63F0`, jaune `#FFC93C`, vert `#12785A`, rose `#FF9DBE` (`person-blue`, `person-yellow`…). Texte blanc sur le bleu et le vert, encre sur le jaune et le rose. Elles désignent toujours une personne, jamais un décor.
+  - Une personne s'affiche avec `UiUserAvatar` : photo entourée de sa couleur, ou pastille pleine avec son initiale.
+  - Dans l'application, seule la couleur de la personne connectée peut remplir une grande surface (son solde, ses messages). Les autres membres n'ont que leur pastille.
+  - Sur la OnePage, les quatre couleurs peuvent remplir de grands blocs.
 - **Liens** : dans une phrase, en encre et soulignés. Seuls sur leur ligne (retour), en gris, sans soulignement.
 - **Boutons** : arrondis en entier (`rounded-full`), texte en `font-semibold`, réglés dans `app.config.ts`. Champs : 9 px d'arrondi. Cartes : 12 px.
 - **Titres** (réglés dans `main.css`, espacement des lettres de -3 % pour `h1`, -2 % pour `h2`, -1 % pour `h3`, 0 pour les autres textes) : un seul `h1` par page.

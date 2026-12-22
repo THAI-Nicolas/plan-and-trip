@@ -42,6 +42,12 @@
   --color-ink-800: #262A30;
   --color-ink-900: #15181C;
   --color-ink-950: #0B0D10;
+
+  /* Couleurs des personnes (UiUserAvatar.vue). Texte blanc sur le bleu et le vert, encre sur le jaune et le rose */
+  --color-person-blue: #2F63F0;
+  --color-person-yellow: #FFC93C;
+  --color-person-green: #12785A;
+  --color-person-pink: #FF9DBE;
 }
 
 /* Nuxt UI utilise la nuance 500 par défaut : on pointe vers les couleurs exactes de la charte */

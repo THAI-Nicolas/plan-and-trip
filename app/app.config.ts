@@ -80,7 +80,8 @@ export default defineAppConfig({
     },
     avatar: {
       variants: {
-        color: { neutral: { fallback: 'font-semibold text-primary' } }
+        color: { neutral: { fallback: 'font-semibold text-primary' } },
+        size: { md: { root: 'text-sm' } }
       }
     },
     authForm: {

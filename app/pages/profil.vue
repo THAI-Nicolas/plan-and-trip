@@ -22,8 +22,7 @@ const { data: user, error: userError } = useCurrentUser()
       class="divide-y divide-default"
     >
       <ProfileAvatar
-        :display-name="user.displayName"
-        :filename="user.avatarFilename"
+        :user="user"
         :save="changeAvatar"
         :remove="removeAvatar"
       />
