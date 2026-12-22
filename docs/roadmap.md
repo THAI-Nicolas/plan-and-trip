@@ -185,3 +185,4 @@
 | 2026-12-23 | OnePage : premier écran en mosaïque, un bloc par membre du groupe. Écran de chargement retiré | Montrer tout de suite l'idée « à chacun sa couleur ». Le premier écran n'attend plus de grande photo |
 | 2026-12-23 | OnePage : aperçu provisoire de l'itinéraire fait en composants (`LandingApp*.vue`), sur une carte dessinée. Fond à la couleur d'Inès, dont l'écran est montré | Les vrais composants prendront la place sans toucher à la section |
 | 2026-12-23 | Répartition égale, soldes et dettes simplifiées dans `shared/utils/expenses.ts`, utilisés d'abord par la OnePage | L'exemple de l'accueil suit les mêmes règles que l'application |
+| 2026-12-23 | OnePage : la photo de Manarola de l'appel final est remplacée par un bloc à la couleur de Léa, avec son écran « Mes voyages » | Finir sur l'application, avec la même règle de couleur que les autres blocs |

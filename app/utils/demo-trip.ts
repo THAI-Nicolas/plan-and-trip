@@ -70,3 +70,9 @@ export const DEMO_TRIP: { name: string, dates: string, steps: DemoStep[] } = {
 
 // Étape ouverte dans les aperçus
 export const DEMO_OPEN_STEP = 1
+
+// Voyages de Léa, sur l'écran « Mes voyages »
+export const DEMO_TRIPS: { name: string, dates: string, cover: TripCover, memberIds: DemoMemberId[] }[] = [
+  { name: DEMO_TRIP.name, dates: DEMO_TRIP.dates, cover: 'default', memberIds: DEMO_MEMBER_IDS },
+  { name: 'Kyoto en automne', dates: '3 au 17 novembre', cover: 'kyoto', memberIds: ['lea', 'ines'] }
+]
