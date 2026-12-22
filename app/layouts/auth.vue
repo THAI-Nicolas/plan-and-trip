@@ -14,6 +14,6 @@
       </main>
     </div>
 
-    <AuthPlacePhoto class="sticky top-0 hidden h-dvh lg:block" />
+    <AuthPlacePhoto class="sticky top-4 my-4 me-4 hidden h-[calc(100dvh-2rem)] rounded-2xl lg:block" />
   </div>
 </template>
