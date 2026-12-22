@@ -1,0 +1,59 @@
+# Met le site en ligne à chaque push sur main, si le lint et les types passent.
+# La clé DEPLOY_SSH_KEY ne peut lancer que /usr/local/bin/planandtrip-deploy sur le VPS.
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois, sans annuler celui en cours
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint et types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+
+  deploy:
+    name: Mise en ligne
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://planandtrip.nicolas-thai.fr
+    steps:
+      - name: Préparer la connexion SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # Refuse la connexion si l'empreinte du serveur ne correspond pas
+      - name: Déployer sur le VPS
+        run: >
+          ssh -i ~/.ssh/deploy_key
+          -o IdentitiesOnly=yes
+          -o StrictHostKeyChecking=yes
+          -o ServerAliveInterval=15
+          -o ServerAliveCountMax=4
+          deploy@planandtrip.nicolas-thai.fr

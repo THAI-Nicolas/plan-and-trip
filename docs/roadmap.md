@@ -12,7 +12,7 @@
 - [x] `docs/` : `specs.md`, `roadmap.md`, `sae-501.pdf`, `CLAUDE.md` à la racine
 - [x] **`docs/mcd.md`** (MCD) — à faire **avant** la première migration
 - [x] Vérifier la version de PostgreSQL (15 minimum) en local : 18.7
-- [ ] Vérifier la version de PostgreSQL sur le VPS (18 de préférence)
+- [x] Vérifier la version de PostgreSQL sur le VPS (18 de préférence) : 18 installée
 - [x] Connexion PostgreSQL (`server/utils/db.ts`, pilote `postgres`)
 - [x] `server/db/migrations/001_init.sql` (testé sur PostgreSQL 18)
 - [x] Script de migration (`scripts/migrate.mjs`, table `schema_migrations`, chaque fichier dans une transaction)
@@ -35,13 +35,15 @@
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
 - [ ] Activités : CRUD, catégories
 - [ ] Todos privés
-- [ ] **Premier déploiement sur le VPS** (Node + PM2 + Nginx + HTTPS + PostgreSQL)
-  - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et PM2 lancer une seule instance
+- [x] **Premier déploiement sur le VPS** (Node + systemd + Nginx + HTTPS + PostgreSQL)
+  - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et systemd lancer une seule instance
   - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
-  - Référencement : remplir `NUXT_PUBLIC_SITE_URL` **avant le build** (les pages publiques sont créées à ce moment), puis déclarer `/sitemap.xml` dans la Search Console
+  - Référencement : remplir `NUXT_PUBLIC_SITE_URL` **avant le build** (les pages publiques sont créées à ce moment)
+  - [ ] Déclarer `/sitemap.xml` dans la Search Console
   - Vitesse : HTTP/2 et compression des réponses du serveur (`gzip_types`, dont JSON) dans Nginx. Les fichiers, eux, sont déjà compressés au build
-  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build, ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes
-  - Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
+  - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build (`contact@padtay.fr` pour l'instant)
+  - [ ] Pages légales : ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes (14 jours)
+  - [ ] Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
 
@@ -172,4 +174,5 @@
 | 2026-12-17 | Page suivante chargée au survol du lien, et non dès qu'il est visible | 35 % de JavaScript en moins sur l'accueil, sans ralentir le passage d'une page à l'autre |
 | 2026-12-17 | OnePage : premier écran avec la photo du lac Moraine, le texte au centre et un aperçu provisoire de l'application. « Se connecter » toujours visible dans l'en-tête | Montrer tout de suite à quoi sert l'application. L'aperçu remplace la page sans aperçu décidée la veille |
 | 2026-12-17 | Pied de page : deux colonnes, « Le site » et « Informations », avec la phrase « Ton voyage, étape par étape. » | Seule phrase d'accroche du site. Le projet étudiant reste cité dans les mentions légales |
+| 2026-12-22 | Déploiement avec systemd et non PM2, sur `planandtrip.nicolas-thai.fr`, mis en ligne à chaque push sur `main` (build sur le VPS, une version par dossier) | Les autres sites du VPS tournent déjà avec systemd. 7,6 Go de mémoire suffisent au build |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
