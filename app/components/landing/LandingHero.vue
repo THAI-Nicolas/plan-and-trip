@@ -85,11 +85,29 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         </p>
       </LandingMosaicTile>
 
+      <!-- Avant Tom : sur mobile, ce bloc vert ne doit pas toucher la section verte de l'itinéraire -->
+      <LandingMosaicTile
+        :member="ines"
+        action="a payé"
+        :dimmed="isDimmed(ines)"
+        class="col-span-2 min-h-44 [animation-delay:160ms] lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-5 lg:min-h-0 lg:pl-10"
+      >
+        <div class="flex items-end justify-between gap-4">
+          <p class="text-lg leading-tight font-semibold lg:text-xl lg:leading-tight">
+            Ferry pour Bastia
+            <span class="mt-1 block text-base font-normal">35 € chacun</span>
+          </p>
+          <p class="font-display text-[clamp(3.5rem,16vw,6rem)] leading-[0.82] font-bold tracking-tighter whitespace-nowrap lg:text-[clamp(3.5rem,5.6vw,5.5rem)]">
+            140 €
+          </p>
+        </div>
+      </LandingMosaicTile>
+
       <LandingMosaicTile
         :member="tom"
         action="prépare"
         :dimmed="isDimmed(tom)"
-        class="min-h-60 [animation-delay:160ms] lg:col-span-2 lg:col-start-11 lg:row-span-3 lg:row-start-4 lg:min-h-0"
+        class="min-h-60 [animation-delay:240ms] lg:col-span-2 lg:col-start-11 lg:row-span-3 lg:row-start-4 lg:min-h-0"
       >
         <ul class="flex flex-col gap-3 leading-tight font-semibold">
           <li
@@ -113,23 +131,6 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         class="bg-elevated transition-opacity duration-300 motion-safe:animate-reveal lg:col-span-3 lg:col-start-5 lg:row-span-2 lg:row-start-5 *:[img]:object-[60%_60%]"
         :class="selected && 'opacity-15'"
       />
-
-      <LandingMosaicTile
-        :member="ines"
-        action="a payé"
-        :dimmed="isDimmed(ines)"
-        class="col-span-2 min-h-44 [animation-delay:240ms] lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-5 lg:min-h-0 lg:pl-10"
-      >
-        <div class="flex items-end justify-between gap-4">
-          <p class="text-lg leading-tight font-semibold lg:text-xl lg:leading-tight">
-            Ferry pour Bastia
-            <span class="mt-1 block text-base font-normal">35 € chacun</span>
-          </p>
-          <p class="font-display text-[clamp(3.5rem,16vw,6rem)] leading-[0.82] font-bold tracking-tighter whitespace-nowrap lg:text-[clamp(3.5rem,5.6vw,5.5rem)]">
-            140 €
-          </p>
-        </div>
-      </LandingMosaicTile>
     </div>
 
     <!-- Sur ordinateur seulement : ailleurs, les blocs ne tiennent pas tous à l'écran avec les boutons -->
