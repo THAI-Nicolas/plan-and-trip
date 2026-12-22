@@ -179,3 +179,5 @@
 | 2026-12-22 | Polices : Funnel Display (titres et grands chiffres) et Funnel Sans (texte), à la place de Plus Jakarta Sans | Titres reconnaissables, petits textes plus faciles à lire, environ 35 Ko pour les deux |
 | 2026-12-22 | Ordre : nouveau style de l'application, puis OnePage, puis la suite de l'application. Les écrans pas encore codés y sont remplacés par un aperçu simple | Avoir une OnePage finie tôt |
 | 2026-12-22 | Couleurs : encre `#15181C` et une seule gamme de gris, à la place du bleu marine et du vert lagune. Boutons arrondis en entier. Logo et favicon d'une seule couleur | L'interface reste neutre, la couleur servira à reconnaître les personnes |
+| 2026-12-22 | Chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose). Si elle est déjà prise dans un voyage, l'application en donne une libre pour ce voyage | Reconnaître qui a payé ou écrit, même avec une photo de profil |
+| 2026-12-22 | Suite de tests complète une fois par branche, contrôle rapide à chaque commit | Gagner du temps avant le rendu |

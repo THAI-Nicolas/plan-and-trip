@@ -6,8 +6,8 @@ import postgres from 'postgres'
 const DEFAULT_PASSWORD = 'plan-and-trip'
 
 const ACCOUNTS = [
-  { email: 'gratuit@planandtrip.test', display_name: 'Démo Gratuit', plan: 'free', plan_period: null },
-  { email: 'pro@planandtrip.test', display_name: 'Démo Pro', plan: 'pro', plan_period: 'yearly' }
+  { email: 'gratuit@planandtrip.test', display_name: 'Démo Gratuit', color: 'blue', plan: 'free', plan_period: null },
+  { email: 'pro@planandtrip.test', display_name: 'Démo Pro', color: 'yellow', plan: 'pro', plan_period: 'yearly' }
 ]
 
 async function seedAccount(sql, account, passwordHash) {
@@ -22,6 +22,7 @@ async function seedAccount(sql, account, passwordHash) {
     ON CONFLICT (lower(email)) DO UPDATE SET
       password_hash = excluded.password_hash,
       display_name = excluded.display_name,
+      color = excluded.color,
       plan = excluded.plan,
       plan_period = excluded.plan_period,
       plan_since = excluded.plan_since,

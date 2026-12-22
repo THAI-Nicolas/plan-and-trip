@@ -111,7 +111,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 - En écrire quand c'est utile : routes API, droits d'accès, calculs (budget, répartition), règles de la base. Pas pour l'affichage, sauf le responsive.
 - Un bug corrigé = un test qui l'aurait détecté.
 - `responsive.test.mjs` ouvre chaque page de `app/pages/` à toutes les tailles. Dans `tests/screens.mjs`, déclarer l'adresse réelle des pages à paramètre, les nouvelles pages publiques, et chaque menu, slideover ou modale à ouvrir.
-- Lancer tous les tests avant de proposer un commit qui touche `server/`, `shared/` ou `scripts/`, ou qui ajoute un écran.
+- Lancer tous les tests une seule fois, à la fin d'une branche, avant de la proposer. Pour chaque commit : lint, types et contrôle rapide de ce qui vient de changer.
 
 ## Responsive
 
@@ -161,7 +161,7 @@ Un écran est terminé quand il passe `tests/responsive.test.mjs`.
 
 ## Base de données
 
-Schéma de référence : `server/db/migrations/001_init.sql` (testé sur PostgreSQL 18). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`). La base garantit que les éléments liés (transport, activité, dépense, étape visée) sont dans le même voyage. L'API doit vérifier elle-même que l'auteur, le payeur et les participants sont membres du voyage. Points d'attention :
+Schéma de référence : `server/db/migrations/001_init.sql`, complété par les migrations suivantes (testé sur PostgreSQL 18). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`). La base garantit que les éléments liés (transport, activité, dépense, étape visée) sont dans le même voyage. L'API doit vérifier elle-même que l'auteur, le payeur et les participants sont membres du voyage. Points d'attention :
 - **Transfert de propriété** : rétrograder l'ancien propriétaire **avant** de promouvoir le nouveau (index unique « un propriétaire par voyage »).
 - **Départ ou exclusion** : révoquer ses invitations actives, supprimer ses todos privés, puis supprimer la ligne `trip_members` (ses dépenses perso partent en cascade). Dernier membre parti : supprimer le voyage dans la même transaction.
 - **Suppression d'étape** : remettre à `none` les statuts qui la visent, puis supprimer (transports et activités partent en cascade). Sinon la base refuse.
@@ -191,7 +191,7 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 - Lire `docs/roadmap.md` en début de session ; lire `docs/specs.md` avant toute fonctionnalité.
 - **Commits** : avant tout développement, donner à l'avance tous les noms de commit de la branche et attendre la validation (voir « Git et commits »). Ne jamais commiter sous un nom non validé. Ensuite, l'agent commite lui-même :
   - uniquement sur une branche `feat/…`, jamais sur `main` ;
-  - un commit à la fois, une fois les tests, le lint et les types validés, en ajoutant les fichiers par leur nom ;
+  - un commit à la fois, une fois le lint, les types et le contrôle rapide validés (tous les tests à la fin de la branche), en ajoutant les fichiers par leur nom ;
   - pas de commit réservé à la documentation : `CLAUDE.md` et `docs/` partent avec le commit de la fonctionnalité, sans être cités dans son nom ;
   - sans ligne `Co-Authored-By` ni autre mention de l'outil ;
   - puis s'arrêter, lister les fichiers à relire et attendre l'accord avant le commit suivant.

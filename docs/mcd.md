@@ -9,7 +9,7 @@ Les données purement techniques (numéros de version pour les modifications sim
 
 L'identifiant de chaque entité est en **gras**.
 
-**UTILISATEUR** (**id_utilisateur**, email, mot_de_passe_hache, nom_affiche, biographie, destinations_preferees, transport_prefere, style_voyage, avatar, plan, plan_periodicite, plan_depuis, cree_le, modifie_le, supprime_le)
+**UTILISATEUR** (**id_utilisateur**, email, mot_de_passe_hache, nom_affiche, biographie, destinations_preferees, transport_prefere, style_voyage, avatar, couleur, plan, plan_periodicite, plan_depuis, cree_le, modifie_le, supprime_le)
 
 **VOYAGE** (**id_voyage**, nom, description, couverture, cree_le, modifie_le)
 
@@ -98,6 +98,7 @@ Cardinalités notées `(min,max)` du côté de chaque entité. `(1,1) R` marque 
 **Comptes**
 - **RG01** Une adresse e-mail ne peut appartenir qu'à un seul compte actif.
 - **RG02** Un utilisateur a un plan, gratuit ou pro. Le plan pro a une périodicité (mensuelle ou annuelle) et une date de début.
+- **RG35** Un utilisateur a une couleur : bleu, jaune, vert ou rose. Deux utilisateurs peuvent avoir la même. Elle est gardée après l'anonymisation, car elle n'identifie personne.
 - **RG03** Un utilisateur qui supprime son compte n'est pas effacé : il est anonymisé (nom « Utilisateur supprimé », e-mail, mot de passe, biographie, préférences et avatar effacés). Son e-mail redevient disponible.
 - **RG04** Changer de mot de passe ou supprimer son compte déconnecte toutes ses sessions.
 
