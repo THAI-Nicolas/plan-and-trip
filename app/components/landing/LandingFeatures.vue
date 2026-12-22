@@ -2,13 +2,6 @@
 // opening : bord d'où part l'ouverture de la photo, au format clip-path
 const features = [
   {
-    photo: 'route',
-    alt: 'Route enneigée vers une montagne au coucher du soleil, en Islande',
-    title: 'Prépare ton itinéraire',
-    text: 'Ajoute tes étapes, tes trajets et tes activités. La carte affiche le parcours.',
-    opening: 'inset(0% 100% 0% 0%)'
-  },
-  {
     photo: 'marche',
     alt: 'Étal de fleurs sur un marché, avec les prix sur des ardoises',
     title: 'Ton budget reste privé',
@@ -61,7 +54,6 @@ useGsap(root, (gsap) => {
 
 <template>
   <section
-    id="itineraire"
     ref="root"
     aria-label="Fonctions"
   >

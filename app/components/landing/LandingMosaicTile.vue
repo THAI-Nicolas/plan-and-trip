@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { UserIdentity } from '#shared/types/auth'
+
 const { member, action, dimmed = false } = defineProps<{
-  member: DemoMember
+  member: UserIdentity
   // Ce que la personne a fait, après son prénom : « a payé »
   action: string
   dimmed?: boolean
@@ -14,13 +16,13 @@ const { member, action, dimmed = false } = defineProps<{
   >
     <p class="flex items-center gap-2 font-semibold">
       <UAvatar
-        :text="member.name.charAt(0)"
+        :text="member.displayName.charAt(0)"
         size="sm"
         aria-hidden="true"
         class="bg-white"
         :ui="{ fallback: 'font-bold text-highlighted' }"
       />
-      {{ member.name }} {{ action }}
+      {{ member.displayName }} {{ action }}
     </p>
     <slot />
   </div>

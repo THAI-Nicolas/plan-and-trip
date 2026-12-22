@@ -183,3 +183,4 @@
 | 2026-12-22 | Suite de tests complète une fois par branche, contrôle rapide à chaque commit | Gagner du temps avant le rendu |
 | 2026-12-23 | OnePage : en-tête blanc et toujours visible, avec « Itinéraire » et « Tarifs ». Pied de page sur une ligne, avec le logo et les pages légales. Sur mobile, « Se connecter » passe dans le premier écran | Laisser la couleur aux blocs de la page. L'en-tête mobile n'a la place que pour un bouton |
 | 2026-12-23 | OnePage : premier écran en mosaïque, un bloc par membre du groupe. Écran de chargement retiré | Montrer tout de suite l'idée « à chacun sa couleur ». Le premier écran n'attend plus de grande photo |
+| 2026-12-23 | OnePage : aperçu provisoire de l'itinéraire fait en composants (`LandingApp*.vue`), sur une carte dessinée. Fond à la couleur d'Inès, dont l'écran est montré | Les vrais composants prendront la place sans toucher à la section |

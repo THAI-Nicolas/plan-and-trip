@@ -11,10 +11,13 @@
 
   --text-xs: max(12px, 0.75rem);
 
-  /* Très grand titre de la OnePage, agrandi sur ordinateur plus bas */
+  /* Titres de la OnePage (premier écran et sections), réglés plus bas pour l'ordinateur */
   --text-hero: clamp(2.5rem, 14vw, 5.5rem);
   --text-hero--line-height: 0.92;
   --text-hero--letter-spacing: -0.04em;
+  --text-section: clamp(2.25rem, 10.5vw, 4.5rem);
+  --text-section--line-height: 0.98;
+  --text-section--letter-spacing: -0.035em;
 
   /* Entrée des blocs de la OnePage, en CSS pour démarrer avant le chargement du JavaScript */
   --animate-reveal: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -60,6 +63,7 @@
 
   @media (min-width: 64rem) {
     --text-hero: clamp(4.5rem, 8.2vw, 8.25rem);
+    --text-section: clamp(3.5rem, 5.8vw, 5.5rem);
   }
 
   @media (min-width: 64rem) and (max-height: 45rem) {

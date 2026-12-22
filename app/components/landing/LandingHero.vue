@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { UserIdentity } from '#shared/types/auth'
+
 const { loggedIn } = useUserSession()
 
 const { lea, karim, ines, tom } = DEMO_MEMBERS
@@ -12,7 +14,7 @@ const CHECKLIST = [
 
 // Personne choisie sous la mosaïque. Aucune : tous les blocs restent visibles
 const selected = ref<string>()
-const isDimmed = (member: DemoMember) => !!selected.value && selected.value !== member.name
+const isDimmed = (member: UserIdentity) => !!selected.value && selected.value !== member.displayName
 
 const FILTER_CLASSES: Record<UserColor, string> = {
   blue: 'hover:bg-person-blue/85 active:bg-person-blue/85',
@@ -150,12 +152,12 @@ const FILTER_CLASSES: Record<UserColor, string> = {
       />
       <UButton
         v-for="member in DEMO_MEMBERS"
-        :key="member.name"
-        :label="member.name"
-        :aria-pressed="selected === member.name"
+        :key="member.displayName"
+        :label="member.displayName"
+        :aria-pressed="selected === member.displayName"
         class="ring-primary ring-offset-2 ring-offset-white focus-visible:outline-offset-4 aria-pressed:ring-2"
         :class="[USER_COLOR_CLASSES[member.color], FILTER_CLASSES[member.color]]"
-        @click="selected = member.name"
+        @click="selected = member.displayName"
       />
     </div>
   </section>
