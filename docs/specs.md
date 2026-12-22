@@ -326,7 +326,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 - **Logo** : `plan&trip` en Plus Jakarta Sans Bold. D'une seule couleur : encre `#15181C` sur fond clair, blanc sur fond foncé. Favicon et icône d'app : l'esperluette seule.
 - **Apparition du logo** (landing, connexion) : « plan » glisse, l'esperluette apparaît avec un léger rebond, puis « trip » suit. 1 seconde maximum.
-- **Écran de chargement** (OnePage, une fois par visite) : fond encre, le logo s'assemble, puis le rideau monte. Il part quand la photo est prête, après 1 à 2 secondes. Jamais avec les animations réduites, ni en arrivant d'une autre page du site.
+- **Premier écran de la OnePage** : une mosaïque où chaque bloc appartient à un membre d'un groupe d'exemple, dans sa couleur. Sur ordinateur, des boutons sous la mosaïque montrent les blocs d'une seule personne. Pas d'écran de chargement.
 - **Variante trajet** : un point (ou un petit avion) suit le contour de l'esperluette. Le logo fixe ne contient jamais d'avion.
 - Avec `prefers-reduced-motion` : logo affiché directement, sans animation.
 

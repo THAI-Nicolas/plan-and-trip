@@ -4,10 +4,6 @@
 /* Fenêtre peu haute (petit laptop) : short:pt-8 */
 @custom-variant short (@media (max-height: 45rem));
 
-/* Écran de chargement de la OnePage, affiché puis en train de partir (app/assets/js/loader.js) */
-@custom-variant loading ([data-loader='on'] &);
-@custom-variant leaving ([data-loader='leaving'] &);
-
 @theme static {
   --font-sans: 'Funnel Sans', sans-serif;
   /* Titres et grands chiffres */
@@ -15,17 +11,18 @@
 
   --text-xs: max(12px, 0.75rem);
 
-  /* Entrée de la OnePage, en CSS pour démarrer avant le chargement du JavaScript */
-  --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-lift: lift 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-settle: settle 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Très grand titre de la OnePage, agrandi sur ordinateur plus bas */
+  --text-hero: clamp(2.5rem, 14vw, 5.5rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.04em;
+
+  /* Entrée des blocs de la OnePage, en CSS pour démarrer avant le chargement du JavaScript */
+  --animate-reveal: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-logo-start: logo-start 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-logo-pop: logo-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
   --animate-logo-end: logo-end 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
 
-  @keyframes rise { from { transform: translateY(110%); } }
-  @keyframes lift { from { opacity: 0; transform: translateY(4rem); } }
-  @keyframes settle { from { transform: scale(1.06); } }
+  @keyframes reveal { from { clip-path: inset(100% 0 0 0); } }
   @keyframes logo-start { from { opacity: 0; transform: translateX(-1rem); } }
   @keyframes logo-pop { from { opacity: 0; transform: scale(0.4); } }
   @keyframes logo-end { from { opacity: 0; transform: translateX(-1rem); } }
@@ -60,6 +57,14 @@
 
   /* rounded-md (champs) vaut 1,5 fois cette valeur, soit 9px, et rounded-lg (cartes) 2 fois, soit 12px */
   --ui-radius: 0.375rem;
+
+  @media (min-width: 64rem) {
+    --text-hero: clamp(4.5rem, 8.2vw, 8.25rem);
+  }
+
+  @media (min-width: 64rem) and (max-height: 45rem) {
+    --text-hero: clamp(4rem, 6.8vw, 6.5rem);
+  }
 }
 
 @layer base {

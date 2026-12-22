@@ -1,97 +1,162 @@
 <script setup lang="ts">
 const { loggedIn } = useUserSession()
-const root = useTemplateRef<HTMLElement>('root')
 
-// Au défilement, le cadre se détache des bords, la photo avance moins vite que la page,
-// l'aperçu de l'application monte et le texte s'efface
-useGsap(root, (gsap) => {
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: root.value, start: 'top top', end: 'bottom top', scrub: true }
-  })
-    .fromTo('[data-frame]', { clipPath: 'inset(0% 0% 0% 0% round 0rem)' }, { clipPath: 'inset(0% 5% 6% 5% round 2rem)', duration: 0.6 }, 0)
-    .to('[data-photo] img', { yPercent: 28, duration: 1 }, 0)
-    .to('[data-text]', { y: 80, opacity: 0, duration: 0.5 }, 0)
-    .to('[data-preview]', { y: '-5rem', duration: 0.6 }, 0)
-    .to('[data-expense]', { y: '-3rem', duration: 0.6 }, 0)
-}, GSAP_QUERIES.desktop)
+const { lea, karim, ines, tom } = DEMO_MEMBERS
+
+const CHECKLIST = [
+  { label: 'Tente', done: true },
+  { label: 'Crème solaire', done: true },
+  { label: 'Lampe frontale', done: false },
+  { label: 'Cartes à jouer', done: false }
+]
+
+// Personne choisie sous la mosaïque. Aucune : tous les blocs restent visibles
+const selected = ref<string>()
+const isDimmed = (member: DemoMember) => !!selected.value && selected.value !== member.name
+
+const FILTER_CLASSES: Record<UserColor, string> = {
+  blue: 'hover:bg-person-blue/85 active:bg-person-blue/85',
+  yellow: 'hover:bg-person-yellow/85 active:bg-person-yellow/85',
+  green: 'hover:bg-person-green/85 active:bg-person-green/85',
+  pink: 'hover:bg-person-pink/85 active:bg-person-pink/85'
+}
 </script>
 
 <template>
-  <!-- svh et non dvh : la photo ne change pas de taille quand la barre du navigateur mobile se replie -->
-  <section
-    ref="root"
-    class="relative"
-  >
-    <div
-      data-frame
-      class="relative flex h-[calc(100svh-var(--ui-header-height))] min-h-140 flex-col overflow-hidden bg-primary"
-    >
-      <div class="absolute inset-0">
-        <LandingPhoto
-          data-photo
-          name="moraine"
-          alt="Lac Moraine et montagnes au lever du soleil, au Canada"
-          sizes="(min-width: 64rem) max(100vw, 150svh), max(100vw, 75svh)"
-          priority
-          class="size-full motion-safe:*:[img]:animate-settle loading:*:[img]:animate-none"
-        />
-      </div>
-      <!-- Ombre limitée au texte, pour garder les couleurs de la photo partout ailleurs -->
-      <div class="absolute -inset-x-1/2 top-0 mx-auto h-[65svh] max-w-7xl bg-radial-[farthest-side_at_50%_35%] from-ink-950/65 via-ink-950/55 via-50% to-transparent lg:inset-x-0" />
-
-      <UContainer
-        data-text
-        class="relative flex w-full flex-col items-center px-6 pt-10 text-center sm:pt-[7svh] lg:short:pt-6"
-      >
-        <h1 class="text-[min(2.25rem,9.2vw)]/10 text-white sm:text-6xl">
-          <!-- L'entrée attend la fin de l'écran de chargement. La marge du bas évite de couper les jambages (p, g) pendant l'animation -->
-          <span
-            v-for="(line, i) in ['Planifie ton voyage,', 'seul ou en groupe']"
-            :key="line"
-            class="-mb-2 block overflow-hidden pb-2"
-          >
-            <span
-              class="block motion-safe:animate-rise loading:animate-none"
-              :style="{ animationDelay: `calc(var(--entrance-delay, 0s) + ${i * 0.1}s)` }"
-            >{{ line }}{{ ' ' }}</span>
-          </span>
+  <section>
+    <!-- svh et non dvh : les blocs ne changent pas de taille quand la barre du navigateur mobile se replie.
+         La hauteur laisse voir le choix de la personne sous la mosaïque -->
+    <div class="grid grid-cols-2 lg:h-[calc(100svh-var(--ui-header-height)-4.75rem)] lg:max-h-240 lg:min-h-160 lg:grid-cols-12 lg:grid-rows-6">
+      <div class="col-span-2 flex flex-col items-start justify-between gap-6 px-6 pt-4 pb-10 lg:col-span-7 lg:row-span-4 lg:px-10 lg:pt-6 lg:pb-8">
+        <h1 class="-ml-[0.04em] text-hero">
+          Planifie ton voyage, seul ou en groupe
         </h1>
-        <p class="mt-4 text-balance text-white sm:text-lg">
-          Itinéraire, budget et dépenses partagées, avec ton groupe.
-        </p>
-        <UButton
-          :to="loggedIn ? '/voyages' : '/inscription'"
-          :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
-          size="xl"
-          class="mt-7 bg-white px-6 text-primary hover:bg-ink-100 focus-visible:outline-white active:bg-ink-100"
-        />
-        <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
-        <UButton
-          v-if="!loggedIn"
-          to="/connexion"
-          variant="link"
-          label="Se connecter"
-          class="mt-2 text-white underline underline-offset-4 hover:text-white focus-visible:outline-white active:text-white sm:hidden"
-        />
-      </UContainer>
-
-      <!-- Dépasse du bas de l'écran, pour découvrir la suite en montant au défilement -->
-      <div
-        data-preview
-        class="relative mx-auto mt-10 -mb-24 min-h-0 w-full max-w-5xl flex-1 px-5 sm:mt-[6svh] sm:px-8"
-      >
-        <div
-          class="relative h-full motion-safe:animate-lift loading:animate-none"
-          :style="{ animationDelay: 'calc(var(--entrance-delay, 0s) + 0.2s)' }"
-        >
-          <LandingAppPreview class="h-full" />
-          <LandingAppExpense
-            data-expense
-            class="absolute top-44 -right-10 hidden lg:flex"
-          />
+        <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+          <p class="max-w-xs text-lg leading-snug lg:text-xl lg:leading-snug">
+            Itinéraire, budget et dépenses partagées, avec ton groupe.
+          </p>
+          <div class="flex items-center gap-2">
+            <UButton
+              :to="loggedIn ? '/voyages' : '/inscription'"
+              :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
+              size="xl"
+            />
+            <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
+            <UButton
+              v-if="!loggedIn"
+              to="/connexion"
+              variant="ghost"
+              label="Se connecter"
+              class="sm:hidden"
+            />
+          </div>
         </div>
       </div>
+
+      <LandingMosaicTile
+        :member="lea"
+        action="a écrit"
+        :dimmed="isDimmed(lea)"
+        class="col-span-2 min-h-64 sm:col-span-1 lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1 lg:min-h-0"
+      >
+        <p class="-ml-[0.04em] font-display text-[clamp(5rem,26vw,9rem)] sm:text-[16vw] leading-[0.82] font-bold tracking-tighter whitespace-nowrap lg:text-[clamp(6rem,12.2vw,12rem)] lg:short:text-[9.5vw]">
+          6 h 15
+        </p>
+        <p class="text-lg leading-tight font-semibold lg:text-xl lg:leading-tight">
+          Rendez-vous gare de Lyon
+          <span class="mt-1 block text-base font-normal">Train pour Milan à 6 h 46</span>
+        </p>
+      </LandingMosaicTile>
+
+      <LandingMosaicTile
+        :member="karim"
+        action="a payé"
+        :dimmed="isDimmed(karim)"
+        class="col-span-2 min-h-64 [animation-delay:80ms] sm:col-span-1 lg:col-span-3 lg:col-start-8 lg:row-span-3 lg:row-start-4 lg:min-h-0"
+      >
+        <p class="-ml-[0.04em] font-display text-[clamp(5rem,26vw,9rem)] sm:text-[16vw] leading-[0.82] font-bold tracking-tighter whitespace-nowrap lg:text-[clamp(4rem,8.4vw,8.5rem)]">
+          112 €
+        </p>
+        <p class="text-lg leading-tight font-semibold lg:text-xl lg:leading-tight">
+          Dîner à Gênes
+          <span class="mt-1 block text-base font-normal">28 € chacun</span>
+        </p>
+      </LandingMosaicTile>
+
+      <LandingMosaicTile
+        :member="tom"
+        action="prépare"
+        :dimmed="isDimmed(tom)"
+        class="min-h-60 [animation-delay:160ms] lg:col-span-2 lg:col-start-11 lg:row-span-3 lg:row-start-4 lg:min-h-0"
+      >
+        <ul class="flex flex-col gap-3 leading-tight font-semibold">
+          <li
+            v-for="item in CHECKLIST"
+            :key="item.label"
+            class="flex items-center gap-2"
+          >
+            <UIcon
+              :name="item.done ? 'i-lucide-circle-check' : 'i-lucide-circle'"
+              class="size-5 shrink-0"
+            />
+            <span :class="item.done && 'line-through decoration-2'">{{ item.label }}</span>
+          </li>
+        </ul>
+      </LandingMosaicTile>
+
+      <LandingPhoto
+        name="amis"
+        alt="Quatre amis de dos sur un chemin de randonnée"
+        sizes="(min-width: 64rem) 25vw, 50vw"
+        class="bg-elevated transition-opacity duration-300 motion-safe:animate-reveal lg:col-span-3 lg:col-start-5 lg:row-span-2 lg:row-start-5 *:[img]:object-[60%_60%]"
+        :class="selected && 'opacity-15'"
+      />
+
+      <LandingMosaicTile
+        :member="ines"
+        action="a payé"
+        :dimmed="isDimmed(ines)"
+        class="col-span-2 min-h-44 [animation-delay:240ms] lg:col-span-4 lg:col-start-1 lg:row-span-2 lg:row-start-5 lg:min-h-0 lg:pl-10"
+      >
+        <div class="flex items-end justify-between gap-4">
+          <p class="text-lg leading-tight font-semibold lg:text-xl lg:leading-tight">
+            Ferry pour Bastia
+            <span class="mt-1 block text-base font-normal">35 € chacun</span>
+          </p>
+          <p class="font-display text-[clamp(3.5rem,16vw,6rem)] leading-[0.82] font-bold tracking-tighter whitespace-nowrap lg:text-[clamp(3.5rem,5.6vw,5.5rem)]">
+            140 €
+          </p>
+        </div>
+      </LandingMosaicTile>
+    </div>
+
+    <!-- Sur ordinateur seulement : ailleurs, les blocs ne tiennent pas tous à l'écran avec les boutons -->
+    <div
+      role="group"
+      aria-labelledby="mosaique-choix"
+      class="hidden h-19 items-center gap-3 px-10 lg:flex"
+    >
+      <span
+        id="mosaique-choix"
+        class="mr-2"
+      >Voir les blocs de</span>
+      <UButton
+        label="Tout le groupe"
+        color="neutral"
+        variant="outline"
+        :aria-pressed="!selected"
+        class="aria-pressed:ring-2 aria-pressed:ring-primary"
+        @click="selected = undefined"
+      />
+      <UButton
+        v-for="member in DEMO_MEMBERS"
+        :key="member.name"
+        :label="member.name"
+        :aria-pressed="selected === member.name"
+        class="ring-primary ring-offset-2 ring-offset-white focus-visible:outline-offset-4 aria-pressed:ring-2"
+        :class="[USER_COLOR_CLASSES[member.color], FILTER_CLASSES[member.color]]"
+        @click="selected = member.name"
+      />
     </div>
   </section>
 </template>

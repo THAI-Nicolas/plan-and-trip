@@ -1,3 +1,16 @@
+export interface DemoMember {
+  name: string
+  color: UserColor
+}
+
+// Les quatre amis des exemples de la OnePage
+export const DEMO_MEMBERS = {
+  lea: { name: 'Léa', color: 'blue' },
+  karim: { name: 'Karim', color: 'yellow' },
+  ines: { name: 'Inès', color: 'green' },
+  tom: { name: 'Tom', color: 'pink' }
+} satisfies Record<string, DemoMember>
+
 // Voyage d'exemple des aperçus de la OnePage.
 // position : place de l'étape sur app/assets/img/landing/map.svg
 export const DEMO_TRIP = {

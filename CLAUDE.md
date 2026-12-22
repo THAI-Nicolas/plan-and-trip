@@ -264,7 +264,7 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | `h2` | section | 20 px | 24 px |
 | `h3` | carte, étape | 16 px | 18 px |
 
-  Sur la OnePage seulement, les titres sont plus grands : `h1` en `text-4xl sm:text-6xl`, `h2` en `text-3xl sm:text-5xl`.
+  Sur la OnePage seulement, les titres sont plus grands : `h1` en `text-hero` (taille réglée dans `main.css`), `h2` en `text-3xl sm:text-5xl`.
 
   Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
 - **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). L'en-tête, le pied de page et les blocs de la OnePage prennent toute la largeur (`px-6 lg:px-10`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
