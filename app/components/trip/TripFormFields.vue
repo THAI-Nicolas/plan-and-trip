@@ -58,7 +58,11 @@ const covers = TRIP_COVERS.map(cover => ({ value: cover, label: TRIP_COVER_LABEL
         }"
       >
         <template #label="{ item }">
-          <TripCoverImage :cover="item.value" />
+          <TripCoverImage
+            :cover="item.value"
+            sizes="18rem"
+            class="aspect-2/1 sm:aspect-3/2"
+          />
           <span class="block px-2 py-2 text-sm">{{ item.label }}</span>
         </template>
       </URadioGroup>

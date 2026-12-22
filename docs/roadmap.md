@@ -29,7 +29,7 @@
 - [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [x] Mes voyages : liste, création, modification, suppression
-- [x] Galerie d'images de couverture des voyages (libres de droits, 960 × 640 dans `app/assets/img/covers`, choix dans le formulaire)
+- [x] Galerie d'images de couverture des voyages (libres de droits, mêmes fichiers que la OnePage dans `app/assets/img/landing`, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence

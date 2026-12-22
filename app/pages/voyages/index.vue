@@ -15,12 +15,12 @@ const isEmpty = computed(() => trips.value?.length === 0)
 
 <template>
   <div class="flex flex-col gap-8">
-    <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
       <div class="flex flex-col gap-1">
         <h1>Mes voyages</h1>
         <p
           v-if="counter"
-          class="text-sm text-muted"
+          class="text-muted"
         >
           {{ counter }}
         </p>
