@@ -61,7 +61,7 @@ useGsap(root, (gsap) => {
 
 <template>
   <section
-    id="fonctions"
+    id="itineraire"
     ref="root"
     aria-label="Fonctions"
   >

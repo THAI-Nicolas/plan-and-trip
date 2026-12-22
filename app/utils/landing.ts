@@ -1,8 +1,7 @@
-// Sections de la OnePage accessibles depuis l'en-tête et le pied de page
+// Sections de la OnePage accessibles depuis l'en-tête
 export const LANDING_SECTIONS = [
-  { label: 'Fonctions', to: '/#fonctions' },
-  { label: 'Tarifs', to: '/#tarifs' },
-  { label: 'Questions', to: '/#questions' }
+  { label: 'Itinéraire', to: '/#itineraire' },
+  { label: 'Tarifs', to: '/#tarifs' }
 ]
 
 // Photos dont la licence impose de citer l'auteur. Les autres sont en CC0.

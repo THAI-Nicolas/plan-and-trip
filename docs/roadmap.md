@@ -181,3 +181,4 @@
 | 2026-12-22 | Couleurs : encre `#15181C` et une seule gamme de gris, à la place du bleu marine et du vert lagune. Boutons arrondis en entier. Logo et favicon d'une seule couleur | L'interface reste neutre, la couleur servira à reconnaître les personnes |
 | 2026-12-22 | Chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose). Si elle est déjà prise dans un voyage, l'application en donne une libre pour ce voyage | Reconnaître qui a payé ou écrit, même avec une photo de profil |
 | 2026-12-22 | Suite de tests complète une fois par branche, contrôle rapide à chaque commit | Gagner du temps avant le rendu |
+| 2026-12-23 | OnePage : en-tête blanc et toujours visible, avec « Itinéraire » et « Tarifs ». Pied de page sur une ligne, avec le logo et les pages légales. Sur mobile, « Se connecter » passe dans le premier écran | Laisser la couleur aux blocs de la page. L'en-tête mobile n'a la place que pour un bouton |

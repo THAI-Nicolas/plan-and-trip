@@ -21,11 +21,11 @@ useGsap(root, (gsap) => {
   <!-- svh et non dvh : la photo ne change pas de taille quand la barre du navigateur mobile se replie -->
   <section
     ref="root"
-    class="relative -mt-(--ui-header-height)"
+    class="relative"
   >
     <div
       data-frame
-      class="relative flex h-svh min-h-160 flex-col overflow-hidden bg-primary pt-(--ui-header-height)"
+      class="relative flex h-[calc(100svh-var(--ui-header-height))] min-h-140 flex-col overflow-hidden bg-primary"
     >
       <div class="absolute inset-0">
         <LandingPhoto
@@ -37,8 +37,7 @@ useGsap(root, (gsap) => {
           class="size-full motion-safe:*:[img]:animate-settle loading:*:[img]:animate-none"
         />
       </div>
-      <!-- Ombre limitée à l'en-tête et au texte, pour garder les couleurs de la photo partout ailleurs -->
-      <div class="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-ink-950/70 to-transparent" />
+      <!-- Ombre limitée au texte, pour garder les couleurs de la photo partout ailleurs -->
       <div class="absolute -inset-x-1/2 top-0 mx-auto h-[65svh] max-w-7xl bg-radial-[farthest-side_at_50%_35%] from-ink-950/65 via-ink-950/55 via-50% to-transparent lg:inset-x-0" />
 
       <UContainer
@@ -66,6 +65,14 @@ useGsap(root, (gsap) => {
           :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
           size="xl"
           class="mt-7 bg-white px-6 text-primary hover:bg-ink-100 focus-visible:outline-white active:bg-ink-100"
+        />
+        <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
+        <UButton
+          v-if="!loggedIn"
+          to="/connexion"
+          variant="link"
+          label="Se connecter"
+          class="mt-2 text-white underline underline-offset-4 hover:text-white focus-visible:outline-white active:text-white sm:hidden"
         />
       </UContainer>
 
