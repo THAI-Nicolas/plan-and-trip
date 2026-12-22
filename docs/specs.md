@@ -23,7 +23,8 @@
   - Stocké sur le VPS dans un dossier hors du code (`NUXT_UPLOAD_DIR`, ignoré par Git), nom de fichier aléatoire.
   - Servi par une route serveur, à tout utilisateur connecté qui connaît le nom du fichier (les membres d'un voyage voient les photos des autres). Remplacer l'avatar supprime l'ancien fichier.
   - Sans avatar, on affiche l'initiale (`UiUserAvatar`).
-- **Couleur** : chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose), tirée au hasard à l'inscription et modifiable dans le profil. Elle entoure la photo, ou remplit la pastille quand il n'y a pas de photo. Elle ne remplace jamais le nom ou l'initiale, car deux membres peuvent avoir la même.
+- **Couleur** : chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose), tirée au hasard à l'inscription et modifiable dans le profil. Elle entoure la photo, ou remplit la pastille quand il n'y a pas de photo. Elle ne remplace jamais le nom ou l'initiale, car elle peut se répéter dans un grand groupe.
+  - Dans un voyage, à couleur égale, le membre le plus ancien garde la sienne. Les suivants reçoivent une couleur libre pour ce voyage (`assignTripColors`). Des couleurs se répètent à partir de cinq membres.
 - **Export des données** : bouton qui télécharge un fichier JSON contenant toutes les données de l'utilisateur (profil, voyages dont il est membre, ses dépenses, ses todos, ses messages).
 - **Suppression du compte** (avec confirmation) :
   1. Pour chaque voyage dont il est propriétaire : règle de transfert de propriété (§3.4).

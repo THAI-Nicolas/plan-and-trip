@@ -4,7 +4,7 @@ import type { TripSummary } from '#shared/types/trip'
 const { trip } = defineProps<{ trip: TripSummary }>()
 
 const dates = computed(() => formatTripDates(trip) ?? 'Pas encore de dates')
-const isGroup = computed(() => trip.memberCount > 1)
+const isGroup = computed(() => trip.members.length > 1)
 </script>
 
 <template>
@@ -34,7 +34,7 @@ const isGroup = computed(() => trip.memberCount > 1)
 
     <div class="flex min-h-6 items-center justify-between gap-3 text-sm text-muted">
       <template v-if="isGroup">
-        <span>{{ trip.memberCount }} membres</span>
+        <span>{{ trip.members.length }} membres</span>
         <UBadge
           :label="TRIP_ROLE_LABELS[trip.role]"
           color="neutral"
