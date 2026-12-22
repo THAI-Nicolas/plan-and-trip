@@ -8,6 +8,20 @@ export const DEMO_MEMBERS = {
   tom: { displayName: 'Tom', avatarFilename: null, color: 'pink' }
 } satisfies Record<string, UserIdentity>
 
+export type DemoMemberId = keyof typeof DEMO_MEMBERS
+
+export const DEMO_MEMBER_IDS = Object.keys(DEMO_MEMBERS) as DemoMemberId[]
+
+// Dépenses partagées entre les quatre amis. Les soldes affichés sont calculés à partir d'elles.
+export const DEMO_DINNER = { label: 'Dîner à Gênes', amountCents: 11200, payerId: 'karim' as DemoMemberId }
+export const DEMO_EXPENSES: typeof DEMO_DINNER[] = [
+  { label: 'Train pour Milan', amountCents: 22400, payerId: 'lea' },
+  { label: 'Hébergement à Milan', amountCents: 16000, payerId: 'karim' },
+  DEMO_DINNER,
+  { label: 'Ferry pour Bastia', amountCents: 14000, payerId: 'ines' },
+  { label: 'Courses à Bastia', amountCents: 11600, payerId: 'tom' }
+]
+
 interface DemoStep {
   place: string
   dates: string

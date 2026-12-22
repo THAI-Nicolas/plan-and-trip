@@ -43,6 +43,7 @@ useHead({
     <LandingHero />
     <LandingItinerary />
     <LandingShare />
+    <LandingBudgets />
     <LandingStatement />
     <LandingFeatures />
     <LandingGallery />

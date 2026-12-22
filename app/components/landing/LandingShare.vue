@@ -1,12 +1,10 @@
 <script setup lang="ts">
-const AMOUNT_CENTS = 11200
-const PAYER_ID = 'karim'
-
-const people = Object.entries(DEMO_MEMBERS).map(([id, member]) => ({ id, ...member }))
+const { amountCents, payerId } = DEMO_DINNER
+const people = DEMO_MEMBER_IDS.map(id => ({ id, ...DEMO_MEMBERS[id] }))
 const participantIds = ref(people.map(person => person.id))
 
 const shares = computed(() => new Map(
-  splitExpense(AMOUNT_CENTS, participantIds.value, PAYER_ID).map(({ id, shareCents }) => [id, formatEuros(shareCents)])
+  splitExpense(amountCents, participantIds.value, payerId).map(({ id, shareCents }) => [id, formatEuros(shareCents)])
 ))
 // Lu par les lecteurs d'écran après chaque changement
 const summary = computed(() => people
@@ -15,9 +13,9 @@ const summary = computed(() => people
   .join(', '))
 
 // Il reste toujours au moins une personne
-const isLast = (id: string) => participantIds.value.length === 1 && shares.value.has(id)
+const isLast = (id: DemoMemberId) => participantIds.value.length === 1 && shares.value.has(id)
 
-function toggle(id: string) {
+function toggle(id: DemoMemberId) {
   if (isLast(id)) return
   // Repart de la liste complète pour garder l'ordre des personnes
   participantIds.value = people
@@ -30,7 +28,7 @@ function toggle(id: string) {
   <section aria-labelledby="partage">
     <div class="grid items-end gap-8 px-6 pt-20 pb-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:px-10 lg:pt-28 lg:pb-12">
       <p class="-ml-[0.04em] font-display text-[clamp(5.5rem,30vw,12rem)] leading-[0.82] font-bold tracking-tighter whitespace-nowrap text-highlighted lg:text-[clamp(10rem,17vw,16.5rem)]">
-        {{ formatEuros(AMOUNT_CENTS) }}
+        {{ formatEuros(amountCents) }}
       </p>
       <div>
         <h2

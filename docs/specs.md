@@ -143,7 +143,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Répartition égale**, en centimes. Le reste de la division va au payeur s'il participe, sinon au premier participant.
 - Les parts sont enregistrées à la création (et recalculées si la dépense est modifiée).
 - **Visible uniquement par le payeur et les participants.**
-- Vue **Équilibre** : pour chaque personne, payé − dû ; puis liste simplifiée « X doit N € à Y ».
+- Vue **Équilibre** : pour chaque personne, payé − dû ; puis liste simplifiée « X doit N € à Y ». Celui qui doit le plus paie d'abord celui qui récupère le plus.
 - **Pas de remboursement** (« marquer comme réglé ») en V1.
 
 ## 7. Notes, todos et messages
