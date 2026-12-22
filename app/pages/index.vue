@@ -42,6 +42,7 @@ useHead({
   <div>
     <LandingHero />
     <LandingItinerary />
+    <LandingShare />
     <LandingStatement />
     <LandingFeatures />
     <LandingGallery />
