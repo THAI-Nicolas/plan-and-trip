@@ -14,14 +14,6 @@ const features = [
     title: 'Invite tes amis avec un lien',
     text: 'Chacun peut modifier le voyage ou seulement le consulter.',
     opening: 'inset(50% 50% 50% 50%)'
-  },
-  {
-    photo: 'affaires',
-    alt: 'Affaires de voyage posées au sol, dont un chapeau, un sac et un appareil photo',
-    title: 'Coche ce qui est prêt',
-    text: 'Tes listes sont privées ou partagées avec le groupe.',
-    opening: 'inset(0% 0% 0% 100%)',
-    hasCheck: true
   }
 ]
 
@@ -30,13 +22,11 @@ const root = useTemplateRef<HTMLElement>('root')
 useGsap(root, (gsap) => {
   gsap.utils.toArray<HTMLElement>('[data-feature]').forEach((feature, i) => {
     const photo = feature.querySelector('[data-photo]')
-    const check = feature.querySelector('[data-check]')
     const timeline = gsap.timeline({ scrollTrigger: { trigger: photo, start: 'top 75%', once: true } })
 
     timeline
       .fromTo(photo, { clipPath: features[i]!.opening }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' })
       .from(photo!.querySelector('img'), { scale: 1.25, duration: 1.6, ease: 'power3.out' }, 0.1)
-    if (check) timeline.from(check, { strokeDashoffset: 1200, duration: 0.5, ease: 'power2.out' }, 0.9)
   })
 })
 
@@ -78,22 +68,6 @@ useGsap(root, (gsap) => {
         >
           <h2 class="text-3xl text-balance sm:text-5xl">
             {{ feature.title }}
-            <svg
-              v-if="feature.hasCheck"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              class="inline-block size-[1em] stroke-primary stroke-3 align-[-0.12em]"
-            >
-              <path
-                data-check
-                d="M4 12.5l5.5 5.5L20 6.5"
-                pathLength="1000"
-                stroke-dasharray="1000 2000"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
           </h2>
           <p class="mt-4 max-w-md text-balance sm:text-lg">
             {{ feature.text }}

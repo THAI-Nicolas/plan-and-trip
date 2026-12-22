@@ -44,6 +44,13 @@ useHead({
     <LandingItinerary />
     <LandingShare />
     <LandingBudgets />
+    <section
+      aria-label="Notes et messages"
+      class="grid lg:grid-cols-2"
+    >
+      <LandingNotes />
+      <LandingMessages />
+    </section>
     <LandingStatement />
     <LandingFeatures />
     <LandingGallery />
