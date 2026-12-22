@@ -16,7 +16,7 @@ useGsap(root, (gsap) => {
 <template>
   <section ref="root">
     <UContainer class="px-6 py-24 sm:py-40">
-      <p class="max-w-5xl text-3xl leading-tight font-bold tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl lg:leading-tight">
+      <p class="max-w-5xl font-display text-3xl leading-tight font-bold tracking-tight text-balance text-primary sm:text-5xl lg:text-6xl lg:leading-tight">
         <template
           v-for="(word, i) in words"
           :key="i"

@@ -176,3 +176,5 @@
 | 2026-12-17 | Pied de page : deux colonnes, « Le site » et « Informations », avec la phrase « Ton voyage, étape par étape. » | Seule phrase d'accroche du site. Le projet étudiant reste cité dans les mentions légales |
 | 2026-12-22 | Déploiement avec systemd et non PM2, sur `planandtrip.nicolas-thai.fr`, mis en ligne à chaque push sur `main` (build sur le VPS, une version par dossier) | Les autres sites du VPS tournent déjà avec systemd. 7,6 Go de mémoire suffisent au build |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
+| 2026-12-22 | Polices : Funnel Display (titres et grands chiffres) et Funnel Sans (texte), à la place de Plus Jakarta Sans | Titres reconnaissables, petits textes plus faciles à lire, environ 35 Ko pour les deux |
+| 2026-12-22 | Ordre : nouveau style de l'application, puis OnePage, puis la suite de l'application. Les écrans pas encore codés y sont remplacés par un aperçu simple | Avoir une OnePage finie tôt |

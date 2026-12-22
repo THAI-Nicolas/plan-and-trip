@@ -238,7 +238,7 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 ## Identité visuelle
 
 - **Nom** : `plan&trip`, toujours en minuscules, sans espaces. Dans le HTML : `plan&amp;trip`.
-- **Police** : **Plus Jakarta Sans** pour toute l'interface et le logo, chargée par `@nuxt/fonts` (inclus dans Nuxt UI). Pas d'autre police.
+- **Polices** : **Funnel Display** pour les titres et les grands chiffres (`font-display`, déjà réglé sur `h1` à `h3`), **Funnel Sans** pour tout le reste (`font-sans`, par défaut). Chargées par `@nuxt/fonts` (inclus dans Nuxt UI). Pas d'autre police.
 - **Couleurs** :
 
 | Rôle | Couleur | Nuxt UI |
@@ -249,7 +249,7 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | Accent sur fond foncé (logo et liens sur bleu marine, icône d'app) | `#34AFB2` vert lagune clair | nuance claire de `secondary` |
 
   Les gammes de nuances (50 à 950) se déclarent dans `app/assets/css/main.css` (`@theme`), la correspondance dans `app.config.ts`. Erreurs : un rouge franc distinct de l'accent (`error`). Contrastes : `#176E70` sur blanc ≈ 6:1 ; `#34AFB2` sur `#16324F` ≈ 4,9:1 (conformes AA). Ne jamais mettre `#176E70` sur fond bleu marine (≈ 2,2:1).
-- **Titres** (réglés dans `main.css`, espacement des lettres de -1 %, 0 pour les autres textes) : un seul `h1` par page.
+- **Titres** (réglés dans `main.css`, espacement des lettres de -3 % pour `h1`, -2 % pour `h2`, -1 % pour `h3`, 0 pour les autres textes) : un seul `h1` par page.
 
 | Niveau | Usage | Mobile | À partir de 640 px |
 |---|---|---|---|

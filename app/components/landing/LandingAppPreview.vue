@@ -11,7 +11,7 @@ const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']
   >
     <div class="flex items-center justify-between gap-4 px-5 pt-5 sm:px-7 sm:pt-6">
       <div>
-        <p class="text-xl font-bold text-highlighted sm:text-2xl">
+        <p class="font-display text-xl font-bold text-highlighted sm:text-2xl">
           {{ DEMO_TRIP.name }}
         </p>
         <p class="text-sm text-muted">
