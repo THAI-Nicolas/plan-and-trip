@@ -30,6 +30,7 @@ const todos = ref([
         :key="todo.label"
         class="flex items-center gap-4 border-t-2 border-primary"
       >
+        <!-- Le nom couvre toute la ligne, plus facile à toucher que la case -->
         <UCheckbox
           v-model="todo.done"
           class="flex-1 items-center"
@@ -38,7 +39,7 @@ const todos = ref([
             icon: 'size-5',
             container: 'h-auto',
             wrapper: 'ms-4',
-            label: ['py-4 text-xl font-semibold text-highlighted decoration-2', todo.done && 'line-through']
+            label: ['py-4 after:absolute after:inset-0 text-xl font-semibold text-highlighted decoration-2', todo.done && 'line-through']
           }"
         >
           <template #label>

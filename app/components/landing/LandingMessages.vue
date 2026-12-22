@@ -33,7 +33,7 @@ useGsap(root, (gsap) => {
       Discute avec ton groupe
     </h2>
     <p class="mt-4 max-w-md text-lg text-balance leading-snug lg:text-xl lg:leading-snug">
-      Un seul fil par voyage, lisible par tous les membres.
+      Invite tes amis avec un lien. Tous les membres lisent le même fil.
     </p>
     <ul
       data-messages

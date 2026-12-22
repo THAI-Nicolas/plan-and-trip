@@ -30,6 +30,7 @@ useGsap(root, (gsap) => {
     <!-- Se fait glisser du doigt sur mobile et tablette. Le téléphone suivant dépasse pour le montrer -->
     <ul
       data-phones
+      data-scroller
       class="mt-10 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 [scrollbar-width:none] lg:mx-auto lg:mt-16 lg:max-w-288 lg:gap-[4%] lg:overflow-visible lg:px-10"
     >
       <li

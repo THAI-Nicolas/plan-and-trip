@@ -186,3 +186,4 @@
 | 2026-12-23 | OnePage : aperçu provisoire de l'itinéraire fait en composants (`LandingApp*.vue`), sur une carte dessinée. Fond à la couleur d'Inès, dont l'écran est montré | Les vrais composants prendront la place sans toucher à la section |
 | 2026-12-23 | Répartition égale, soldes et dettes simplifiées dans `shared/utils/expenses.ts`, utilisés d'abord par la OnePage | L'exemple de l'accueil suit les mêmes règles que l'application |
 | 2026-12-23 | OnePage : la photo de Manarola de l'appel final est remplacée par un bloc à la couleur de Léa, avec son écran « Mes voyages » | Finir sur l'application, avec la même règle de couleur que les autres blocs |
+| 2026-12-23 | OnePage : la grande phrase, les fonctions en photos et la galerie « Quatre idées de voyage » sont retirées, avec leurs six photos. L'invitation par lien passe dans le bloc des messages | Les nouveaux blocs montrent déjà ces fonctions, dans l'application |

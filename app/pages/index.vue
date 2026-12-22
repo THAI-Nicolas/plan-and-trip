@@ -51,9 +51,6 @@ useHead({
       <LandingNotes />
       <LandingMessages />
     </section>
-    <LandingStatement />
-    <LandingFeatures />
-    <LandingGallery />
     <LandingPricing />
     <LandingQuestions />
     <LandingClosing />
