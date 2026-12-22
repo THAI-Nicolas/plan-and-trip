@@ -11,7 +11,7 @@ const LABEL_CLASSES = [
 </script>
 
 <template>
-  <div class="relative overflow-hidden bg-lagoon-200">
+  <div class="relative overflow-hidden bg-ink-200">
     <div class="absolute top-0 left-1/2 aspect-5/4 w-full min-w-120 -translate-x-1/2">
       <!-- Le dessin déborde du cadre pour remplir la hauteur, et s'estompe en bas sur tablette -->
       <img

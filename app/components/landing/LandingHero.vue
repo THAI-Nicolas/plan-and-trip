@@ -38,8 +38,8 @@ useGsap(root, (gsap) => {
         />
       </div>
       <!-- Ombre limitée à l'en-tête et au texte, pour garder les couleurs de la photo partout ailleurs -->
-      <div class="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-navy-950/70 to-transparent" />
-      <div class="absolute -inset-x-1/2 top-0 mx-auto h-[65svh] max-w-7xl bg-radial-[farthest-side_at_50%_35%] from-navy-950/65 via-navy-950/55 via-50% to-transparent lg:inset-x-0" />
+      <div class="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-ink-950/70 to-transparent" />
+      <div class="absolute -inset-x-1/2 top-0 mx-auto h-[65svh] max-w-7xl bg-radial-[farthest-side_at_50%_35%] from-ink-950/65 via-ink-950/55 via-50% to-transparent lg:inset-x-0" />
 
       <UContainer
         data-text
@@ -65,7 +65,7 @@ useGsap(root, (gsap) => {
           :to="loggedIn ? '/voyages' : '/inscription'"
           :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
           size="xl"
-          class="mt-7 bg-white px-6 text-primary hover:bg-navy-100 focus-visible:outline-white active:bg-navy-100"
+          class="mt-7 bg-white px-6 text-primary hover:bg-ink-100 focus-visible:outline-white active:bg-ink-100"
         />
       </UContainer>
 

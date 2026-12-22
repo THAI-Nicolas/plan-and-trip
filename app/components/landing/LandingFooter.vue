@@ -17,7 +17,7 @@ const COLUMNS = [
   >
     <template #left>
       <UiLogo inverted />
-      <p class="text-navy-200">
+      <p class="text-ink-300">
         Ton voyage, étape par étape.
       </p>
     </template>
@@ -33,7 +33,7 @@ const COLUMNS = [
         >
           <p
             :id="column.id"
-            class="text-sm text-navy-200"
+            class="text-sm text-ink-300"
           >
             {{ column.title }}
           </p>

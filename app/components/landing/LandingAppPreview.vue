@@ -23,8 +23,6 @@ const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']
           v-for="member in DEMO_TRIP.members"
           :key="member"
           :alt="member"
-          class="bg-lagoon-100"
-          :ui="{ fallback: 'text-secondary font-semibold' }"
         />
       </UAvatarGroup>
     </div>
@@ -33,7 +31,7 @@ const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']
         v-for="(tab, i) in TABS"
         :key="tab"
         class="-mb-px border-b-2 pb-3"
-        :class="i === 0 ? 'border-secondary font-semibold text-secondary' : 'border-transparent text-muted'"
+        :class="i === 0 ? 'border-primary font-semibold text-highlighted' : 'border-transparent text-muted'"
       >
         {{ tab }}
       </li>
@@ -47,7 +45,7 @@ const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']
         >
           <span
             v-if="step.train"
-            class="absolute top-8 bottom-0 left-4 w-0.5 -translate-x-1/2 bg-secondary/30"
+            class="absolute top-8 bottom-0 left-4 w-0.5 -translate-x-1/2 bg-ink-300"
           />
           <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">{{ i + 1 }}</span>
           <div class="min-w-0">
@@ -59,7 +57,7 @@ const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']
             </p>
             <p
               v-if="step.train"
-              class="mt-2 flex items-center gap-2 text-sm font-medium text-secondary"
+              class="mt-2 flex items-center gap-2 text-sm font-medium text-default"
             >
               <UIcon
                 name="i-lucide-train-front"

@@ -91,7 +91,7 @@ useGsap(root, (gsap) => {
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              class="inline-block size-[1em] stroke-secondary stroke-3 align-[-0.12em]"
+              class="inline-block size-[1em] stroke-primary stroke-3 align-[-0.12em]"
             >
               <path
                 data-check

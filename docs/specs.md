@@ -201,7 +201,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Carte temps réel** (Pro, phase 6) :
   - **Position** : partagée uniquement quand l'app est ouverte, après **consentement par voyage** (désactivable à tout moment). On conserve la **dernière position connue** et sa date (« vu il y a 2 h »). Pas de suivi en arrière-plan.
   - **Statut manuel** par membre : « je pars vers <étape> » / « je suis arrivé à <étape> ».
-  - Couleur des pins d'étape : neutre (personne n'est parti vers l'étape), en route (au moins un membre en route), arrivé (au moins un membre arrivé). Proposition gris / orange / vert, à accorder avec la charte (bleu marine `#16324F`, vert lagune `#176E70`). Une couleur de pin ne doit jamais être identique à la couleur principale ou à l'accent. Chaque état a aussi sa propre icône, pour ne pas dépendre uniquement de la couleur (daltonisme).
+  - Couleur des pins d'étape : neutre (personne n'est parti vers l'étape), en route (au moins un membre en route), arrivé (au moins un membre arrivé). Proposition gris / orange / vert, à accorder avec la charte (encre `#15181C`). Une couleur de pin ne doit jamais être identique à la couleur principale. Chaque état a aussi sa propre icône, pour ne pas dépendre uniquement de la couleur (daltonisme).
   - Chaque membre qui partage sa position a son propre marqueur (avatar) à sa dernière position connue.
   - Positions visibles par les membres du voyage uniquement ; **purgées à la fin du voyage** (après la date de départ de la dernière étape), ou quand elles ont plus de 30 jours (cas d'un voyage sans dates).
   - Transport : WebSocket ; HTTPS obligatoire.
@@ -322,9 +322,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 # Logo et animations (phase 7)
 
-- **Logo** : `plan&trip` en Plus Jakarta Sans Bold. Esperluette en `#176E70` sur fond clair, en `#34AFB2` sur fond foncé. Favicon et icône d'app : l'esperluette seule.
+- **Logo** : `plan&trip` en Plus Jakarta Sans Bold. D'une seule couleur : encre `#15181C` sur fond clair, blanc sur fond foncé. Favicon et icône d'app : l'esperluette seule.
 - **Apparition du logo** (landing, connexion) : « plan » glisse, l'esperluette apparaît avec un léger rebond, puis « trip » suit. 1 seconde maximum.
-- **Écran de chargement** (OnePage, une fois par visite) : fond bleu marine, le logo s'assemble, puis le rideau monte. Il part quand la photo est prête, après 1 à 2 secondes. Jamais avec les animations réduites, ni en arrivant d'une autre page du site.
+- **Écran de chargement** (OnePage, une fois par visite) : fond encre, le logo s'assemble, puis le rideau monte. Il part quand la photo est prête, après 1 à 2 secondes. Jamais avec les animations réduites, ni en arrivant d'une autre page du site.
 - **Variante trajet** : un point (ou un petit avion) suit le contour de l'esperluette. Le logo fixe ne contient jamais d'avion.
 - Avec `prefers-reduced-motion` : logo affiché directement, sans animation.
 

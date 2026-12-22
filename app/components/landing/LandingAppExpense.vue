@@ -3,7 +3,7 @@
     aria-hidden="true"
     class="flex items-center gap-4 rounded-xl bg-default p-4 text-left shadow-xl ring ring-default"
   >
-    <span class="flex size-10 items-center justify-center rounded-full bg-lagoon-100 text-secondary">
+    <span class="flex size-10 items-center justify-center rounded-full bg-ink-100 text-primary">
       <UIcon
         name="i-lucide-utensils"
         class="size-5"

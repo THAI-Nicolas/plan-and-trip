@@ -18,7 +18,7 @@ const backLink = computed(() => route.path === settingsPath.value
   <header class="flex flex-col items-start gap-3">
     <ULink
       :to="backLink.to"
-      class="-ms-1 inline-flex items-center gap-1 text-sm font-semibold text-secondary pointer-coarse:min-h-11"
+      class="-ms-1 inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-highlighted pointer-coarse:min-h-11"
     >
       <UIcon
         name="i-lucide-chevron-left"

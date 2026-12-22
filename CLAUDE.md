@@ -244,11 +244,14 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | Rôle | Couleur | Nuxt UI |
 |---|---|---|
 | Fond | `#FFFFFF` | fond par défaut |
-| Principale (boutons, titres, textes forts) | `#16324F` bleu marine | `primary` |
-| Accent (liens, esperluette du logo, éléments actifs) | `#176E70` vert lagune | `secondary` |
-| Accent sur fond foncé (logo et liens sur bleu marine, icône d'app) | `#34AFB2` vert lagune clair | nuance claire de `secondary` |
+| Principale (boutons, titres, texte, éléments actifs) | `#15181C` encre | `primary` |
+| Texte secondaire | `#5C636D` | `text-muted` |
+| Fond doux | `#EDEFF2`, `#F4F5F6` pour le plus clair | `bg-elevated`, `bg-muted` |
+| Traits | `#E3E5E8` | `border-default` |
 
-  Les gammes de nuances (50 à 950) se déclarent dans `app/assets/css/main.css` (`@theme`), la correspondance dans `app.config.ts`. Erreurs : un rouge franc distinct de l'accent (`error`). Contrastes : `#176E70` sur blanc ≈ 6:1 ; `#34AFB2` sur `#16324F` ≈ 4,9:1 (conformes AA). Ne jamais mettre `#176E70` sur fond bleu marine (≈ 2,2:1).
+  Une seule gamme, `ink` (50 à 950), déclarée dans `app/assets/css/main.css` (`@theme`) et utilisée dans `app.config.ts` pour `primary`, `secondary` et `neutral`. Erreurs : un rouge franc (`error`). Contrastes : `#5C636D` sur blanc ≈ 6:1, sur `#EDEFF2` ≈ 5,3:1 (conformes AA).
+- **Liens** : dans une phrase, en encre et soulignés. Seuls sur leur ligne (retour), en gris, sans soulignement.
+- **Boutons** : arrondis en entier (`rounded-full`), texte en `font-semibold`, réglés dans `app.config.ts`. Champs : 9 px d'arrondi. Cartes : 12 px.
 - **Titres** (réglés dans `main.css`, espacement des lettres de -3 % pour `h1`, -2 % pour `h2`, -1 % pour `h3`, 0 pour les autres textes) : un seul `h1` par page.
 
 | Niveau | Usage | Mobile | À partir de 640 px |
@@ -261,4 +264,4 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 
   Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
 - **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
-- **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, bleu marine, avec l'esperluette en vert lagune. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette verte.
+- **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, d'une seule couleur : encre sur fond clair, blanc sur fond foncé. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette, en encre ou en blanc selon le thème du navigateur.

@@ -37,14 +37,14 @@ const period = ref<BillingPeriod>('month')
           ]"
           :button="{
             ...loggedIn ? { label: 'Mes voyages', to: '/voyages' } : { label: 'Créer un compte', to: '/inscription' },
-            class: 'bg-white text-primary hover:bg-navy-100 active:bg-navy-100 focus-visible:outline-white'
+            class: 'bg-white text-primary hover:bg-ink-100 active:bg-ink-100 focus-visible:outline-white'
           }"
           :ui="{
             root: 'bg-primary ring-0',
             title: 'text-white',
             price: 'text-white',
             featureTitle: 'text-white',
-            featureIcon: 'text-secondary-500'
+            featureIcon: 'text-white'
           }"
         >
           <template #price>

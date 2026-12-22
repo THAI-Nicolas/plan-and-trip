@@ -38,7 +38,7 @@ useGsap(root, (gsap) => {
         :to="loggedIn ? '/voyages' : '/inscription'"
         :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
         size="xl"
-        class="w-full justify-center bg-white text-primary hover:bg-navy-100 focus-visible:outline-white active:bg-navy-100 sm:w-auto sm:px-5"
+        class="w-full justify-center bg-white text-primary hover:bg-ink-100 focus-visible:outline-white active:bg-ink-100 sm:w-auto sm:px-5"
       />
     </UContainer>
   </section>
