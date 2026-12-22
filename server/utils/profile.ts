@@ -23,3 +23,11 @@ export async function updateProfile(userId: string, input: ProfileInput) {
   `
   return profile
 }
+
+export async function updateColor(userId: string, color: UserColor) {
+  await sql`
+    UPDATE users
+    SET color = ${color}, updated_at = now()
+    WHERE id = ${userId} AND deleted_at IS NULL
+  `
+}

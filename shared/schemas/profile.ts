@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { TRANSPORT_MODES } from '../utils/transports'
+import { USER_COLORS } from '../utils/user-colors'
 import { currentPasswordSchema, displayNameSchema, emailSchema, newPasswordSchema } from './auth'
 import { optionalText } from './text'
 
@@ -13,6 +14,10 @@ export const profileSchema = z.object({
   favoriteDestinations: optionalText(DESTINATIONS_MAX_LENGTH),
   preferredTransport: z.enum(TRANSPORT_MODES, 'Choisis un transport de la liste.').nullable(),
   travelStyle: optionalText(TRAVEL_STYLE_MAX_LENGTH)
+})
+
+export const colorSchema = z.object({
+  color: z.enum(USER_COLORS, 'Choisis une couleur de la liste.')
 })
 
 export const emailChangeSchema = z.object({
