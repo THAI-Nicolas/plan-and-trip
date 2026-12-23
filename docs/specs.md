@@ -303,7 +303,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 ## Contenu des écrans
 
-**Connexion et inscription** (maquettes : `maquettes/connexion.png`, `maquettes/inscription.png`) — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
+**Inscription** — formulaire à gauche, aperçu du compte à droite (au-dessus du formulaire sur mobile). Le prénom s'écrit en très grand pendant la saisie, sur la couleur du compte. Une couleur est déjà tirée au hasard, on peut en choisir une autre.
+
+**Connexion** — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
 
 **Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
 

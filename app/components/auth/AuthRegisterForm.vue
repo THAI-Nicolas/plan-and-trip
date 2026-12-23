@@ -4,8 +4,10 @@ import { PASSWORD_MIN_LENGTH, registerSchema } from '#shared/schemas/auth'
 import type { RegisterInput } from '#shared/types/auth'
 
 const { register } = useAuth()
+const { displayName, color } = useRegisterPreview()
 const route = useRoute()
 const errorMessage = ref('')
+const form = useTemplateRef('form')
 
 const fields: AuthFormField[] = [
   {
@@ -34,10 +36,18 @@ const fields: AuthFormField[] = [
   }
 ]
 
+// L'aperçu suit la saisie, et repart de zéro quand on quitte la page
+watch(() => form.value?.state.displayName, (name) => {
+  displayName.value = name ?? ''
+})
+onBeforeUnmount(() => {
+  displayName.value = ''
+})
+
 async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
   errorMessage.value = ''
   try {
-    await register(event.data)
+    await register({ ...event.data, color: color.value })
     await navigateTo(getReturnPath(route.query.retour))
   } catch (error) {
     errorMessage.value = getApiErrorMessage(error)
@@ -47,6 +57,7 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
 
 <template>
   <UAuthForm
+    ref="form"
     title="Créer un compte"
     :as="{ title: 'h1' }"
     method="post"
