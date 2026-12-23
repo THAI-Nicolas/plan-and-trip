@@ -23,10 +23,7 @@ const isRegister = computed(() => route.path === '/inscription')
         v-if="isRegister"
         class="lg:h-full"
       />
-      <AuthPlacePhoto
-        v-else
-        class="hidden h-full lg:block"
-      />
+      <AuthGroupPanel v-else />
     </div>
   </div>
 </template>

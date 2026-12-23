@@ -16,7 +16,7 @@ const { member, action, dimmed = false } = defineProps<{
     class="loading:invisible flex min-w-0 flex-col justify-between gap-6 overflow-hidden px-6 py-5 transition-opacity duration-300 motion-safe:animate-reveal lg:py-6"
     :class="[USER_COLOR_CLASSES[member.color], dimmed && 'opacity-15']"
   >
-    <p class="flex items-center gap-2 font-semibold">
+    <p class="flex items-center gap-2 leading-tight font-semibold">
       <UAvatar
         :text="member.displayName.charAt(0)"
         size="sm"

@@ -54,7 +54,7 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         </div>
       </div>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="lea"
         action="a écrit"
         :dimmed="isDimmed(lea)"
@@ -67,9 +67,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
           Rendez-vous gare de Lyon
           <span class="mt-1 block text-base font-normal">Train pour Milan à 6 h 46</span>
         </p>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="karim"
         action="a payé"
         :dimmed="isDimmed(karim)"
@@ -82,10 +82,10 @@ const FILTER_CLASSES: Record<UserColor, string> = {
           Dîner à Gênes
           <span class="mt-1 block text-base font-normal">28 € chacun</span>
         </p>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
       <!-- Avant Tom : sur mobile, ce bloc vert ne doit pas toucher la section verte de l'itinéraire -->
-      <LandingMosaicTile
+      <UiPersonTile
         :member="ines"
         action="a payé"
         :dimmed="isDimmed(ines)"
@@ -100,9 +100,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
             140 €
           </p>
         </div>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="tom"
         action="prépare"
         :dimmed="isDimmed(tom)"
@@ -121,9 +121,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
             <span :class="item.done && 'line-through decoration-2'">{{ item.label }}</span>
           </li>
         </ul>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingPhoto
+      <UiPhoto
         name="amis"
         alt="Quatre amis de dos sur un chemin de randonnée"
         sizes="(min-width: 64rem) 25vw, 50vw"
