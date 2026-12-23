@@ -1,7 +1,6 @@
 import { z } from 'zod'
 import { TRANSPORT_MODES } from '../utils/transports'
-import { USER_COLORS } from '../utils/user-colors'
-import { currentPasswordSchema, displayNameSchema, emailSchema, newPasswordSchema } from './auth'
+import { currentPasswordSchema, displayNameSchema, emailSchema, newPasswordSchema, userColorSchema } from './auth'
 import { optionalText } from './text'
 
 export const BIO_MAX_LENGTH = 500
@@ -17,7 +16,7 @@ export const profileSchema = z.object({
 })
 
 export const colorSchema = z.object({
-  color: z.enum(USER_COLORS, 'Choisis une couleur de la liste.')
+  color: userColorSchema
 })
 
 export const emailChangeSchema = z.object({

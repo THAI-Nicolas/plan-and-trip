@@ -33,29 +33,28 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         <h1 class="-ml-[0.04em] text-hero">
           Planifie ton voyage, seul ou en groupe
         </h1>
-        <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+        <!-- « Créer un compte » reste visible dans l'en-tête, pas besoin d'un second bouton ici -->
+        <div class="flex flex-col gap-5">
           <p class="max-w-xs text-lg leading-snug lg:text-xl lg:leading-snug">
             Itinéraire, budget et dépenses partagées, avec ton groupe.
           </p>
-          <div class="flex items-center gap-2">
-            <UButton
-              :to="loggedIn ? '/voyages' : '/inscription'"
-              :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
-              size="xl"
-            />
-            <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
-            <UButton
-              v-if="!loggedIn"
+          <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
+          <p
+            v-if="!loggedIn"
+            class="sm:hidden"
+          >
+            Déjà un compte&nbsp;?
+            <ULink
               to="/connexion"
-              variant="ghost"
-              label="Se connecter"
-              class="sm:hidden"
-            />
-          </div>
+              class="inline-flex min-h-11 items-center font-semibold text-highlighted underline underline-offset-4"
+            >
+              Se connecter
+            </ULink>
+          </p>
         </div>
       </div>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="lea"
         action="a écrit"
         :dimmed="isDimmed(lea)"
@@ -68,9 +67,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
           Rendez-vous gare de Lyon
           <span class="mt-1 block text-base font-normal">Train pour Milan à 6 h 46</span>
         </p>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="karim"
         action="a payé"
         :dimmed="isDimmed(karim)"
@@ -83,10 +82,10 @@ const FILTER_CLASSES: Record<UserColor, string> = {
           Dîner à Gênes
           <span class="mt-1 block text-base font-normal">28 € chacun</span>
         </p>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
       <!-- Avant Tom : sur mobile, ce bloc vert ne doit pas toucher la section verte de l'itinéraire -->
-      <LandingMosaicTile
+      <UiPersonTile
         :member="ines"
         action="a payé"
         :dimmed="isDimmed(ines)"
@@ -101,9 +100,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
             140 €
           </p>
         </div>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingMosaicTile
+      <UiPersonTile
         :member="tom"
         action="prépare"
         :dimmed="isDimmed(tom)"
@@ -122,9 +121,9 @@ const FILTER_CLASSES: Record<UserColor, string> = {
             <span :class="item.done && 'line-through decoration-2'">{{ item.label }}</span>
           </li>
         </ul>
-      </LandingMosaicTile>
+      </UiPersonTile>
 
-      <LandingPhoto
+      <UiPhoto
         name="amis"
         alt="Quatre amis de dos sur un chemin de randonnée"
         sizes="(min-width: 64rem) 25vw, 50vw"

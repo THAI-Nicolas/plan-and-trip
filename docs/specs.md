@@ -23,7 +23,7 @@
   - Stocké sur le VPS dans un dossier hors du code (`NUXT_UPLOAD_DIR`, ignoré par Git), nom de fichier aléatoire.
   - Servi par une route serveur, à tout utilisateur connecté qui connaît le nom du fichier (les membres d'un voyage voient les photos des autres). Remplacer l'avatar supprime l'ancien fichier.
   - Sans avatar, on affiche l'initiale (`UiUserAvatar`).
-- **Couleur** : chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose), tirée au hasard à l'inscription et modifiable dans le profil. Elle entoure la photo, ou remplit la pastille quand il n'y a pas de photo. Elle ne remplace jamais le nom ou l'initiale, car elle peut se répéter dans un grand groupe.
+- **Couleur** : chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose), choisie à l'inscription (une couleur au hasard est déjà sélectionnée) et modifiable dans le profil. Elle entoure la photo, ou remplit la pastille quand il n'y a pas de photo. Elle ne remplace jamais le nom ou l'initiale, car elle peut se répéter dans un grand groupe.
   - Dans un voyage, à couleur égale, le membre le plus ancien garde la sienne. Les suivants reçoivent une couleur libre pour ce voyage (`assignTripColors`). Des couleurs se répètent à partir de cinq membres.
 - **Export des données** : bouton qui télécharge un fichier JSON contenant toutes les données de l'utilisateur (profil, voyages dont il est membre, ses dépenses, ses todos, ses messages).
 - **Suppression du compte** (avec confirmation) :
@@ -303,7 +303,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 ## Contenu des écrans
 
-**Connexion et inscription** (maquettes : `maquettes/connexion.png`, `maquettes/inscription.png`) — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
+**Inscription** — formulaire à gauche, aperçu du compte à droite (au-dessus du formulaire sur mobile). Le prénom s'écrit en très grand pendant la saisie, sur la couleur du compte. Une couleur est déjà tirée au hasard, on peut en choisir une autre.
+
+**Connexion et mot de passe oublié** — formulaire à gauche, exemple de voyage en groupe à droite : quatre blocs, aux couleurs de Léa, Karim et Tom, et la photo du groupe. Sur mobile, seulement deux blocs au-dessus du formulaire, sans télécharger la photo.
 
 **Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
 
@@ -326,7 +328,8 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 - **Logo** : `plan&trip` en Plus Jakarta Sans Bold. D'une seule couleur : encre `#15181C` sur fond clair, blanc sur fond foncé. Favicon et icône d'app : l'esperluette seule.
 - **Apparition du logo** (landing, connexion) : « plan » glisse, l'esperluette apparaît avec un léger rebond, puis « trip » suit. 1 seconde maximum.
-- **Premier écran de la OnePage** : une mosaïque où chaque bloc appartient à un membre d'un groupe d'exemple, dans sa couleur. Sur ordinateur, des boutons sous la mosaïque montrent les blocs d'une seule personne. Pas d'écran de chargement.
+- **Premier écran de la OnePage** : une mosaïque où chaque bloc appartient à un membre d'un groupe d'exemple, dans sa couleur. Sur ordinateur, des boutons sous la mosaïque montrent les blocs d'une seule personne.
+- **Écran de chargement** (accueil seulement) : le logo, puis les quatre amis recouvrent l'écran et leurs blocs se posent dans la mosaïque. Moins de 3 secondes, une fois par session. Un geste (molette, toucher, clic, clavier) le fait passer. Jamais sur un lien vers une section, ni quand les animations sont réduites.
 - **Variante trajet** : un point (ou un petit avion) suit le contour de l'esperluette. Le logo fixe ne contient jamais d'avion.
 - Avec `prefers-reduced-motion` : logo affiché directement, sans animation.
 

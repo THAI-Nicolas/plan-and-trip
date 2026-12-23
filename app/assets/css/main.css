@@ -4,6 +4,10 @@
 /* Fenêtre peu haute (petit laptop) : short:pt-8 */
 @custom-variant short (@media (max-height: 45rem));
 
+/* Écran de chargement de l'accueil, affiché puis en train de partir (app/assets/js/loader.js) */
+@custom-variant loading ([data-loader='on'] &);
+@custom-variant leaving ([data-loader='leaving'] &);
+
 @theme static {
   --font-sans: 'Funnel Sans', sans-serif;
   /* Titres et grands chiffres */
@@ -109,7 +113,11 @@
   select,
   summary,
   [role='option'],
-  [role^='menuitem'] {
+  [role^='menuitem'],
+  input:is([type='checkbox'], [type='radio'], [type='file'], [type='range']),
+  /* Nom d'une case, d'un choix ou d'un interrupteur, à côté de lui ou autour */
+  label:has([role='checkbox'], [role='radio'], [role='switch'], input:is([type='checkbox'], [type='radio'], [type='file'])),
+  :has(> * > :is([role='checkbox'], [role='radio'], [role='switch'])) label {
     @apply cursor-pointer;
   }
 }

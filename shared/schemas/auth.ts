@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { USER_COLORS } from '../utils/user-colors'
 
 export const PASSWORD_MIN_LENGTH = 12
 export const PASSWORD_MAX_LENGTH = 128
@@ -28,10 +29,14 @@ export const currentPasswordSchema = z
   .min(1, 'Indique ton mot de passe.')
   .max(PASSWORD_MAX_LENGTH, `Ton mot de passe ne peut pas dépasser ${PASSWORD_MAX_LENGTH} caractères.`)
 
+export const userColorSchema = z.enum(USER_COLORS, 'Choisis une couleur de la liste.')
+
 export const registerSchema = z.object({
   displayName: displayNameSchema,
   email: emailSchema,
-  password: newPasswordSchema
+  password: newPasswordSchema,
+  // Sans choix, le serveur en tire une au hasard
+  color: userColorSchema.optional()
 })
 
 export const loginSchema = z.object({
