@@ -29,7 +29,7 @@
 - [x] Profil : infos, biographie, préférences de voyage, changement de mot de passe
 - [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [x] Mes voyages : liste, création, modification, suppression
-- [x] Galerie d'images de couverture des voyages (libres de droits, 960 × 640 dans `app/assets/img/covers`, choix dans le formulaire)
+- [x] Galerie d'images de couverture des voyages (libres de droits, mêmes fichiers que la OnePage dans `app/assets/img/landing`, choix dans le formulaire)
 - [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
@@ -176,3 +176,14 @@
 | 2026-12-17 | Pied de page : deux colonnes, « Le site » et « Informations », avec la phrase « Ton voyage, étape par étape. » | Seule phrase d'accroche du site. Le projet étudiant reste cité dans les mentions légales |
 | 2026-12-22 | Déploiement avec systemd et non PM2, sur `planandtrip.nicolas-thai.fr`, mis en ligne à chaque push sur `main` (build sur le VPS, une version par dossier) | Les autres sites du VPS tournent déjà avec systemd. 7,6 Go de mémoire suffisent au build |
 | 2026-12-16 | L'agent commite sur les branches `feat/…`, un commit à la fois, relu avant le suivant. Push, PR et fusion restent au développeur | Gagner du temps sans perdre la relecture |
+| 2026-12-22 | Polices : Funnel Display (titres et grands chiffres) et Funnel Sans (texte), à la place de Plus Jakarta Sans | Titres reconnaissables, petits textes plus faciles à lire, environ 35 Ko pour les deux |
+| 2026-12-22 | Ordre : nouveau style de l'application, puis OnePage, puis la suite de l'application. Les écrans pas encore codés y sont remplacés par un aperçu simple | Avoir une OnePage finie tôt |
+| 2026-12-22 | Couleurs : encre `#15181C` et une seule gamme de gris, à la place du bleu marine et du vert lagune. Boutons arrondis en entier. Logo et favicon d'une seule couleur | L'interface reste neutre, la couleur servira à reconnaître les personnes |
+| 2026-12-22 | Chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose). Si elle est déjà prise dans un voyage, l'application en donne une libre pour ce voyage | Reconnaître qui a payé ou écrit, même avec une photo de profil |
+| 2026-12-22 | Suite de tests complète une fois par branche, contrôle rapide à chaque commit | Gagner du temps avant le rendu |
+| 2026-12-23 | OnePage : en-tête blanc et toujours visible, avec « Itinéraire » et « Tarifs ». Pied de page sur une ligne, avec le logo et les pages légales. Sur mobile, « Se connecter » passe dans le premier écran | Laisser la couleur aux blocs de la page. L'en-tête mobile n'a la place que pour un bouton |
+| 2026-12-23 | OnePage : premier écran en mosaïque, un bloc par membre du groupe. Écran de chargement retiré | Montrer tout de suite l'idée « à chacun sa couleur ». Le premier écran n'attend plus de grande photo |
+| 2026-12-23 | OnePage : aperçu provisoire de l'itinéraire fait en composants (`LandingApp*.vue`), sur une carte dessinée. Fond à la couleur d'Inès, dont l'écran est montré | Les vrais composants prendront la place sans toucher à la section |
+| 2026-12-23 | Répartition égale, soldes et dettes simplifiées dans `shared/utils/expenses.ts`, utilisés d'abord par la OnePage | L'exemple de l'accueil suit les mêmes règles que l'application |
+| 2026-12-23 | OnePage : la photo de Manarola de l'appel final est remplacée par un bloc à la couleur de Léa, avec son écran « Mes voyages » | Finir sur l'application, avec la même règle de couleur que les autres blocs |
+| 2026-12-23 | OnePage : la grande phrase, les fonctions en photos et la galerie « Quatre idées de voyage » sont retirées, avec leurs six photos. L'invitation par lien passe dans le bloc des messages | Les nouveaux blocs montrent déjà ces fonctions, dans l'application |

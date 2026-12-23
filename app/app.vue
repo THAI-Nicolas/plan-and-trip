@@ -11,7 +11,7 @@ useSeoMeta({ robots: 'noindex' })
 
 <template>
   <UApp :locale="fr">
-    <NuxtLoadingIndicator color="var(--ui-secondary)" />
+    <NuxtLoadingIndicator color="var(--ui-primary)" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

@@ -72,7 +72,7 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
       Tu as déjà un compte ?
       <ULink
         :to="{ path: '/connexion', query: route.query }"
-        class="font-semibold text-secondary"
+        class="font-semibold text-highlighted underline underline-offset-4"
       >
         Se connecter
       </ULink>
@@ -82,13 +82,13 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
         <a
           href="/conditions"
           target="_blank"
-          class="text-secondary underline underline-offset-2"
+          class="text-highlighted underline underline-offset-2"
         >conditions d'utilisation</a>.
         Lis aussi la page
         <a
           href="/confidentialite"
           target="_blank"
-          class="text-secondary underline underline-offset-2"
+          class="text-highlighted underline underline-offset-2"
         >Confidentialité</a>.
       </p>
     </template>

@@ -4,67 +4,71 @@
 /* Fenêtre peu haute (petit laptop) : short:pt-8 */
 @custom-variant short (@media (max-height: 45rem));
 
-/* Écran de chargement de la OnePage, affiché puis en train de partir (app/assets/js/loader.js) */
-@custom-variant loading ([data-loader='on'] &);
-@custom-variant leaving ([data-loader='leaving'] &);
-
 @theme static {
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Funnel Sans', sans-serif;
+  /* Titres et grands chiffres */
+  --font-display: 'Funnel Display', sans-serif;
 
   --text-xs: max(12px, 0.75rem);
 
-  /* Entrée de la OnePage, en CSS pour démarrer avant le chargement du JavaScript */
-  --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-lift: lift 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  --animate-settle: settle 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  /* Titres de la OnePage (premier écran et sections), réglés plus bas pour l'ordinateur */
+  --text-hero: clamp(2.5rem, 14vw, 5.5rem);
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.04em;
+  --text-section: clamp(2.25rem, 10.5vw, 4.5rem);
+  --text-section--line-height: 0.98;
+  --text-section--letter-spacing: -0.035em;
+
+  /* Entrée des blocs de la OnePage, en CSS pour démarrer avant le chargement du JavaScript */
+  --animate-reveal: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-logo-start: logo-start 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-logo-pop: logo-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
   --animate-logo-end: logo-end 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
 
-  @keyframes rise { from { transform: translateY(110%); } }
-  @keyframes lift { from { opacity: 0; transform: translateY(4rem); } }
-  @keyframes settle { from { transform: scale(1.06); } }
+  @keyframes reveal { from { clip-path: inset(100% 0 0 0); } }
   @keyframes logo-start { from { opacity: 0; transform: translateX(-1rem); } }
   @keyframes logo-pop { from { opacity: 0; transform: scale(0.4); } }
   @keyframes logo-end { from { opacity: 0; transform: translateX(-1rem); } }
 
-  /* Bleu marine : #16324F est la nuance 900 */
-  --color-navy-50: #F3F7FC;
-  --color-navy-100: #E4EEF9;
-  --color-navy-200: #CBDDF1;
-  --color-navy-300: #A7C4E4;
-  --color-navy-400: #7FA5CF;
-  --color-navy-500: #5C87B5;
-  --color-navy-600: #426C98;
-  --color-navy-700: #30567F;
-  --color-navy-800: #214366;
-  --color-navy-900: #16324F;
-  --color-navy-950: #0C2035;
+  /* Encre et gris : #15181C est la nuance 900 */
+  --color-ink-50: #F4F5F6;
+  --color-ink-100: #EDEFF2;
+  --color-ink-200: #E3E5E8;
+  --color-ink-300: #C9CED4;
+  --color-ink-400: #A9AFB7;
+  --color-ink-500: #6B727C;
+  --color-ink-600: #5C636D;
+  --color-ink-700: #3F454D;
+  --color-ink-800: #262A30;
+  --color-ink-900: #15181C;
+  --color-ink-950: #0B0D10;
 
-  /* Vert lagune : #176E70 est la nuance 700, #34AFB2 (sur fond foncé) la nuance 500 */
-  --color-lagoon-50: #F0FBFB;
-  --color-lagoon-100: #D8F5F5;
-  --color-lagoon-200: #B6ECEC;
-  --color-lagoon-300: #8BDDDE;
-  --color-lagoon-400: #5AC8CB;
-  --color-lagoon-500: #34AFB2;
-  --color-lagoon-600: #228F92;
-  --color-lagoon-700: #176E70;
-  --color-lagoon-800: #13595B;
-  --color-lagoon-900: #12494A;
-  --color-lagoon-950: #052D2E;
+  /* Couleurs des personnes (UiUserAvatar.vue). Texte blanc sur le bleu et le vert, encre sur le jaune et le rose */
+  --color-person-blue: #2F63F0;
+  --color-person-yellow: #FFC93C;
+  --color-person-green: #12785A;
+  --color-person-pink: #FF9DBE;
 }
 
 /* Nuxt UI utilise la nuance 500 par défaut : on pointe vers les couleurs exactes de la charte */
 :root {
   --ui-primary: var(--ui-color-primary-900);
-  --ui-secondary: var(--ui-color-secondary-700);
-  --ui-text-highlighted: var(--ui-color-primary-900);
-  /* Exemples dans les champs : la nuance 400 par défaut est trop pâle (2,6:1) */
+  --ui-text: var(--ui-color-neutral-900);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  /* Exemples dans les champs : la nuance 400 par défaut est trop pâle (2,2:1) */
   --ui-text-dimmed: var(--ui-color-neutral-500);
 
-  /* rounded-md (boutons, champs) vaut 1,5 fois cette valeur, soit 10px */
-  --ui-radius: calc(0.625rem / 1.5);
+  /* rounded-md (champs) vaut 1,5 fois cette valeur, soit 9px, et rounded-lg (cartes) 2 fois, soit 12px */
+  --ui-radius: 0.375rem;
+
+  @media (min-width: 64rem) {
+    --text-hero: clamp(4.5rem, 8.2vw, 8.25rem);
+    --text-section: clamp(3.5rem, 5.8vw, 5.5rem);
+  }
+
+  @media (min-width: 64rem) and (max-height: 45rem) {
+    --text-hero: clamp(4rem, 6.8vw, 6.5rem);
+  }
 }
 
 @layer base {
@@ -81,20 +85,23 @@
   h2,
   h3 {
     color: var(--ui-text-highlighted);
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
   h1 {
     @apply text-2xl font-bold sm:text-4xl;
+    letter-spacing: -0.03em;
   }
 
   h2 {
     @apply text-xl font-semibold sm:text-2xl;
+    letter-spacing: -0.02em;
   }
 
   h3 {
     @apply text-base font-semibold sm:text-lg;
+    letter-spacing: -0.01em;
   }
 
   a,

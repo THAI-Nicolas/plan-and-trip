@@ -11,7 +11,7 @@ const isOpen = ref(false)
 const isDeleting = ref(false)
 
 const consequence = computed(() => {
-  const members = trip.memberCount > 1 ? ', pour tous ses membres' : ''
+  const members = trip.members.length > 1 ? ', pour tous ses membres' : ''
   return `«\u00A0${trip.name}\u00A0» et tout son contenu seront supprimés définitivement${members}.`
 })
 

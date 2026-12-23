@@ -2,7 +2,15 @@ import type { TripDetails, TripInput, TripSummary, TripUpdateInput } from '#shar
 
 const summaryColumns = sql`
   trips.id, trips.name, trips.cover, me.role,
-  (SELECT count(*)::integer FROM trip_members WHERE trip_id = trips.id) AS member_count,
+  (
+    SELECT json_agg(
+      json_build_object('id', users.id, 'displayName', display_name, 'avatarFilename', avatar_filename, 'color', color)
+      ORDER BY joined_at, users.id
+    )
+    FROM trip_members
+    JOIN users ON users.id = user_id
+    WHERE trip_id = trips.id
+  ) AS members,
   first_step.starts_at, first_step.start_timezone,
   last_step.ends_at, last_step.end_timezone
 `
@@ -27,9 +35,13 @@ const myTrips = sql`
   ) AS last_step ON true
 `
 
+function withTripColors<T extends TripSummary<Date>>(trip: T): T {
+  return { ...trip, members: assignTripColors(trip.members) }
+}
+
 // Ordre : en cours et à venir (le plus proche d'abord), sans dates, puis passés (le plus récent d'abord)
-export function getTrips(userId: string) {
-  return sql<TripSummary<Date>[]>`
+export async function getTrips(userId: string) {
+  const trips = await sql<TripSummary<Date>[]>`
     SELECT ${summaryColumns}
     FROM ${myTrips}
     WHERE me.user_id = ${userId}
@@ -38,15 +50,16 @@ export function getTrips(userId: string) {
       starts_at NULLS LAST,
       trips.created_at DESC
   `
+  return trips.map(withTripColors)
 }
 
 export async function getTrip(tripId: string, userId: string) {
-  const [trip] = await sql<[TripDetails<Date>]>`
+  const [trip] = await sql<TripDetails<Date>[]>`
     SELECT ${summaryColumns}, trips.description, trips.version
     FROM ${myTrips}
     WHERE me.user_id = ${userId} AND trips.id = ${tripId}
   `
-  return trip
+  return trip && withTripColors(trip)
 }
 
 export function createTrip(userId: string, { name, description, cover }: TripInput) {

@@ -22,7 +22,7 @@ export function usePublicSeo({ title, description }: PublicSeo) {
     ogImage: new URL('/partage.jpg', siteUrl).href,
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: 'Le Cervin enneigé, avec le titre « Planifie ton voyage, seul ou en groupe »',
+    ogImageAlt: '« Planifie ton voyage, seul ou en groupe », entouré de blocs aux couleurs de quatre amis',
     twitterCard: 'summary_large_image'
   })
 

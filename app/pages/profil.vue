@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useHead({ title: 'Profil' })
 
-const { data: profile, error, updateProfile, changeEmail, changePassword, changeAvatar, removeAvatar } = useProfile()
+const { data: profile, error, updateProfile, changeEmail, changePassword, changeAvatar, removeAvatar, changeColor } = useProfile()
 const { data: user, error: userError } = useCurrentUser()
 </script>
 
@@ -22,10 +22,13 @@ const { data: user, error: userError } = useCurrentUser()
       class="divide-y divide-default"
     >
       <ProfileAvatar
-        :display-name="user.displayName"
-        :filename="user.avatarFilename"
+        :user="user"
         :save="changeAvatar"
         :remove="removeAvatar"
+      />
+      <ProfileColor
+        :user="user"
+        :save="changeColor"
       />
       <ProfileInfoForm
         :profile="profile"

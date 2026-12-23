@@ -1,36 +1,44 @@
 <script setup lang="ts">
+import type { UserIdentity } from '#shared/types/auth'
 import map from '~/assets/img/landing/map.svg'
 
-// Côté de l'épingle où le nom reste lisible
-const LABEL_CLASSES = [
-  'left-6 -translate-y-1/2',
-  'left-6 -translate-y-1/2',
-  'right-6 -translate-y-1/2',
-  'top-5 -translate-x-1/2'
-]
+const { viewer } = defineProps<{ viewer: UserIdentity }>()
+
+const route = DEMO_TRIP.steps.map(({ position }) => `${position.x},${position.y}`).join(' ')
 </script>
 
 <template>
-  <div class="relative overflow-hidden bg-lagoon-200">
-    <div class="absolute top-0 left-1/2 aspect-5/4 w-full min-w-120 -translate-x-1/2">
-      <!-- Le dessin déborde du cadre pour remplir la hauteur, et s'estompe en bas sur tablette -->
+  <div class="@container relative overflow-hidden bg-ink-200">
+    <!-- Le dessin déborde du cadre, centré sur le voyage. Sur ordinateur, il est décalé car le téléphone couvre la droite -->
+    <div class="absolute top-1/2 left-[45%] w-[max(140cqw,57rem)] -translate-x-[48.5%] -translate-y-[54%] lg:left-[31%]">
       <img
         :src="map"
         alt=""
+        width="2000"
+        height="1200"
         loading="lazy"
-        class="absolute -top-1/4 -left-1/2 w-[200%] max-w-none mask-b-from-90%"
+        class="w-full"
       >
+      <svg
+        viewBox="0 0 2000 1200"
+        fill="none"
+        aria-hidden="true"
+        class="absolute inset-0 size-full stroke-primary stroke-2"
+      >
+        <polyline :points="route" />
+      </svg>
       <div
         v-for="(step, i) in DEMO_TRIP.steps"
         :key="step.place"
-        :style="step.position"
-        class="absolute"
+        :style="{ left: `${step.position.x / 20}%`, top: `${step.position.y / 12}%` }"
+        class="absolute flex -translate-y-1/2 items-center gap-2"
       >
-        <span class="absolute flex size-8 -translate-1/2 items-center justify-center rounded-full bg-primary text-sm font-bold text-white ring-3 ring-white">{{ i + 1 }}</span>
-        <span
-          class="absolute rounded-sm bg-white px-1.5 py-0.5 text-sm font-semibold text-highlighted"
-          :class="LABEL_CLASSES[i]"
-        >{{ step.place }}</span>
+        <LandingAppPin
+          :index="i"
+          :viewer="viewer"
+          class="-ms-4 ring-3 ring-white"
+        />
+        <span class="font-semibold text-highlighted">{{ step.place }}</span>
       </div>
     </div>
   </div>

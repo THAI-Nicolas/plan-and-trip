@@ -17,10 +17,10 @@ const field = {
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'navy',
-      secondary: 'lagoon',
+      primary: 'ink',
+      secondary: 'ink',
       error: 'red',
-      neutral: 'slate'
+      neutral: 'ink'
     },
     container: {
       base: 'px-5'
@@ -55,11 +55,12 @@ export default defineAppConfig({
       }
     },
     button: {
+      slots: { base: 'rounded-full font-semibold' },
       variants: {
         size: {
-          md: { base: touchHeight },
-          lg: { base: touchHeight },
-          xl: { base: 'py-3 text-sm sm:text-base' }
+          md: { base: ['px-4', touchHeight] },
+          lg: { base: ['px-5', touchHeight] },
+          xl: { base: 'px-6 py-3 text-sm sm:text-base' }
         }
       },
       compoundVariants: [
@@ -68,14 +69,19 @@ export default defineAppConfig({
     },
     tabs: {
       // Le gris par défaut des onglets inactifs est trop pâle (4,35:1)
-      slots: { trigger: 'data-[state=inactive]:text-default' },
+      slots: { trigger: 'rounded-full data-[state=inactive]:text-default' },
       variants: {
+        variant: { pill: { list: 'rounded-full', indicator: 'rounded-full' } },
         size: { md: { trigger: touchHeight } }
       }
     },
+    navigationMenu: {
+      slots: { link: 'before:rounded-full' }
+    },
     avatar: {
       variants: {
-        color: { neutral: { fallback: 'font-semibold text-primary' } }
+        color: { neutral: { fallback: 'font-semibold text-primary' } },
+        size: { md: { root: 'text-sm' } }
       }
     },
     authForm: {

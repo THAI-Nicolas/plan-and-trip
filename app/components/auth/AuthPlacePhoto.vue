@@ -82,8 +82,8 @@ onBeforeUnmount(() => {
       </picture>
     </Transition>
 
-    <div class="absolute inset-x-7 bottom-7 z-20 flex items-center justify-between">
-      <p class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-white">
+    <div class="absolute inset-x-6 bottom-6 z-20 flex items-center justify-between">
+      <p class="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">
         {{ place.name }}
       </p>
       <UTooltip :text="pauseLabel">

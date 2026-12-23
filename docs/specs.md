@@ -22,7 +22,9 @@
   - La photo est recadrée en carré et réduite à 512 px dans le navigateur avant l'envoi. Les données cachées (position GPS) sont ainsi retirées.
   - Stocké sur le VPS dans un dossier hors du code (`NUXT_UPLOAD_DIR`, ignoré par Git), nom de fichier aléatoire.
   - Servi par une route serveur, à tout utilisateur connecté qui connaît le nom du fichier (les membres d'un voyage voient les photos des autres). Remplacer l'avatar supprime l'ancien fichier.
-  - Sans avatar, on affiche les initiales (`UAvatar`).
+  - Sans avatar, on affiche l'initiale (`UiUserAvatar`).
+- **Couleur** : chaque compte a une couleur parmi quatre (bleu, jaune, vert, rose), tirée au hasard à l'inscription et modifiable dans le profil. Elle entoure la photo, ou remplit la pastille quand il n'y a pas de photo. Elle ne remplace jamais le nom ou l'initiale, car elle peut se répéter dans un grand groupe.
+  - Dans un voyage, à couleur égale, le membre le plus ancien garde la sienne. Les suivants reçoivent une couleur libre pour ce voyage (`assignTripColors`). Des couleurs se répètent à partir de cinq membres.
 - **Export des données** : bouton qui télécharge un fichier JSON contenant toutes les données de l'utilisateur (profil, voyages dont il est membre, ses dépenses, ses todos, ses messages).
 - **Suppression du compte** (avec confirmation) :
   1. Pour chaque voyage dont il est propriétaire : règle de transfert de propriété (§3.4).
@@ -141,7 +143,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Répartition égale**, en centimes. Le reste de la division va au payeur s'il participe, sinon au premier participant.
 - Les parts sont enregistrées à la création (et recalculées si la dépense est modifiée).
 - **Visible uniquement par le payeur et les participants.**
-- Vue **Équilibre** : pour chaque personne, payé − dû ; puis liste simplifiée « X doit N € à Y ».
+- Vue **Équilibre** : pour chaque personne, payé − dû ; puis liste simplifiée « X doit N € à Y ». Celui qui doit le plus paie d'abord celui qui récupère le plus.
 - **Pas de remboursement** (« marquer comme réglé ») en V1.
 
 ## 7. Notes, todos et messages
@@ -201,7 +203,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Carte temps réel** (Pro, phase 6) :
   - **Position** : partagée uniquement quand l'app est ouverte, après **consentement par voyage** (désactivable à tout moment). On conserve la **dernière position connue** et sa date (« vu il y a 2 h »). Pas de suivi en arrière-plan.
   - **Statut manuel** par membre : « je pars vers <étape> » / « je suis arrivé à <étape> ».
-  - Couleur des pins d'étape : neutre (personne n'est parti vers l'étape), en route (au moins un membre en route), arrivé (au moins un membre arrivé). Proposition gris / orange / vert, à accorder avec la charte (bleu marine `#16324F`, vert lagune `#176E70`). Une couleur de pin ne doit jamais être identique à la couleur principale ou à l'accent. Chaque état a aussi sa propre icône, pour ne pas dépendre uniquement de la couleur (daltonisme).
+  - Couleur des pins d'étape : neutre (personne n'est parti vers l'étape), en route (au moins un membre en route), arrivé (au moins un membre arrivé). Proposition gris / orange / vert, à accorder avec la charte (encre `#15181C`). Une couleur de pin ne doit jamais être identique à la couleur principale. Chaque état a aussi sa propre icône, pour ne pas dépendre uniquement de la couleur (daltonisme).
   - Chaque membre qui partage sa position a son propre marqueur (avatar) à sa dernière position connue.
   - Positions visibles par les membres du voyage uniquement ; **purgées à la fin du voyage** (après la date de départ de la dernière étape), ou quand elles ont plus de 30 jours (cas d'un voyage sans dates).
   - Transport : WebSocket ; HTTPS obligatoire.
@@ -246,7 +248,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 **Niveau 1 : hors voyage.** Barre en haut : logo, « Mes voyages », badge du plan, menu avatar (Profil, Passer Pro, Se déconnecter). Pas de barre latérale (trois destinations seulement, et elle disparaîtrait sur mobile). Sur mobile : logo et menu avatar.
 
 **Niveau 2 : dans un voyage.**
-- En-tête du voyage : retour vers Mes voyages, nom, dates, avatars des membres, icône ⚙️ vers les paramètres.
+- En-tête du voyage : retour vers Mes voyages, nom, dates, avatars des membres (pas sur mobile, ils sont dans l'onglet Groupe), icône ⚙️ vers les paramètres.
 - **4 onglets, toujours les mêmes** : Itinéraire, Budget, Notes, Groupe.
 - Ordinateur : onglets horizontaux sous l'en-tête. Mobile : **barre d'onglets fixe en bas** (icône + libellé).
 - Les paramètres ne sont pas un onglet (usage rare).
@@ -270,7 +272,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 | Actions sur une ligne (modifier, supprimer…) | `UDropdownMenu` derrière une icône ⋯ |
 | Retour après action, conflit de version | `useToast()` |
 | Membres dans l'en-tête | `UAvatarGroup` |
-| Cartes de Mes voyages | `UCard` |
+| Cartes de Mes voyages | `TripCard` : photo et texte, sans cadre |
 | Formulaires validés par Zod | `UForm` + `UFormField` |
 
 Noms à vérifier dans la documentation de la version de Nuxt UI installée.
@@ -303,7 +305,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Connexion et inscription** (maquettes : `maquettes/connexion.png`, `maquettes/inscription.png`) — formulaire à gauche, photo d'un lieu à droite avec son nom (« Manarola, Italie »). Sur mobile, formulaire seul. La photo et le nom du lieu changent toutes les 7 secondes, en fondu d'une seconde, avec un bouton pour mettre en pause. Pas de changement automatique avec `prefers-reduced-motion`. Les photos suivantes ne se chargent qu'après la première, et jamais sur mobile.
 
-**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle) ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
+**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
 
 **Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 
@@ -322,9 +324,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 # Logo et animations (phase 7)
 
-- **Logo** : `plan&trip` en Plus Jakarta Sans Bold. Esperluette en `#176E70` sur fond clair, en `#34AFB2` sur fond foncé. Favicon et icône d'app : l'esperluette seule.
+- **Logo** : `plan&trip` en Plus Jakarta Sans Bold. D'une seule couleur : encre `#15181C` sur fond clair, blanc sur fond foncé. Favicon et icône d'app : l'esperluette seule.
 - **Apparition du logo** (landing, connexion) : « plan » glisse, l'esperluette apparaît avec un léger rebond, puis « trip » suit. 1 seconde maximum.
-- **Écran de chargement** (OnePage, une fois par visite) : fond bleu marine, le logo s'assemble, puis le rideau monte. Il part quand la photo est prête, après 1 à 2 secondes. Jamais avec les animations réduites, ni en arrivant d'une autre page du site.
+- **Premier écran de la OnePage** : une mosaïque où chaque bloc appartient à un membre d'un groupe d'exemple, dans sa couleur. Sur ordinateur, des boutons sous la mosaïque montrent les blocs d'une seule personne. Pas d'écran de chargement.
 - **Variante trajet** : un point (ou un petit avion) suit le contour de l'esperluette. Le logo fixe ne contient jamais d'avion.
 - Avec `prefers-reduced-motion` : logo affiché directement, sans animation.
 

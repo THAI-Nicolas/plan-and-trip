@@ -1,45 +1,51 @@
 <script setup lang="ts">
 const { loggedIn } = useUserSession()
 const root = useTemplateRef<HTMLElement>('root')
+const viewer = DEMO_MEMBERS.lea
 
-// À l'inverse du premier écran, la photo s'agrandit jusqu'aux bords
+// Le téléphone monte un peu plus vite que la page
 useGsap(root, (gsap) => {
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: root.value, start: 'top bottom', end: 'top top', scrub: true }
+  gsap.from('[data-phone]', {
+    y: '9rem',
+    ease: 'none',
+    scrollTrigger: { trigger: root.value, start: 'top bottom', end: 'bottom bottom', scrub: true }
   })
-    .fromTo('[data-photo]', { clipPath: 'inset(0% 12% 0% 12% round 2rem)' }, { clipPath: 'inset(0% 0% 0% 0% round 0rem)' }, 0)
-    .from('[data-photo] img', { scale: 1.15, transformOrigin: 'bottom' }, 0)
 }, GSAP_QUERIES.desktop)
 </script>
 
 <template>
+  <!-- Fond à la couleur de Léa : c'est son écran que montre le téléphone -->
   <section
     ref="root"
-    class="relative flex min-h-svh flex-col justify-end"
+    class="grid gap-14 overflow-hidden px-6 pt-18 lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:px-10 lg:pt-26"
+    :class="USER_COLOR_CLASSES[viewer.color]"
   >
-    <div class="absolute inset-0">
-      <!-- Fond foncé pour que le texte reste lisible pendant le chargement -->
-      <LandingPhoto
-        data-photo
-        name="manarola"
-        alt="Maisons colorées de Manarola sur la falaise, au coucher du soleil"
-        sizes="max(100vw, 150svh)"
-        class="size-full bg-primary *:[img]:object-[62%_100%]"
-      />
-    </div>
-
-    <!-- Le texte est posé sur la mer, la partie la plus sombre de la photo -->
-    <UContainer class="relative flex w-full flex-col items-start gap-6 px-6 pb-12 sm:flex-row sm:items-end sm:justify-between sm:pb-14">
-      <h2 class="text-3xl text-balance text-white sm:text-5xl">
+    <div class="flex flex-col items-start gap-8 lg:justify-between lg:pb-18">
+      <h2 class="text-hero text-inherit">
         Crée ton premier voyage
       </h2>
       <UButton
         :to="loggedIn ? '/voyages' : '/inscription'"
         :label="loggedIn ? 'Mes voyages' : 'Créer un compte'"
         size="xl"
-        class="w-full justify-center bg-white text-primary hover:bg-navy-100 focus-visible:outline-white active:bg-navy-100 sm:w-auto sm:px-5"
+        class="bg-white text-primary hover:bg-ink-100 focus-visible:outline-white active:bg-ink-100"
       />
-    </UContainer>
+    </div>
+    <LandingAppPhone
+      data-phone
+      role="img"
+      :aria-label="`Les voyages de ${viewer.displayName} sur un téléphone`"
+      class="mx-auto h-120 w-full max-w-88 lg:h-152"
+    >
+      <template #header>
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <p class="font-display text-2xl font-bold tracking-tight text-highlighted">
+            Mes voyages
+          </p>
+          <UiUserAvatar :user="viewer" />
+        </div>
+      </template>
+      <LandingAppTrips />
+    </LandingAppPhone>
   </section>
 </template>

@@ -2,25 +2,32 @@
 import type { TripSummary } from '#shared/types/trip'
 
 defineProps<{ trips?: TripSummary[] }>()
+
+// Le premier voyage est le plus proche : il est affiché en grand
+const getSize = (index: number) => index === 0 ? 'large' : index === 1 ? 'tall' : 'normal'
 </script>
 
 <template>
-  <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-4 sm:gap-6">
+  <ul class="grid gap-x-6 gap-y-8 sm:*:first:col-span-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
     <template v-if="trips">
       <li
-        v-for="trip in trips"
+        v-for="(trip, index) in trips"
         :key="trip.id"
+        class="min-w-0"
       >
-        <TripCard :trip="trip" />
+        <TripCard
+          :trip="trip"
+          :size="getSize(index)"
+        />
       </li>
     </template>
     <template v-else>
       <li
-        v-for="index in 3"
+        v-for="index in 2"
         :key="index"
         aria-hidden="true"
       >
-        <USkeleton class="aspect-2/1 w-full sm:aspect-3/2" />
+        <USkeleton class="h-52 w-full rounded-lg lg:h-88" />
       </li>
     </template>
   </ul>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const { displayName, filename, save, remove } = defineProps<{
-  displayName: string
-  filename: string | null
+import type { UserIdentity } from '#shared/types/auth'
+
+const { user, save, remove } = defineProps<{
+  user: UserIdentity
   save: (photo: Blob) => Promise<void>
   remove: () => Promise<void>
 }>()
@@ -39,11 +40,9 @@ async function onChoose(file?: File | null) {
 <template>
   <UiFormSection title="Photo de profil">
     <div class="flex items-center gap-4 sm:gap-6">
-      <UAvatar
-        :src="getAvatarUrl(filename)"
-        :alt="displayName"
-        size="3xl"
-        class="size-20 text-3xl"
+      <UiUserAvatar
+        :user="user"
+        class="size-20 border-4 text-3xl"
       />
       <UFileUpload
         v-slot="{ open }"
@@ -60,12 +59,12 @@ async function onChoose(file?: File | null) {
           color="neutral"
           variant="outline"
           size="lg"
-          :label="filename ? 'Changer la photo' : 'Choisir une photo'"
+          :label="user.avatarFilename ? 'Changer la photo' : 'Choisir une photo'"
           :loading="isSaving"
           @click="open()"
         />
         <UButton
-          v-if="filename"
+          v-if="user.avatarFilename"
           color="neutral"
           variant="ghost"
           size="lg"

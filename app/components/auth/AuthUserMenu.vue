@@ -43,11 +43,7 @@ async function onLogout() {
         aria-label="Menu du compte"
         class="px-1.5"
       >
-        <UAvatar
-          :src="getAvatarUrl(user.avatarFilename)"
-          :alt="user.displayName"
-          size="md"
-        />
+        <UiUserAvatar :user="user" />
       </UButton>
     </UDropdownMenu>
   </div>

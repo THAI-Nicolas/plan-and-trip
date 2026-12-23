@@ -1,31 +1,32 @@
 <script setup lang="ts">
-import chefchaouen from '~/assets/img/covers/chefchaouen.webp'
-import kyoto from '~/assets/img/covers/kyoto.webp'
-import manarola from '~/assets/img/covers/manarola.webp'
-import zermatt from '~/assets/img/covers/zermatt.webp'
-
 // Texte vide par défaut : à côté du nom du voyage, la photo n'apporte pas d'information
-const { cover, alt = '' } = defineProps<{
+const { cover, sizes, alt = '' } = defineProps<{
   cover: TripCover
+  // Largeur affichée, pour que le navigateur choisisse le bon fichier
+  sizes: string
   alt?: string
 }>()
 
-const IMAGES: Record<TripCover, string> = {
-  default: manarola,
-  kyoto,
-  chefchaouen,
-  lauterbrunnen: zermatt
+const PHOTOS: Record<TripCover, string> = {
+  default: 'manarola',
+  kyoto: 'kyoto',
+  chefchaouen: 'chefchaouen',
+  lauterbrunnen: 'zermatt'
 }
+
+const photo = computed(() => PHOTOS[cover])
 </script>
 
 <template>
   <img
-    :src="IMAGES[cover]"
+    :src="getPhotoUrl(photo, 1280)"
+    :srcset="getPhotoSrcset(photo, 'webp')"
+    :sizes="sizes"
     :alt="alt"
-    width="960"
-    height="640"
+    width="1280"
+    height="854"
     loading="lazy"
     decoding="async"
-    class="aspect-2/1 w-full object-cover sm:aspect-3/2"
+    class="w-full object-cover"
   >
 </template>

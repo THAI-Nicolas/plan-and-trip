@@ -22,7 +22,7 @@ watch(price, async () => {
     <span
       ref="root"
       aria-hidden="true"
-      class="flex overflow-hidden whitespace-pre tabular-nums"
+      class="flex overflow-hidden font-display whitespace-pre tabular-nums"
     >
       <span
         v-for="(character, i) in price"

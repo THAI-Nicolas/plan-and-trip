@@ -111,7 +111,7 @@ docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
 - En écrire quand c'est utile : routes API, droits d'accès, calculs (budget, répartition), règles de la base. Pas pour l'affichage, sauf le responsive.
 - Un bug corrigé = un test qui l'aurait détecté.
 - `responsive.test.mjs` ouvre chaque page de `app/pages/` à toutes les tailles. Dans `tests/screens.mjs`, déclarer l'adresse réelle des pages à paramètre, les nouvelles pages publiques, et chaque menu, slideover ou modale à ouvrir.
-- Lancer tous les tests avant de proposer un commit qui touche `server/`, `shared/` ou `scripts/`, ou qui ajoute un écran.
+- Lancer tous les tests une seule fois, à la fin d'une branche, avant de la proposer. Pour chaque commit : lint, types et contrôle rapide de ce qui vient de changer.
 
 ## Responsive
 
@@ -135,7 +135,7 @@ Référence : écran de 1920 px à 100 %. Tout est réglé dans le thème (`main
 
 | Cas | Faire |
 |---|---|
-| Grille de cartes (voyages) | `repeat(auto-fill, minmax(min(100%, 18rem), 1fr))`, sans seuil par écran. Pas `auto-fit` : une carte seule prendrait toute la largeur |
+| Grille de cartes (voyages) | une colonne, deux dès `sm:`, trois dès `lg:`. La première carte en prend deux |
 | Composant dans un panneau (étape, dépense) | l'adapter à son conteneur (`@container`), pas à l'écran |
 | Liste et carte | côte à côte dès `lg:`, sinon bascule Liste / Carte |
 | Slideover et modale | le corps défile, le titre et les boutons restent visibles |
@@ -161,7 +161,7 @@ Un écran est terminé quand il passe `tests/responsive.test.mjs`.
 
 ## Base de données
 
-Schéma de référence : `server/db/migrations/001_init.sql` (testé sur PostgreSQL 18). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`). La base garantit que les éléments liés (transport, activité, dépense, étape visée) sont dans le même voyage. L'API doit vérifier elle-même que l'auteur, le payeur et les participants sont membres du voyage. Points d'attention :
+Schéma de référence : `server/db/migrations/001_init.sql`, complété par les migrations suivantes (testé sur PostgreSQL 18). Modèle conceptuel : `docs/mcd.md`, qui omet volontairement les colonnes techniques (`version`, `session_version`). La base garantit que les éléments liés (transport, activité, dépense, étape visée) sont dans le même voyage. L'API doit vérifier elle-même que l'auteur, le payeur et les participants sont membres du voyage. Points d'attention :
 - **Transfert de propriété** : rétrograder l'ancien propriétaire **avant** de promouvoir le nouveau (index unique « un propriétaire par voyage »).
 - **Départ ou exclusion** : révoquer ses invitations actives, supprimer ses todos privés, puis supprimer la ligne `trip_members` (ses dépenses perso partent en cascade). Dernier membre parti : supprimer le voyage dans la même transaction.
 - **Suppression d'étape** : remettre à `none` les statuts qui la visent, puis supprimer (transports et activités partent en cascade). Sinon la base refuse.
@@ -191,7 +191,7 @@ Schéma de référence : `server/db/migrations/001_init.sql` (testé sur Postgre
 - Lire `docs/roadmap.md` en début de session ; lire `docs/specs.md` avant toute fonctionnalité.
 - **Commits** : avant tout développement, donner à l'avance tous les noms de commit de la branche et attendre la validation (voir « Git et commits »). Ne jamais commiter sous un nom non validé. Ensuite, l'agent commite lui-même :
   - uniquement sur une branche `feat/…`, jamais sur `main` ;
-  - un commit à la fois, une fois les tests, le lint et les types validés, en ajoutant les fichiers par leur nom ;
+  - un commit à la fois, une fois le lint, les types et le contrôle rapide validés (tous les tests à la fin de la branche), en ajoutant les fichiers par leur nom ;
   - pas de commit réservé à la documentation : `CLAUDE.md` et `docs/` partent avec le commit de la fonctionnalité, sans être cités dans son nom ;
   - sans ligne `Co-Authored-By` ni autre mention de l'outil ;
   - puis s'arrêter, lister les fichiers à relire et attendre l'accord avant le commit suivant.
@@ -238,18 +238,25 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 ## Identité visuelle
 
 - **Nom** : `plan&trip`, toujours en minuscules, sans espaces. Dans le HTML : `plan&amp;trip`.
-- **Police** : **Plus Jakarta Sans** pour toute l'interface et le logo, chargée par `@nuxt/fonts` (inclus dans Nuxt UI). Pas d'autre police.
+- **Polices** : **Funnel Display** pour les titres et les grands chiffres (`font-display`, déjà réglé sur `h1` à `h3`), **Funnel Sans** pour tout le reste (`font-sans`, par défaut). Chargées par `@nuxt/fonts` (inclus dans Nuxt UI). Pas d'autre police.
 - **Couleurs** :
 
 | Rôle | Couleur | Nuxt UI |
 |---|---|---|
 | Fond | `#FFFFFF` | fond par défaut |
-| Principale (boutons, titres, textes forts) | `#16324F` bleu marine | `primary` |
-| Accent (liens, esperluette du logo, éléments actifs) | `#176E70` vert lagune | `secondary` |
-| Accent sur fond foncé (logo et liens sur bleu marine, icône d'app) | `#34AFB2` vert lagune clair | nuance claire de `secondary` |
+| Principale (boutons, titres, texte, éléments actifs) | `#15181C` encre | `primary` |
+| Texte secondaire | `#5C636D` | `text-muted` |
+| Fond doux | `#EDEFF2`, `#F4F5F6` pour le plus clair | `bg-elevated`, `bg-muted` |
+| Traits | `#E3E5E8` | `border-default` |
 
-  Les gammes de nuances (50 à 950) se déclarent dans `app/assets/css/main.css` (`@theme`), la correspondance dans `app.config.ts`. Erreurs : un rouge franc distinct de l'accent (`error`). Contrastes : `#176E70` sur blanc ≈ 6:1 ; `#34AFB2` sur `#16324F` ≈ 4,9:1 (conformes AA). Ne jamais mettre `#176E70` sur fond bleu marine (≈ 2,2:1).
-- **Titres** (réglés dans `main.css`, espacement des lettres de -1 %, 0 pour les autres textes) : un seul `h1` par page.
+  Une seule gamme, `ink` (50 à 950), déclarée dans `app/assets/css/main.css` (`@theme`) et utilisée dans `app.config.ts` pour `primary`, `secondary` et `neutral`. Erreurs : un rouge franc (`error`). Contrastes : `#5C636D` sur blanc ≈ 6:1, sur `#EDEFF2` ≈ 5,3:1 (conformes AA).
+- **Couleurs des personnes** : bleu `#2F63F0`, jaune `#FFC93C`, vert `#12785A`, rose `#FF9DBE` (`person-blue`, `person-yellow`…). Texte blanc sur le bleu et le vert, encre sur le jaune et le rose. Elles désignent toujours une personne, jamais un décor.
+  - Une personne s'affiche avec `UiUserAvatar` : photo entourée de sa couleur, ou pastille pleine avec son initiale.
+  - Dans l'application, seule la couleur de la personne connectée peut remplir une grande surface (son solde, ses messages). Les autres membres n'ont que leur pastille.
+  - Sur la OnePage, les quatre couleurs peuvent remplir de grands blocs.
+- **Liens** : dans une phrase, en encre et soulignés. Seuls sur leur ligne (retour), en gris, sans soulignement.
+- **Boutons** : arrondis en entier (`rounded-full`), texte en `font-semibold`, réglés dans `app.config.ts`. Champs : 9 px d'arrondi. Cartes : 12 px.
+- **Titres** (réglés dans `main.css`, espacement des lettres de -3 % pour `h1`, -2 % pour `h2`, -1 % pour `h3`, 0 pour les autres textes) : un seul `h1` par page.
 
 | Niveau | Usage | Mobile | À partir de 640 px |
 |---|---|---|---|
@@ -257,8 +264,8 @@ Charger seulement celui qui correspond à la tâche, jamais tous à la fois.
 | `h2` | section | 20 px | 24 px |
 | `h3` | carte, étape | 16 px | 18 px |
 
-  Sur la OnePage seulement, les titres sont plus grands : `h1` en `text-4xl sm:text-6xl`, `h2` en `text-3xl sm:text-5xl`.
+  Sur la OnePage seulement, les titres sont plus grands : `h1` en `text-hero` (tailles réglées dans `main.css`), `h2` en `text-section`.
 
   Texte courant : `text-base` (16 px). Texte secondaire : `text-sm` (14 px). Rien sous 12 px.
-- **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
-- **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, bleu marine, avec l'esperluette en vert lagune. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette verte.
+- **Espacements** : échelle Tailwind uniquement, pas de valeur arbitraire (sauf les colonnes d'une grille, en `rem`). Largeur et marges de page : `UContainer` (20 px sur mobile dans l'application, 24 px sur les pages publiques avec `px-6`). L'en-tête, le pied de page et les blocs de la OnePage prennent toute la largeur (`px-6 lg:px-10`). Haut et bas de page : `py-6 sm:py-8`. Entre sections : `gap-8`. Entre cartes : `gap-4 sm:gap-6`. Dans un groupe (titre et sous-titre, icône et texte) : `gap-1` à `gap-3`.
+- **Logo actuel** : le mot `plan&trip` en Plus Jakarta Sans Bold, d'une seule couleur : encre sur fond clair, blanc sur fond foncé. Un symbole est en cours de recherche ; il sera ajouté ici une fois validé. Favicon provisoire : l'esperluette, en encre ou en blanc selon le thème du navigateur.

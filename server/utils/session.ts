@@ -23,7 +23,7 @@ export async function requireUser(event: H3Event | RequestEvent) {
   }
 
   const [user] = await sql<CurrentUser[]>`
-    SELECT id, email, display_name, avatar_filename, plan
+    SELECT id, email, display_name, avatar_filename, color, plan
     FROM users
     WHERE id = ${sessionUser.id}
       AND session_version = ${secure.sessionVersion}
