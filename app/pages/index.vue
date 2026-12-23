@@ -40,6 +40,7 @@ useHead({
 
 <template>
   <div>
+    <LandingLoader />
     <LandingHero />
     <LandingItinerary />
     <LandingShare />

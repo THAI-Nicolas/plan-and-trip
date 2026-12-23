@@ -10,8 +10,10 @@ const { member, action, dimmed = false } = defineProps<{
 </script>
 
 <template>
+  <!-- Caché pendant l'écran de chargement, dont les blocs viennent se poser ici -->
   <div
-    class="flex min-w-0 flex-col justify-between gap-6 overflow-hidden px-6 py-5 transition-opacity duration-300 motion-safe:animate-reveal lg:py-6"
+    :data-tile="member.color"
+    class="loading:invisible flex min-w-0 flex-col justify-between gap-6 overflow-hidden px-6 py-5 transition-opacity duration-300 motion-safe:animate-reveal lg:py-6"
     :class="[USER_COLOR_CLASSES[member.color], dimmed && 'opacity-15']"
   >
     <p class="flex items-center gap-2 font-semibold">
