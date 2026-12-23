@@ -10,6 +10,11 @@ export const USER_COLOR_LABELS: Record<UserColor, string> = {
   pink: 'Rose'
 }
 
+// Couleur de départ, modifiable ensuite dans le profil
+export function pickRandomColor() {
+  return USER_COLORS[Math.floor(Math.random() * USER_COLORS.length)]!
+}
+
 // Couleurs dans un voyage. Membres du plus ancien au plus récent : à couleur égale, le plus ancien la garde
 // et les suivants en reçoivent une libre. À partir de cinq membres, des couleurs se répètent.
 export function assignTripColors<T extends { color: UserColor }>(members: T[]): T[] {

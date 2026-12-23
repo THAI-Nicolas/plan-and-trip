@@ -7,18 +7,13 @@ function isUniqueViolation(error: unknown) {
   return error instanceof postgres.PostgresError && error.code === UNIQUE_VIOLATION
 }
 
-// Couleur de départ, modifiable ensuite dans le profil
-function pickRandomColor() {
-  return USER_COLORS[Math.floor(Math.random() * USER_COLORS.length)]!
-}
-
-export async function createUser({ displayName, email, password }: RegisterInput) {
+export async function createUser({ displayName, email, password, color = pickRandomColor() }: RegisterInput) {
   const passwordHash = await hashPassword(password)
 
   try {
     const [user] = await sql<[{ id: string, sessionVersion: number }]>`
       INSERT INTO users (email, password_hash, display_name, color)
-      VALUES (${email}, ${passwordHash}, ${displayName}, ${pickRandomColor()})
+      VALUES (${email}, ${passwordHash}, ${displayName}, ${color})
       RETURNING id, session_version
     `
     return user
