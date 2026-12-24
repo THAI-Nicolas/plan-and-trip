@@ -1,9 +1,18 @@
 <script setup lang="ts">
+import type { MessageInput } from '#shared/types/message'
+
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
-const { data: messages, error } = useMessages()
+const { data: messages, error, sendMessage } = useMessages()
 
 const titleId = useId()
+const thread = useTemplateRef('thread')
+
+async function onSend(input: MessageInput) {
+  await sendMessage(input)
+  // Dans un fil inversé, 0 est le bas
+  thread.value?.scrollTo({ top: 0 })
+}
 </script>
 
 <template>
@@ -30,6 +39,7 @@ const titleId = useId()
     >
       <!-- flex-col-reverse : le fil s'ouvre et reste calé sur le dernier message, sans JavaScript -->
       <div
+        ref="thread"
         role="log"
         tabindex="0"
         :aria-labelledby="titleId"
@@ -57,6 +67,10 @@ const titleId = useId()
           <USkeleton class="h-14 w-1/2 self-end rounded-2xl" />
         </div>
       </div>
+      <GroupMessageForm
+        :send="onSend"
+        class="border-t border-default p-4"
+      />
     </div>
   </section>
 </template>
