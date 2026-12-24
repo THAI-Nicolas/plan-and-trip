@@ -76,8 +76,8 @@
 | 2026-12-24 | Ordre des étapes : glisser-déposer par le numéro, ou « Monter » et « Descendre » dans le menu « … ». La page envoie aussi l'ordre qu'elle affichait, refusé s'il a changé entre-temps | Le menu suffit au clavier et sur mobile. L'ordre lu sert de version, sans colonne en plus |
 | 2026-12-24 | Avertissement de dates : une étape est signalée si elle commence avant la fin de la dernière étape datée qui la précède. Tous les membres le voient | Couvre l'ordre inversé et les dates qui se chevauchent. Une étape sans date n'est jamais signalée |
 | 2026-12-24 | Transport : l'heure de départ est celle du lieu de départ, l'heure d'arrivée celle du lieu d'arrivée. Si une étape change de lieu, l'heure sur place est gardée, sauf si l'arrivée passait avant le départ | Un billet indique toujours l'heure locale. La durée affichée tient compte du décalage |
-| 2026-12-24 | Un transport s'ajoute depuis le menu « … » de son étape de départ et s'affiche sous elle. Il est signalé si ses deux étapes ne se suivent pas dans l'ordre du voyage | L'étape suivante est déjà choisie comme arrivée. L'avertissement couvre aussi un trajet dans le mauvais sens |
-| 2026-12-24 | Activité : ajoutée depuis le menu « … » de son étape, à l'heure du lieu, et déplaçable vers une autre étape. Les activités sont repliées sous l'étape, puis dépliées après un ajout | L'itinéraire reste court. Un ajout se voit tout de suite |
+| 2026-12-24 | Un transport s'ajoute depuis son étape de départ et s'affiche sous elle. Il est signalé si ses deux étapes ne se suivent pas dans l'ordre du voyage | L'étape suivante est déjà choisie comme arrivée. L'avertissement couvre aussi un trajet dans le mauvais sens |
+| 2026-12-24 | Activité : ajoutée depuis son étape, à l'heure du lieu, et déplaçable vers une autre étape. Les activités sont repliées sous l'étape, puis dépliées après un ajout | L'itinéraire reste court. Un ajout se voit tout de suite |
 | 2026-12-24 | Une activité est signalée si elle commence avant l'arrivée à l'étape ou finit après le départ, à l'heure près. Le bouton qui déplie la liste l'annonce aussi | Repliée, la liste cacherait l'avertissement |
 | 2026-12-24 | À l'écran, un todo s'appelle une « tâche ». Cocher ne change pas son numéro de version | Interface en français uniquement. Cocher et modifier le texte ne se gênent pas |
 | 2026-12-24 | Onglets du voyage : Itinéraire et Notes pour l'instant, Budget et Groupe s'ajouteront avec leur page. Barre du bas sous 640 px, masquée dans les paramètres | Pas d'onglet qui mène à une page vide |
@@ -99,6 +99,7 @@
 | 2026-12-24 | Étape : l'heure d'arrivée et de départ est facultative. Deux colonnes disent si elle est connue. Sans heure, l'arrivée est enregistrée au début du jour et le départ à sa fin | On connaît souvent le jour avant l'heure. Une heure inventée déclencherait de faux avertissements |
 | 2026-12-24 | Créer un voyage : une page au lieu d'un panneau, avec le voyage et ses étapes enregistrés en une fois. On commence par les lieux, le nom est proposé, et on donne des nuits plutôt que des dates | Le voyage créé n'est plus vide. Une seule date suffit pour tout le voyage. C'est ce que font Wanderlog et Stippl |
 | 2026-12-25 | Image de couverture affichée dans l'en-tête du voyage, sur tous les onglets | Choisie à la création, elle disparaissait une fois le voyage ouvert. Chaque voyage garde son ambiance |
+| 2026-12-25 | Activité et transport vers l'étape suivante : boutons visibles sous chaque étape. Le menu « … » garde l'ajout d'un transport, pour un trajet sur place ou vers une autre étape | Cachés dans le menu, ces ajouts ne se trouvaient pas |
 
 ## Remplacées
 
