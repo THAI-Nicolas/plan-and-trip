@@ -84,6 +84,11 @@ export function updateActivity(tripId: string, activityId: string, input: Activi
   })
 }
 
+export async function deleteActivity(tripId: string, activityId: string) {
+  const { count } = await sql`DELETE FROM activities WHERE id = ${activityId} AND trip_id = ${tripId}`
+  if (count === 0) throw createActivityNotFoundError()
+}
+
 // Une visite à 10 h reste à 10 h quand son étape change de fuseau.
 // Si un changement d'heure plaçait la fin avant le début, l'activité garderait ses instants d'origine.
 export async function keepActivityLocalTimes(tx: TransactionSql, stepId: string, oldTimezone: string, newTimezone: string) {

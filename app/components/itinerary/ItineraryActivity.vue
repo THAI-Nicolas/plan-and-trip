@@ -3,9 +3,7 @@ import type { Activity } from '#shared/types/activity'
 import type { Step } from '#shared/types/step'
 
 const { activity, step } = defineProps<{ activity: Activity, step: Step, editable: boolean }>()
-const emit = defineEmits<{ edit: [] }>()
-
-const menuItems: ActionMenuItem[][] = [[{ label: 'Modifier', opensPanel: true, onSelect: () => emit('edit') }]]
+defineEmits<{ edit: [], delete: [] }>()
 
 const times = computed(() => formatActivityTimes(activity, step.timezone))
 </script>
@@ -25,10 +23,11 @@ const times = computed(() => formatActivityTimes(activity, step.timezone))
       {{ activity.address }}
     </p>
     <template #actions>
-      <UiActionMenu
+      <ItineraryEntryMenu
         v-if="editable"
-        :label="`Actions pour ${activity.name}`"
-        :items="menuItems"
+        :entry-name="activity.name"
+        @edit="$emit('edit')"
+        @delete="$emit('delete')"
       />
     </template>
   </ItineraryEntry>

@@ -3,7 +3,7 @@ import type { Activity } from '#shared/types/activity'
 import type { Step } from '#shared/types/step'
 
 const { activities, step } = defineProps<{ activities: Activity[], step: Step, editable: boolean }>()
-defineEmits<{ edit: [activity: Activity] }>()
+defineEmits<{ edit: [activity: Activity], delete: [activity: Activity] }>()
 
 const isOpen = ref(false)
 
@@ -41,6 +41,7 @@ watch(() => items.value.length, (count, previousCount) => {
             :step="step"
             :editable="editable"
             @edit="$emit('edit', activity)"
+            @delete="$emit('delete', activity)"
           />
         </li>
       </ul>

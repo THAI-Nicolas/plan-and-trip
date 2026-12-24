@@ -14,5 +14,10 @@ export function useActivities() {
     await request.refresh()
   }
 
-  return { ...request, createActivity, updateActivity }
+  async function deleteActivity({ id }: Activity) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
+  return { ...request, createActivity, updateActivity, deleteActivity }
 }

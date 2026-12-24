@@ -6,13 +6,14 @@ import type { Transport, TransportInput } from '#shared/types/transport'
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
 const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
-const { data: activities, error: activitiesError, createActivity, updateActivity } = useActivities()
+const { data: activities, error: activitiesError, createActivity, updateActivity, deleteActivity } = useActivities()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
 const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
 const { item: activityStep, isOpen: isAddingActivity, open: openActivityAdding } = usePanel<Step>()
 const { item: editedActivity, isOpen: isEditingActivity, open: openActivityEditing } = usePanel<Activity>()
+const { item: deletedActivity, isOpen: isDeletingActivity, open: openActivityDeletion } = usePanel<Activity>()
 const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
 const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
 const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
@@ -67,6 +68,7 @@ const title = computed(() => {
         @delete="openDeletion"
         @add-activity="openActivityAdding"
         @edit-activity="openActivityEditing"
+        @delete-activity="openActivityDeletion"
         @add-transport="openTransportAdding"
         @edit-transport="openTransportEditing"
         @delete-transport="openTransportDeletion"
@@ -106,6 +108,12 @@ const title = computed(() => {
       :steps="steps"
       :activity="editedActivity"
       :save="(input: ActivityInput) => updateActivity(editedActivity!, input)"
+    />
+    <ItineraryActivityDeleteModal
+      v-if="canEdit && deletedActivity"
+      v-model:open="isDeletingActivity"
+      :activity="deletedActivity"
+      :remove="deleteActivity"
     />
     <ItineraryTransportSlideover
       v-if="canEdit && steps && transportOrigin"
