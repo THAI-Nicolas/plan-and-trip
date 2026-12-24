@@ -29,25 +29,29 @@ export function getSteps(tripId: string) {
   `
 }
 
-export function createStep(tripId: string, { place, arrivalAt, departureAt, notes }: StepInput) {
+// Ajoute l'étape à la fin. Dans un voyage déjà ouvert à d'autres membres, verrouiller les positions avant
+export async function insertStep(tx: TransactionSql, tripId: string, { place, arrivalAt, departureAt, notes }: StepInput) {
   const { name, country, latitude, longitude } = place
   const timezone = findTimezone(latitude, longitude)
 
+  const [step] = await tx<[Step<Date>]>`
+    INSERT INTO steps (trip_id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, has_arrival_time, has_departure_time, notes)
+    SELECT
+      ${tripId}, coalesce(max(position), 0) + 1, ${name}, ${country}, ${latitude}, ${longitude}, ${timezone},
+      ${arrivalAt && toStepStart(arrivalAt)}::timestamp AT TIME ZONE ${timezone},
+      ${departureAt && toStepEnd(departureAt)}::timestamp AT TIME ZONE ${timezone},
+      ${!arrivalAt || hasTime(arrivalAt)}, ${!departureAt || hasTime(departureAt)}, ${notes}
+    FROM steps
+    WHERE trip_id = ${tripId}
+    RETURNING ${stepColumns}
+  `
+  return step
+}
+
+export function createStep(tripId: string, input: StepInput) {
   return sql.begin(async (tx) => {
     await lockPositions(tx, tripId)
-
-    const [step] = await tx<[Step<Date>]>`
-      INSERT INTO steps (trip_id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, has_arrival_time, has_departure_time, notes)
-      SELECT
-        ${tripId}, coalesce(max(position), 0) + 1, ${name}, ${country}, ${latitude}, ${longitude}, ${timezone},
-        ${arrivalAt && toStepStart(arrivalAt)}::timestamp AT TIME ZONE ${timezone},
-        ${departureAt && toStepEnd(departureAt)}::timestamp AT TIME ZONE ${timezone},
-        ${!arrivalAt || hasTime(arrivalAt)}, ${!departureAt || hasTime(departureAt)}, ${notes}
-      FROM steps
-      WHERE trip_id = ${tripId}
-      RETURNING ${stepColumns}
-    `
-    return step
+    return insertStep(tx, tripId, input)
   })
 }
 

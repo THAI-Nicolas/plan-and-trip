@@ -1,12 +1,13 @@
 import type { z } from 'zod'
 import type { UserIdentity } from './auth'
-import type { tripSchema, tripUpdateSchema } from '../schemas/trip'
+import type { tripCreateSchema, tripSchema, tripUpdateSchema } from '../schemas/trip'
 import type { TripCover } from '../utils/covers'
 import type { TripRole } from '../utils/permissions'
 import type { Plan } from '../utils/plans'
 
 export type TripForm = z.input<typeof tripSchema>
 export type TripInput = z.output<typeof tripSchema>
+export type TripCreateInput = z.output<typeof tripCreateSchema>
 export type TripUpdateInput = z.output<typeof tripUpdateSchema>
 
 // La couleur est celle du membre dans ce voyage, parfois différente de celle de son profil
