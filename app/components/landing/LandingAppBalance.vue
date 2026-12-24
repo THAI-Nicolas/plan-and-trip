@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// viewer : personne connectée dans l'aperçu. Son solde est à sa couleur, les autres sont gris
 const { viewer } = defineProps<{ viewer: DemoMemberId }>()
 
 const TABS = ['Mes dépenses', 'Partagées', 'Équilibre']

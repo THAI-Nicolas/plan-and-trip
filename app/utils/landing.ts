@@ -1,4 +1,3 @@
-// Sections de la OnePage accessibles depuis l'en-tête
 export const LANDING_SECTIONS = [
   { label: 'Itinéraire', to: '/#itineraire' },
   { label: 'Tarifs', to: '/#tarifs' }

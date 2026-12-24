@@ -4,7 +4,6 @@ const { cents } = defineProps<{ cents: number }>()
 const root = useTemplateRef<HTMLElement>('root')
 const price = computed(() => formatEuros(cents))
 
-// Les chiffres montent l'un après l'autre quand le prix change
 watch(price, async () => {
   if (!window.matchMedia(GSAP_QUERIES.all).matches) return
   const { gsap } = await loadGsap()

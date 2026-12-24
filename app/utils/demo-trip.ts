@@ -1,6 +1,5 @@
 import type { UserIdentity } from '#shared/types/auth'
 
-// Les quatre amis des exemples de la OnePage
 export const DEMO_MEMBERS = {
   lea: { displayName: 'Léa', avatarFilename: null, color: 'blue' },
   karim: { displayName: 'Karim', avatarFilename: null, color: 'yellow' },
@@ -12,7 +11,6 @@ export type DemoMemberId = keyof typeof DEMO_MEMBERS
 
 export const DEMO_MEMBER_IDS = Object.keys(DEMO_MEMBERS) as DemoMemberId[]
 
-// Dépenses partagées entre les quatre amis. Les soldes affichés sont calculés à partir d'elles.
 export const DEMO_DINNER = { label: 'Dîner à Gênes', amountCents: 11200, payerId: 'karim' as DemoMemberId }
 export const DEMO_EXPENSES: typeof DEMO_DINNER[] = [
   { label: 'Train pour Milan', amountCents: 22400, payerId: 'lea' },
@@ -33,7 +31,6 @@ interface DemoStep {
   position: { x: number, y: number }
 }
 
-// Voyage des aperçus de la OnePage
 export const DEMO_TRIP: { name: string, dates: string, steps: DemoStep[] } = {
   name: 'Jusqu\'en Corse',
   dates: '12 au 22 juin',
@@ -68,10 +65,8 @@ export const DEMO_TRIP: { name: string, dates: string, steps: DemoStep[] } = {
   ]
 }
 
-// Étape ouverte dans les aperçus
 export const DEMO_OPEN_STEP = 1
 
-// Voyages de Léa, sur l'écran « Mes voyages »
 export const DEMO_TRIPS: { name: string, dates: string, cover: TripCover, memberIds: DemoMemberId[] }[] = [
   { name: DEMO_TRIP.name, dates: DEMO_TRIP.dates, cover: 'default', memberIds: DEMO_MEMBER_IDS },
   { name: 'Kyoto en automne', dates: '3 au 17 novembre', cover: 'kyoto', memberIds: ['lea', 'ines'] }

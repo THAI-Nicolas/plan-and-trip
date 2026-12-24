@@ -3,7 +3,6 @@ const VIEWERS: DemoMemberId[] = ['lea', 'karim', 'ines']
 
 const root = useTemplateRef<HTMLElement>('root')
 
-// Les téléphones montent l'un après l'autre
 useGsap(root, (gsap) => {
   gsap.from('[data-phone]', {
     y: i => `${5 + i * 5}rem`,

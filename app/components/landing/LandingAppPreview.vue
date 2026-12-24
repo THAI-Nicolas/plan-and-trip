@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { UserIdentity } from '#shared/types/auth'
 
-// Provisoire : à remplacer par le vrai écran de l'application quand il sera terminé
 const { viewer } = defineProps<{ viewer: UserIdentity }>()
 
 const TABS = ['Itinéraire', 'Budget', 'Notes', 'Groupe']

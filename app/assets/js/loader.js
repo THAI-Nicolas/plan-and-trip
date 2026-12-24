@@ -27,7 +27,6 @@
 
   const wait = duration => new Promise(resolve => setTimeout(resolve, duration))
 
-  // Lance la même animation sur plusieurs éléments, l'un après l'autre
   function animateEach(elements, getKeyframes, { stagger, ...options }) {
     return Promise.all([...elements].map((element, i) =>
       element.animate(getKeyframes(element), { fill: 'both', ...options, delay: (options.delay ?? 0) + i * stagger }).finished))
@@ -53,7 +52,6 @@
     delete root.dataset.loader
   }
 
-  // Du rectangle du bloc à celui du même membre dans la mosaïque
   function moveToTile(block) {
     const from = block.getBoundingClientRect()
     const to = document.querySelector(`[data-tile="${block.dataset.block}"]`).getBoundingClientRect()
@@ -75,13 +73,11 @@
     await Promise.all([wait(LOGO_DURATION), Promise.race([document.fonts.ready, wait(LOGO_DURATION * 2)])])
     if (isFinished) return
 
-    // Les quatre blocs recouvrent le logo
     animateEach(names, () => ({ opacity: [0, 1], transform: ['translateY(60%)', 'none'] }), { duration: 520, delay: 260, stagger: 80, easing: SETTLE })
     await animateEach(blocks, () => ({ translate: ['none'] }), { duration: 560, stagger: 80, easing: COVER })
     await wait(140)
     if (isFinished) return
 
-    // Puis chacun rejoint sa place, pendant que le titre arrive
     screen.querySelector('[data-loader-cover]').style.visibility = 'hidden'
     animateEach(names, () => ({ opacity: [1, 0] }), { duration: 120, stagger: 0 })
     document.querySelector('h1').animate({ opacity: [0, 1], transform: ['translateY(1.5rem)', 'none'] }, { duration: 700, delay: 420, easing: SETTLE, fill: 'backwards' })
@@ -89,7 +85,6 @@
   }
 
   root.dataset.loader = 'on'
-  // Un geste suffit pour passer
   SKIP_EVENTS.forEach(name => addEventListener(name, finish, { passive: true }))
   Promise.race([play(), wait(MAX_DURATION)]).then(finish, finish)
 })()
