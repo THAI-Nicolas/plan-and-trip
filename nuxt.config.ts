@@ -26,6 +26,7 @@ export default defineNuxtConfig({
     // Remplacées par les variables d'environnement NUXT_…, par exemple NUXT_DATABASE_URL
     databaseUrl: '',
     uploadDir: '',
+    photonUrl: 'https://photon.komoot.io/api',
     public: {
       siteUrl: '',
       contactEmail: ''

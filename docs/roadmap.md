@@ -68,7 +68,7 @@
 ## Phase 4 — Carte
 
 - [ ] Carte Leaflet côté client, tuiles OSM, attribution
-- [ ] `/confidentialite` : ajouter OpenStreetMap (adresse IP envoyée) et Photon, dès que la carte ou le géocodage est en ligne
+- [ ] `/confidentialite` : ajouter la carte OpenStreetMap (adresse IP envoyée), dès qu'elle est en ligne. Photon y est déjà
 - [ ] Pins numérotés des étapes, lignes entre étapes consécutives
 - [ ] Bascule Liste/Carte (mobile), côte à côte (ordinateur)
 
@@ -192,3 +192,4 @@
 | 2026-12-23 | Inscription : la photo laisse la place à un aperçu du compte, avec le prénom en très grand et le choix de la couleur | Faire comprendre « à chacun sa couleur » dès la création du compte, sans allonger le formulaire |
 | 2026-12-23 | Connexion : les photos de lieux qui défilent laissent la place aux blocs du groupe. Le bloc d'une personne et la photo passent dans `components/ui/` | Même identité que l'accueil, et plus rien ne bouge à côté du formulaire |
 | 2026-12-24 | Éditeur du site : Nicolas Thai, entrepreneur individuel, nom commercial Studio PadTay. Le BUT MMI reste cité dans les mentions légales | plan&trip est un produit du studio, aussi présenté pour la SAE |
+| 2026-12-24 | Recherche de lieux : villes, quartiers, régions, pays, îles et sites naturels, sans rue ni adresse. Résultats gardés 30 jours, 100 recherches par personne et par quart d'heure | Une étape est un lieu, pas une adresse. Le serveur public de Photon demande un usage raisonnable |

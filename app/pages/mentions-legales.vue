@@ -26,7 +26,7 @@ const host = [
 <template>
   <LegalPage
     title="Mentions légales"
-    description="Éditeur, hébergeur et crédits photo du site plan&amp;trip."
+    description="Éditeur, hébergeur et crédits du site plan&amp;trip."
     updated-at="24 décembre 2026"
   >
     <LegalSection title="Éditeur">
@@ -61,6 +61,12 @@ const host = [
       </p>
       <p>
         Les autres photos sont libres de droits.
+      </p>
+    </LegalSection>
+
+    <LegalSection title="Lieux">
+      <p>
+        La recherche de lieux utilise les données des <a href="https://www.openstreetmap.org/copyright">contributeurs d'OpenStreetMap</a>, sous licence ODbL.
       </p>
     </LegalSection>
   </LegalPage>
