@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto'
 import type { H3Event } from 'h3'
+import type { TransactionSql } from 'postgres'
 import { invitationCodeSchema } from '#shared/schemas/invitation'
 import type { Invitation, InvitationInput, InvitationPreview } from '#shared/types/invitation'
 
@@ -50,6 +51,14 @@ export async function revokeInvitation(tripId: string, invitationId: string | un
   }
 
   await sql`UPDATE trip_invitations SET revoked_at = now() WHERE id = ${invitation.id}`
+}
+
+export async function revokeMemberInvitations(tx: TransactionSql, tripId: string, userId: string) {
+  await tx`
+    UPDATE trip_invitations
+    SET revoked_at = now()
+    WHERE trip_id = ${tripId} AND created_by = ${userId} AND revoked_at IS NULL
+  `
 }
 
 export async function requireInvitation(event: H3Event, userId: string) {

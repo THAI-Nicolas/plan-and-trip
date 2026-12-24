@@ -1,7 +1,8 @@
 import { z } from 'zod'
+import { assignableRoleSchema } from './member'
 
 export const invitationSchema = z.object({
-  role: z.enum(['editor', 'viewer'], 'Choisis un rôle.')
+  role: assignableRoleSchema
 })
 
 export const invitationCodeSchema = z.string('Écris le code reçu.')

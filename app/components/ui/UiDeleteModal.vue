@@ -37,7 +37,7 @@ async function onConfirm() {
     :description="description"
     :close="false"
     :dismissible="!isDeleting"
-    :ui="{ description: 'wrap-anywhere', footer: 'justify-end' }"
+    :ui="{ description: 'wrap-anywhere', footer: 'flex-wrap justify-end' }"
   >
     <slot />
     <template

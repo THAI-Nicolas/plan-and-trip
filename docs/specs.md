@@ -318,9 +318,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Notes** — todos avec filtre Tous / Privés / Partagés ; ajout rapide.
 
-**Groupe** (en solo : état vide avec bouton d'invitation) — fil de messages ; liste des membres (rôle, actions selon la matrice) ; liens d'invitation (créer, copier, révoquer, voir l'expiration) ; compteur « x/5 membres » en gratuit.
+**Groupe** (en solo : état vide avec bouton d'invitation) — fil de messages ; liste des membres (rôle, actions selon la matrice : changer le rôle, transférer la propriété, exclure) ; liens d'invitation (créer, copier, révoquer, voir l'expiration) ; compteur « x/5 membres » en gratuit.
 
-**Paramètres du voyage** — nom, description et couverture ; copier le voyage (cases à cocher) ; transférer la propriété ; quitter ; supprimer ; consentement de partage de position (Pro).
+**Paramètres du voyage** — nom, description et couverture ; copier le voyage (cases à cocher) ; quitter (voyage de groupe) ; supprimer ; consentement de partage de position (Pro).
 
 ---
 
