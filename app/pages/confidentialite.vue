@@ -21,6 +21,7 @@ definePageMeta({ layout: 'public' })
         <li>Ton mot de passe, sous une forme chiffrée que personne ne peut lire</li>
         <li>Les informations facultatives de ton profil, comme ta photo ou tes préférences de voyage</li>
         <li>Tes voyages et tout ce que tu y ajoutes</li>
+        <li>Ton adresse IP et les pages ouvertes, dans les journaux du serveur</li>
       </ul>
     </LegalSection>
 
@@ -31,7 +32,8 @@ definePageMeta({ layout: 'public' })
       </p>
       <p>
         Ton adresse IP sert à bloquer les tentatives de connexion trop nombreuses.
-        Elle protège les comptes, dans l'intérêt de tous.
+        Les journaux du serveur aident à trouver les pannes et les attaques.
+        Ils protègent les comptes, dans l'intérêt de tous.
       </p>
     </LegalSection>
 
@@ -44,12 +46,21 @@ definePageMeta({ layout: 'public' })
         Les données sont stockées chez <NuxtLink to="/mentions-legales">notre hébergeur</NuxtLink>.
         Elles ne sont transmises à aucun autre service.
       </p>
+      <p>
+        Si tu nous écris, ton message passe par notre messagerie, Infomaniak, en Suisse.
+        La Commission européenne reconnaît que ce pays protège bien les données.
+      </p>
     </LegalSection>
 
     <LegalSection title="Durée de conservation">
       <p>
         Les données de ton compte sont gardées jusqu'à sa suppression.
-        Ton adresse IP ne sert plus après une heure, et n'est pas enregistrée en base.
+        Une copie de sauvegarde est faite chaque nuit, puis effacée après environ deux semaines.
+        Une donnée supprimée peut donc y rester jusque-là.
+      </p>
+      <p>
+        Le blocage des connexions oublie ton adresse IP après une heure au plus.
+        Les journaux du serveur sont effacés après environ deux semaines.
       </p>
       <p>
         Après la suppression, tes dépenses partagées et tes messages restent visibles sans ton nom.

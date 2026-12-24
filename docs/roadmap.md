@@ -43,7 +43,7 @@
   - Vitesse : HTTP/2 et compression des réponses du serveur (`gzip_types`, dont JSON) dans Nginx. Les fichiers, eux, sont déjà compressés au build
   - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build (`contact@padtay.fr` pour l'instant)
   - [x] Pages légales : éditeur Studio PadTay et téléphone d'OVHcloud
-  - [ ] Pages légales : indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes (14 jours)
+  - [x] Pages légales : indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes (14 jours)
   - [ ] Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif

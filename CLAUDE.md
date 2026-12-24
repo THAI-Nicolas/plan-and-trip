@@ -18,6 +18,7 @@ Application web responsive pour planifier un voyage **seul ou en groupe** : itin
 | `docs/specs.md` | Règles métier (rôles, freemium, budget, copie, compte…) + écrans et onglets | Coder une fonctionnalité ou un écran |
 | `docs/roadmap.md` | Phases, cases à cocher, journal des décisions | Commencer une session (où en est-on ?) |
 | `docs/mcd.md` | Modèle conceptuel de données (exigé par la SAE) | Écrire ou modifier une migration SQL |
+| `docs/conformite.md` | Données enregistrées, durées, services externes, écarts | Brancher un service externe, enregistrer une nouvelle donnée, modifier une page légale |
 
 Ne pas dupliquer leur contenu ici. En cas de contradiction, `docs/specs.md` fait foi pour le métier, ce fichier pour la technique.
 
@@ -80,7 +81,7 @@ shared/
   types/            # types déduits des schémas (z.infer)
   utils/            # logique pure partagée : permissions, limites des plans, répartition des dépenses
 scripts/            # migrate.mjs, seed.mjs
-docs/               # specs.md, roadmap.md, mcd.md, sae-501.pdf
+docs/               # specs.md, roadmap.md, mcd.md, conformite.md, sae-501.pdf
 ```
 
 ## Conventions
