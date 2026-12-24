@@ -9,5 +9,10 @@ export function useTransports() {
     await request.refresh()
   }
 
-  return { ...request, createTransport }
+  async function updateTransport({ id, version }: Transport, input: TransportInput) {
+    await $fetch(`${path}/${id}`, { method: 'PATCH', body: { ...input, version } })
+    await request.refresh()
+  }
+
+  return { ...request, createTransport, updateTransport }
 }

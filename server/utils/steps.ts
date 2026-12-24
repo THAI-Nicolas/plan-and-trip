@@ -2,7 +2,6 @@ import type { H3Event } from 'h3'
 import type { TransactionSql } from 'postgres'
 import type { LinkedTransport, Step, StepInput, StepLinkedItems, StepOrderInput, StepUpdateInput } from '#shared/types/step'
 import findTimezone from '@photostructure/tz-lookup'
-import { z } from 'zod'
 
 const stepColumns = sql`
   id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes, version
@@ -13,7 +12,7 @@ export function createStepNotFoundError() {
 }
 
 export function readStepId(event: H3Event) {
-  const { data: stepId } = z.uuid().safeParse(getRouterParam(event, 'stepId'))
+  const stepId = readUuidParam(event, 'stepId')
   if (!stepId) throw createStepNotFoundError()
   return stepId
 }

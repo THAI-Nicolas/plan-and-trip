@@ -1,9 +1,8 @@
 import type { H3Event } from 'h3'
-import { z } from 'zod'
 
 // À appeler après requireUser dans chaque route /api/trips/[id]. Sans action, il suffit d'être membre.
 export async function requireTripAccess(event: H3Event, userId: string, action?: TripAction) {
-  const { data: tripId } = z.uuid().safeParse(getRouterParam(event, 'id'))
+  const tripId = readUuidParam(event, 'id')
 
   const [member] = tripId
     ? await sql<{ role: TripRole }[]>`

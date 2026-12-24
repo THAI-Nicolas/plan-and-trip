@@ -1,10 +1,21 @@
+import type { H3Event } from 'h3'
 import type { TransactionSql } from 'postgres'
-import type { Transport, TransportInput } from '#shared/types/transport'
+import type { Transport, TransportInput, TransportUpdateInput } from '#shared/types/transport'
 import postgres from 'postgres'
 
 const transportColumns = sql`
   id, type, from_step_id, to_step_id, departure_at, arrival_at, reference, notes, version
 `
+
+function createTransportNotFoundError() {
+  return createError({ statusCode: 404, message: 'Ce transport n\'existe plus. Recharge la page.' })
+}
+
+export function readTransportId(event: H3Event) {
+  const transportId = readUuidParam(event, 'transportId')
+  if (!transportId) throw createTransportNotFoundError()
+  return transportId
+}
 
 export function getTransports(tripId: string) {
   return sql<Transport<Date>[]>`
@@ -56,6 +67,37 @@ export async function createTransport(tripId: string, input: TransportInput) {
         RETURNING ${transportColumns}
       `
       return transport
+    })
+  } catch (error) {
+    throw toReadableError(error, input)
+  }
+}
+
+export async function updateTransport(tripId: string, transportId: string, input: TransportUpdateInput) {
+  const { type, fromStepId, toStepId, departureAt, arrivalAt, reference, notes, version } = input
+
+  try {
+    return await sql.begin(async (tx) => {
+      const timezones = await getTimezones(tx, tripId, input)
+
+      const [transport] = await tx<Transport<Date>[]>`
+        UPDATE transports
+        SET from_step_id = ${fromStepId},
+            to_step_id = ${toStepId},
+            type = ${type},
+            departure_at = ${departureAt}::timestamp AT TIME ZONE ${timezones.departure},
+            arrival_at = ${arrivalAt}::timestamp AT TIME ZONE ${timezones.arrival},
+            reference = ${reference},
+            notes = ${notes},
+            version = version + 1,
+            updated_at = now()
+        WHERE id = ${transportId} AND trip_id = ${tripId} AND version = ${version}
+        RETURNING ${transportColumns}
+      `
+      if (transport) return transport
+
+      const [existingTransport] = await tx`SELECT id FROM transports WHERE id = ${transportId} AND trip_id = ${tripId}`
+      throw existingTransport ? createConflictError() : createTransportNotFoundError()
     })
   } catch (error) {
     throw toReadableError(error, input)

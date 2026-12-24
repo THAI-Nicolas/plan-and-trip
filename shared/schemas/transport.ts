@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { TRANSPORT_MODES } from '../utils/transports'
 import { localDateTimeSchema } from './date-time'
 import { optionalText } from './text'
+import { versionSchema } from './version'
 
 export const TRANSPORT_REFERENCE_MAX_LENGTH = 100
 export const TRANSPORT_NOTES_MAX_LENGTH = 1000
@@ -23,3 +24,5 @@ export const transportSchema = z
     path: ['toStepId'],
     error: 'Choisis une autre étape que celle du départ.'
   })
+
+export const transportUpdateSchema = transportSchema.safeExtend({ version: versionSchema })

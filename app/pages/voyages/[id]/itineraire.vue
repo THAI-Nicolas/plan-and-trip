@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import type { Step, StepInput } from '#shared/types/step'
+import type { Transport, TransportInput } from '#shared/types/transport'
 
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
-const { data: transports, error: transportsError, createTransport } = useTransports()
+const { data: transports, error: transportsError, createTransport, updateTransport } = useTransports()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
 const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
 const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
+const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -58,6 +60,7 @@ const title = computed(() => {
         @edit="openEditing"
         @delete="openDeletion"
         @add-transport="openTransportAdding"
+        @edit-transport="openTransportEditing"
       />
     </section>
 
@@ -87,6 +90,13 @@ const title = computed(() => {
       :steps="steps"
       :from-step="transportOrigin"
       :save="createTransport"
+    />
+    <ItineraryTransportSlideover
+      v-if="canEdit && steps && editedTransport"
+      v-model:open="isEditingTransport"
+      :steps="steps"
+      :transport="editedTransport"
+      :save="(input: TransportInput) => updateTransport(editedTransport!, input)"
     />
   </div>
 </template>

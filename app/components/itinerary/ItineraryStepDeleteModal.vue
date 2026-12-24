@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LinkedTransport, Step, StepLinkedItems } from '#shared/types/step'
+import type { Step, StepLinkedItems } from '#shared/types/step'
 
 const { step, loadLinkedItems } = defineProps<{
   step: Step
@@ -17,11 +17,6 @@ const linkedNames = computed(() => {
   const { transports = [], activities = [] } = linkedItems.value ?? {}
   return [...transports.map(getTransportName), ...activities]
 })
-
-function getTransportName({ type, from, to }: LinkedTransport) {
-  const label = TRANSPORT_LABELS[type]
-  return to ? `${label}, ${from} vers ${to}` : label
-}
 
 // La liste est relue à chaque ouverture : un autre membre a pu la changer
 watch(isOpen, async (open) => {

@@ -28,6 +28,11 @@ export async function readValidBody<T extends z.ZodType>(event: H3Event, schema:
   return parseInput(body, schema)
 }
 
+// Un identifiant mal écrit compte comme absent, sinon PostgreSQL renverrait une erreur
+export function readUuidParam(event: H3Event, name: string) {
+  return z.uuid().safeParse(getRouterParam(event, name)).data
+}
+
 export function readValidQuery<T extends z.ZodType>(event: H3Event, schema: T) {
   return parseInput(getQuery(event), schema)
 }

@@ -9,7 +9,12 @@ const { steps = [], transports = [], editable, reorder } = defineProps<{
   editable: boolean
   reorder: (steps: Step[]) => Promise<void>
 }>()
-defineEmits<{ edit: [step: Step], delete: [step: Step], addTransport: [fromStep: Step] }>()
+defineEmits<{
+  edit: [step: Step]
+  delete: [step: Step]
+  addTransport: [fromStep: Step]
+  editTransport: [transport: Transport]
+}>()
 
 const ANIMATION_MS = 150
 
@@ -81,6 +86,8 @@ function moveStep(step: Step, newIndex: number) {
           :transports="transports"
           :steps="steps"
           :index="index"
+          :editable="editable"
+          @edit="$emit('editTransport', $event)"
         />
       </li>
     </VueDraggable>
