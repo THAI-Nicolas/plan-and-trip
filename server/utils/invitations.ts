@@ -1,4 +1,6 @@
 import { randomInt } from 'node:crypto'
+import type { H3Event } from 'h3'
+import { invitationCodeSchema } from '#shared/schemas/invitation'
 import type { Invitation, InvitationInput } from '#shared/types/invitation'
 
 // Sans I, L, O, 0 ni 1, faciles à confondre quand on recopie un code
@@ -30,5 +32,46 @@ export function createInvitation(tripId: string, userId: string, { role }: Invit
       RETURNING ${getInvitationColumns(userId)}
     `
     return invitation
+  })
+}
+
+export async function requireInvitation(event: H3Event, userId: string) {
+  const limits = [{ key: `invitation:${userId}`, max: 20, windowMinutes: 15 }]
+  reserveAttempt(event, limits)
+
+  const code = invitationCodeSchema.safeParse(getRouterParam(event, 'code')).data
+  const [invitation] = code
+    ? await sql<{ tripId: string, role: InvitationInput['role'], isRevoked: boolean, isExpired: boolean }[]>`
+        SELECT trip_id, role, revoked_at IS NOT NULL AS is_revoked, expires_at <= now() AS is_expired
+        FROM trip_invitations
+        WHERE code = ${code}
+      `
+    : []
+
+  if (!invitation) throw createError({ statusCode: 404, message: 'Aucune invitation ne correspond à ce code. Vérifie-le.' })
+  // Seuls les codes inconnus comptent : la limite sert à empêcher de les deviner
+  releaseAttempt(limits)
+
+  if (invitation.isRevoked) {
+    throw createError({ statusCode: 410, message: 'Ce lien a été désactivé. Demande un nouveau lien à un membre du voyage.' })
+  }
+  if (invitation.isExpired) {
+    throw createError({ statusCode: 410, message: 'Ce lien a expiré. Demande un nouveau lien à un membre du voyage.' })
+  }
+  return { tripId: invitation.tripId, role: invitation.role }
+}
+
+export async function joinTrip(userId: string, { tripId, role }: Awaited<ReturnType<typeof requireInvitation>>) {
+  await sql.begin(async (tx) => {
+    const [member] = await tx`SELECT role FROM trip_members WHERE trip_id = ${tripId} AND user_id = ${userId}`
+    if (member) throw createError({ statusCode: 409, message: 'Tu fais déjà partie de ce voyage.' })
+
+    await requireMemberSlot(tx, tripId)
+    // Une demande identique a pu passer pendant l'attente du verrou
+    await tx`
+      INSERT INTO trip_members (trip_id, user_id, role)
+      VALUES (${tripId}, ${userId}, ${role})
+      ON CONFLICT DO NOTHING
+    `
   })
 }
