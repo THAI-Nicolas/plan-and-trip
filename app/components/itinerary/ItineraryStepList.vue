@@ -15,6 +15,7 @@ defineEmits<{
   edit: [step: Step]
   delete: [step: Step]
   addActivity: [step: Step]
+  editActivity: [activity: Activity]
   addTransport: [fromStep: Step]
   editTransport: [transport: Transport]
   deleteTransport: [transport: Transport]
@@ -90,6 +91,8 @@ function moveStep(step: Step, newIndex: number) {
         <ItineraryActivityList
           :activities="activities"
           :step="step"
+          :editable="editable"
+          @edit="$emit('editActivity', $event)"
         />
         <ItineraryTransportList
           :transports="transports"

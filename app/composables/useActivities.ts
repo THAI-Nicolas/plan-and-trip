@@ -9,5 +9,10 @@ export function useActivities() {
     await request.refresh()
   }
 
-  return { ...request, createActivity }
+  async function updateActivity({ id, version }: Activity, input: ActivityInput) {
+    await $fetch(`${path}/${id}`, { method: 'PATCH', body: { ...input, version } })
+    await request.refresh()
+  }
+
+  return { ...request, createActivity, updateActivity }
 }

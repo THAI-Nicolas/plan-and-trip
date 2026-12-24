@@ -2,14 +2,15 @@
 import type { Activity } from '#shared/types/activity'
 import type { Step } from '#shared/types/step'
 
-const { activities, step } = defineProps<{ activities: Activity[], step: Step }>()
+const { activities, step } = defineProps<{ activities: Activity[], step: Step, editable: boolean }>()
+defineEmits<{ edit: [activity: Activity] }>()
 
 const isOpen = ref(false)
 
 const items = computed(() => activities.filter(({ stepId }) => stepId === step.id))
 const label = computed(() => items.value.length > 1 ? `${items.value.length} activités` : '1 activité')
 
-// Une activité qu'on vient d'ajouter doit se voir, même si la liste était repliée
+// Une activité qu'on vient d'ajouter ou de changer d'étape doit se voir, même si la liste était repliée
 watch(() => items.value.length, (count, previousCount) => {
   if (count > previousCount) isOpen.value = true
 })
@@ -38,6 +39,8 @@ watch(() => items.value.length, (count, previousCount) => {
           <ItineraryActivity
             :activity="activity"
             :step="step"
+            :editable="editable"
+            @edit="$emit('edit', activity)"
           />
         </li>
       </ul>

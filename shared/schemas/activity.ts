@@ -3,6 +3,7 @@ import { ACTIVITY_CATEGORIES } from '../utils/activities'
 import { localDateTimeSchema } from './date-time'
 import { stepIdSchema } from './step'
 import { optionalText } from './text'
+import { versionSchema } from './version'
 
 export const ACTIVITY_NAME_MAX_LENGTH = 100
 export const ACTIVITY_ADDRESS_MAX_LENGTH = 200
@@ -26,3 +27,5 @@ export const activitySchema = z
     path: ['endsAt'],
     error: 'La fin doit être après le début.'
   })
+
+export const activityUpdateSchema = activitySchema.safeExtend({ version: versionSchema })

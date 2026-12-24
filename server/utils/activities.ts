@@ -1,9 +1,20 @@
+import type { H3Event } from 'h3'
 import type { TransactionSql } from 'postgres'
-import type { Activity, ActivityInput } from '#shared/types/activity'
+import type { Activity, ActivityInput, ActivityUpdateInput } from '#shared/types/activity'
 
 const activityColumns = sql`
   id, step_id, name, category, starts_at, ends_at, address, notes, version
 `
+
+function createActivityNotFoundError() {
+  return createError({ statusCode: 404, message: 'Cette activité n\'existe plus. Recharge la page.' })
+}
+
+export function readActivityId(event: H3Event) {
+  const activityId = readUuidParam(event, 'activityId')
+  if (!activityId) throw createActivityNotFoundError()
+  return activityId
+}
 
 export function getActivities(tripId: string) {
   return sql<Activity<Date>[]>`
@@ -43,6 +54,33 @@ export function createActivity(tripId: string, input: ActivityInput) {
       RETURNING ${activityColumns}
     `
     return activity
+  })
+}
+
+export function updateActivity(tripId: string, activityId: string, input: ActivityUpdateInput) {
+  const { stepId, name, category, startsAt, endsAt, address, notes, version } = input
+
+  return sql.begin(async (tx) => {
+    const timezone = await getStepTimezone(tx, tripId, stepId)
+
+    const [activity] = await tx<Activity<Date>[]>`
+      UPDATE activities
+      SET step_id = ${stepId},
+          name = ${name},
+          category = ${category},
+          starts_at = ${startsAt}::timestamp AT TIME ZONE ${timezone},
+          ends_at = ${endsAt}::timestamp AT TIME ZONE ${timezone},
+          address = ${address},
+          notes = ${notes},
+          version = version + 1,
+          updated_at = now()
+      WHERE id = ${activityId} AND trip_id = ${tripId} AND version = ${version}
+      RETURNING ${activityColumns}
+    `
+    if (activity) return activity
+
+    const [existingActivity] = await tx`SELECT id FROM activities WHERE id = ${activityId} AND trip_id = ${tripId}`
+    throw existingActivity ? createConflictError() : createActivityNotFoundError()
   })
 }
 
