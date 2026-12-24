@@ -5,6 +5,14 @@ interface TripDates {
   endTimezone: string | null
 }
 
+interface StepDates {
+  arrivalAt: string | null
+  departureAt: string | null
+  timezone: string
+}
+
+const DAY = 24 * 60 * 60 * 1000
+
 function getDay(date: string, timeZone: string) {
   const parts = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone }).formatToParts(new Date(date))
   const get = (type: Intl.DateTimeFormatPartTypes) => parts.find(part => part.type === type)?.value ?? ''
@@ -24,4 +32,27 @@ export function formatTripDates({ startsAt, startTimezone, endsAt, endTimezone }
   if (start.month !== end.month) return `Du ${start.day} ${start.month} au ${endText}`
   if (start.day !== end.day) return `Du ${start.day} au ${endText}`
   return `Le ${endText}`
+}
+
+// L'année est déjà dans les dates du voyage, affichées en haut de la page
+export function formatStepDates({ arrivalAt, departureAt, timezone }: StepDates) {
+  const arrival = arrivalAt ? getDay(arrivalAt, timezone) : null
+  const departure = departureAt ? getDay(departureAt, timezone) : null
+
+  if (!arrival && !departure) return null
+  if (!departure) return `Arrivée le ${arrival!.day} ${arrival!.month}`
+
+  const departureText = `${departure.day} ${departure.month}`
+  if (!arrival) return `Départ le ${departureText}`
+  if (arrival.month !== departure.month || arrival.year !== departure.year) return `Du ${arrival.day} ${arrival.month} au ${departureText}`
+  if (arrival.day !== departure.day) return `Du ${arrival.day} au ${departureText}`
+  return `Le ${departureText}`
+}
+
+export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {
+  if (!arrivalAt || !departureAt) return 0
+  // « en-CA » écrit la date sous la forme 2027-04-12
+  const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: timezone })
+  const getTime = (date: string) => Date.parse(localDate.format(new Date(date)))
+  return (getTime(departureAt) - getTime(arrivalAt)) / DAY
 }
