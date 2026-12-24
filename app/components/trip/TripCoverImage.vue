@@ -2,7 +2,6 @@
 // Texte vide par défaut : à côté du nom du voyage, la photo n'apporte pas d'information
 const { cover, sizes, alt = '' } = defineProps<{
   cover: TripCover
-  // Largeur affichée, pour que le navigateur choisisse le bon fichier
   sizes: string
   alt?: string
 }>()

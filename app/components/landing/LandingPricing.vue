@@ -7,7 +7,6 @@ const periods = [
 ]
 const period = ref<BillingPeriod>('month')
 
-// Communs aux deux plans : prix en très grand, chaque plan remplit la moitié de l'écran
 const planUi = {
   root: 'content-start rounded-none px-6 py-18 ring-0 lg:px-10 lg:py-22',
   titleWrapper: 'min-h-11 flex-wrap justify-between',

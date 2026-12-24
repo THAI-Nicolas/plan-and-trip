@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// compact : version mobile, sans les membres
 const { compact = false } = defineProps<{ compact?: boolean }>()
 </script>
 

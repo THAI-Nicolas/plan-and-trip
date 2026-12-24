@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// animated : les trois parties arrivent l'une après l'autre au chargement
 const { inverted = false, animated = false } = defineProps<{ inverted?: boolean, animated?: boolean }>()
 </script>
 

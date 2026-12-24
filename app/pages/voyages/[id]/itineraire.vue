@@ -1,16 +1,93 @@
 <script setup lang="ts">
+import type { Step, StepInput } from '#shared/types/step'
+
 const { data: trip } = useTrip()
+const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
+
+const isAdding = ref(false)
+const isEditing = ref(false)
+const editedStep = ref<Step>()
+const isDeleting = ref(false)
+const deletedStep = ref<Step>()
+const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
+
+const title = computed(() => {
+  const count = steps.value?.length
+  if (!count) return 'Itinéraire'
+  return count > 1 ? `${count} étapes` : '1 étape'
+})
+
+function openEditing(step: Step) {
+  editedStep.value = step
+  isEditing.value = true
+}
+
+function openDeletion(step: Step) {
+  deletedStep.value = step
+  isDeleting.value = true
+}
 </script>
 
 <template>
-  <section class="flex flex-col gap-4">
-    <h2>Itinéraire</h2>
+  <div class="flex flex-col gap-8">
     <p
       v-if="trip?.description"
       class="max-w-prose whitespace-pre-line wrap-anywhere"
     >
       {{ trip.description }}
     </p>
-    <UEmpty title="Pas encore d'étape." />
-  </section>
+
+    <section class="flex max-w-2xl flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <h2>{{ title }}</h2>
+        <UButton
+          v-if="canEdit && steps?.length"
+          size="lg"
+          label="Ajouter une étape"
+          @click="isAdding = true"
+        />
+      </div>
+      <UAlert
+        v-if="error"
+        color="error"
+        variant="subtle"
+        role="alert"
+        title="Les étapes ne s'affichent pas. Recharge la page."
+      />
+      <UEmpty
+        v-else-if="steps?.length === 0"
+        title="Pas encore d'étape."
+        :actions="canEdit ? [{ label: 'Ajouter une étape', size: 'lg', onClick: () => { isAdding = true } }] : []"
+      />
+      <ItineraryStepList
+        v-else
+        :steps="steps"
+        :editable="canEdit"
+        :reorder="reorderSteps"
+        @edit="openEditing"
+        @delete="openDeletion"
+      />
+    </section>
+
+    <ItineraryStepSlideover
+      v-if="canEdit"
+      v-model:open="isAdding"
+      :save="createStep"
+    />
+    <ItineraryStepSlideover
+      v-if="canEdit && editedStep"
+      v-model:open="isEditing"
+      :step="editedStep"
+      :save="(input: StepInput) => updateStep(editedStep!, input)"
+    />
+    <!-- La clé évite d'afficher la liste d'une étape, encore en chargement, pour une autre -->
+    <ItineraryStepDeleteModal
+      v-if="canEdit && deletedStep"
+      :key="deletedStep.id"
+      v-model:open="isDeleting"
+      :step="deletedStep"
+      :load-linked-items="loadLinkedItems"
+      :remove="deleteStep"
+    />
+  </div>
 </template>

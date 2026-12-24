@@ -6,13 +6,11 @@ const participantIds = ref(people.map(person => person.id))
 const shares = computed(() => new Map(
   splitExpense(amountCents, participantIds.value, payerId).map(({ id, shareCents }) => [id, formatEuros(shareCents)])
 ))
-// Lu par les lecteurs d'écran après chaque changement
 const summary = computed(() => people
   .filter(person => shares.value.has(person.id))
   .map(person => `${person.displayName} ${shares.value.get(person.id)}`)
   .join(', '))
 
-// Il reste toujours au moins une personne
 const isLast = (id: DemoMemberId) => participantIds.value.length === 1 && shares.value.has(id)
 
 function toggle(id: DemoMemberId) {

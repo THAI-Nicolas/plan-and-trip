@@ -3,7 +3,6 @@ interface PublicSeo {
   description: string
 }
 
-// Titre, description et aperçu de partage d'une page ouverte aux moteurs de recherche
 export function usePublicSeo({ title, description }: PublicSeo) {
   const siteUrl = useSiteUrl()
   // Sans les paramètres de l'adresse, pour que /connexion?retour=… ne compte pas comme une autre page

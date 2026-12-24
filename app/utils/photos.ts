@@ -1,4 +1,4 @@
-// Grandes photos, chacune en plusieurs largeurs. Nom des fichiers : « manarola-1280.avif ».
+// Le nom des fichiers contient leur largeur : « manarola-1280.avif »
 const FILES = import.meta.glob<string>('~/assets/img/landing/*.{avif,webp}', { eager: true, query: '?url', import: 'default' })
 
 function getSources(photo: string, format: 'avif' | 'webp') {
@@ -8,7 +8,6 @@ function getSources(photo: string, format: 'avif' | 'webp') {
   })
 }
 
-// Le navigateur choisit le fichier adapté à la taille affichée
 export function getPhotoSrcset(photo: string, format: 'avif' | 'webp') {
   return getSources(photo, format).map(({ url, width }) => `${url} ${width}w`).join(', ')
 }

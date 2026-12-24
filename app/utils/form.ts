@@ -5,7 +5,6 @@ interface FormWithErrors {
   getErrors: () => FormErrorEvent['errors']
 }
 
-// Le compteur n'apparaît qu'à l'approche de la limite
 export function getLengthHint(text: string | null, maxLength: number) {
   const length = text?.length ?? 0
   return length > maxLength * 0.9 ? `${length}/${maxLength}` : undefined

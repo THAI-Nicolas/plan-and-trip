@@ -12,9 +12,8 @@ const CHECKLIST = [
   { label: 'Cartes à jouer', done: false }
 ]
 
-// Personne choisie sous la mosaïque. Aucune : tous les blocs restent visibles
-const selected = ref<string>()
-const isDimmed = (member: UserIdentity) => !!selected.value && selected.value !== member.displayName
+const selectedName = ref<string>()
+const isDimmed = (member: UserIdentity) => !!selectedName.value && selectedName.value !== member.displayName
 
 const FILTER_CLASSES: Record<UserColor, string> = {
   blue: 'hover:bg-person-blue/85 active:bg-person-blue/85',
@@ -38,7 +37,6 @@ const FILTER_CLASSES: Record<UserColor, string> = {
           <p class="max-w-xs text-lg leading-snug lg:text-xl lg:leading-snug">
             Itinéraire, budget et dépenses partagées, avec ton groupe.
           </p>
-          <!-- Sur mobile, l'en-tête n'a pas la place pour ce lien -->
           <p
             v-if="!loggedIn"
             class="sm:hidden"
@@ -128,7 +126,7 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         alt="Quatre amis de dos sur un chemin de randonnée"
         sizes="(min-width: 64rem) 25vw, 50vw"
         class="bg-elevated transition-opacity duration-300 motion-safe:animate-reveal lg:col-span-3 lg:col-start-5 lg:row-span-2 lg:row-start-5 *:[img]:object-[60%_60%]"
-        :class="selected && 'opacity-15'"
+        :class="selectedName && 'opacity-15'"
       />
     </div>
 
@@ -146,18 +144,18 @@ const FILTER_CLASSES: Record<UserColor, string> = {
         label="Tout le groupe"
         color="neutral"
         variant="outline"
-        :aria-pressed="!selected"
+        :aria-pressed="!selectedName"
         class="aria-pressed:ring-2 aria-pressed:ring-primary"
-        @click="selected = undefined"
+        @click="selectedName = undefined"
       />
       <UButton
         v-for="member in DEMO_MEMBERS"
         :key="member.displayName"
         :label="member.displayName"
-        :aria-pressed="selected === member.displayName"
+        :aria-pressed="selectedName === member.displayName"
         class="ring-primary ring-offset-2 ring-offset-white focus-visible:outline-offset-4 aria-pressed:ring-2"
         :class="[USER_COLOR_CLASSES[member.color], FILTER_CLASSES[member.color]]"
-        @click="selected = member.displayName"
+        @click="selectedName = member.displayName"
       />
     </div>
   </section>

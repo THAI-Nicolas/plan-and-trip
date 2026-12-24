@@ -11,7 +11,6 @@ const MESSAGES = [
 
 const root = useTemplateRef<HTMLElement>('root')
 
-// Les messages arrivent l'un après l'autre
 useGsap(root, (gsap) => {
   gsap.from('[data-message]', {
     opacity: 0,

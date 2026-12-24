@@ -52,7 +52,6 @@ async function onChange() {
       }"
       @update:model-value="onChange"
     >
-      <!-- Aperçu de sa propre pastille dans chaque couleur -->
       <template #label="{ item }">
         <UiUserAvatar
           :user="{ ...user, color: item.value }"

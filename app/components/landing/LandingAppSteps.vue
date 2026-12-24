@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { UserIdentity } from '#shared/types/auth'
 
-// viewer : personne connectée dans l'aperçu, sa couleur marque l'étape ouverte
 const { viewer } = defineProps<{ viewer: UserIdentity }>()
 </script>
 

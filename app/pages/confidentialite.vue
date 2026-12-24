@@ -21,7 +21,7 @@ definePageMeta({ layout: 'public' })
         <li>Ton mot de passe, sous une forme chiffrée que personne ne peut lire</li>
         <li>Les informations facultatives de ton profil, comme ta photo ou tes préférences de voyage</li>
         <li>Tes voyages et tout ce que tu y ajoutes</li>
-        <li>Ton adresse IP et les pages ouvertes, dans les journaux du serveur</li>
+        <li>Ton adresse IP, les pages ouvertes et les lieux cherchés, dans les journaux du serveur</li>
       </ul>
     </LegalSection>
 
@@ -44,7 +44,11 @@ definePageMeta({ layout: 'public' })
       </p>
       <p>
         Les données sont stockées chez <NuxtLink to="/mentions-legales">notre hébergeur</NuxtLink>.
-        Elles ne sont transmises à aucun autre service.
+      </p>
+      <p>
+        Quand tu cherches un lieu, notre serveur envoie le texte tapé à Photon.
+        Ce service appartient à komoot, une société allemande.
+        Il ne reçoit ni ton nom, ni ton e-mail, ni ton adresse IP.
       </p>
       <p>
         Si tu nous écris, ton message passe par notre messagerie, Infomaniak, en Suisse.
@@ -61,6 +65,10 @@ definePageMeta({ layout: 'public' })
       <p>
         Le blocage des connexions oublie ton adresse IP après une heure au plus.
         Les journaux du serveur sont effacés après environ deux semaines.
+      </p>
+      <p>
+        Les lieux trouvés sont gardés environ 30 jours pour accélérer les recherches suivantes.
+        Ils ne sont pas reliés à ton compte.
       </p>
       <p>
         Après la suppression, tes dépenses partagées et tes messages restent visibles sans ton nom.

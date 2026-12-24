@@ -3,7 +3,6 @@ const { loggedIn } = useUserSession()
 const root = useTemplateRef<HTMLElement>('root')
 const viewer = DEMO_MEMBERS.lea
 
-// Le téléphone monte un peu plus vite que la page
 useGsap(root, (gsap) => {
   gsap.from('[data-phone]', {
     y: '9rem',

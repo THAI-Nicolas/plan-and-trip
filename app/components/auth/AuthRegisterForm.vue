@@ -36,7 +36,6 @@ const fields: AuthFormField[] = [
   }
 ]
 
-// L'aperçu suit la saisie, et repart de zéro quand on quitte la page
 watch(() => form.value?.state.displayName, (name) => {
   displayName.value = name ?? ''
 })

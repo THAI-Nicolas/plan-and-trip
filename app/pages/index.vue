@@ -8,7 +8,6 @@ const description = `Prépare ton itinéraire, tes activités et ton budget, seu
 
 usePublicSeo({ title: 'Planifier un voyage seul ou en groupe', description })
 
-// Données lues par les moteurs de recherche pour identifier le site et l'application
 useHead({
   script: [{
     type: 'application/ld+json',
