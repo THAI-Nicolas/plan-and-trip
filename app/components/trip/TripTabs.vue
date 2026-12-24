@@ -5,6 +5,7 @@ const { tripId } = defineProps<{ tripId: string }>()
 
 const items = computed<NavigationMenuItem[]>(() => [
   { label: 'Itinéraire', icon: 'i-lucide-map-pin', to: `/voyages/${tripId}/itineraire` },
+  { label: 'Budget', icon: 'i-lucide-wallet', to: `/voyages/${tripId}/budget` },
   { label: 'Notes', icon: 'i-lucide-list-checks', to: `/voyages/${tripId}/notes` },
   { label: 'Groupe', icon: 'i-lucide-users', to: `/voyages/${tripId}/groupe` }
 ])

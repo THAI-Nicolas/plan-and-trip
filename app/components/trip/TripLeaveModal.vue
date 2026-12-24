@@ -9,7 +9,7 @@ const { trip } = defineProps<{
 const consequence = computed(() => {
   const nextOwner = trip.role === 'owner' ? getNextOwner(trip.members) : undefined
   const transfer = nextOwner ? ` ${nextOwner.displayName} en deviendra propriétaire.` : ''
-  return `Tu n'auras plus accès au voyage «\u00A0${trip.name}\u00A0».${transfer} Tes tâches privées seront supprimées.`
+  return `Tu n'auras plus accès au voyage «\u00A0${trip.name}\u00A0».${transfer} Tes tâches privées et tes dépenses personnelles seront supprimées.`
 })
 </script>
 

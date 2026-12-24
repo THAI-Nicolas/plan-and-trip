@@ -103,6 +103,12 @@ export function formatActivityTimes({ startsAt, endsAt }: ActivityTimes, timezon
   return null
 }
 
+// « 2027-04-12 » n'a pas de fuseau : lue en UTC, elle ne change pas de jour
+export function formatDay(day: string) {
+  const { day: number, month, year } = getDay(day, 'UTC')
+  return `${number} ${month} ${year}`
+}
+
 // L'heure est précisée : une visite le matin d'une arrivée à 14 h est au bon jour, mais trop tôt
 export function getActivityDatesWarning({ startsAt, endsAt }: ActivityTimes, { arrivalAt, departureAt, timezone }: StepDates) {
   const start = startsAt ?? endsAt
