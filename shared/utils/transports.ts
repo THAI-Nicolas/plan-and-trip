@@ -10,5 +10,5 @@ export const TRANSPORT_LABELS: Record<TransportMode, string> = {
   ferry: 'Ferry',
   taxi: 'Taxi',
   car: 'Voiture',
-  other: 'Autre'
+  other: 'Autre transport'
 }

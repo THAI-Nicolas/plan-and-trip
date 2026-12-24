@@ -2,7 +2,8 @@
 import type { Step, StepInput } from '#shared/types/step'
 
 const { data: trip } = useTrip()
-const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
+const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
+const { data: transports, error: transportsError } = useTransports()
 
 const isAdding = ref(false)
 const isEditing = ref(false)
@@ -48,11 +49,11 @@ function openDeletion(step: Step) {
         />
       </div>
       <UAlert
-        v-if="error"
+        v-if="stepsError || transportsError"
         color="error"
         variant="subtle"
         role="alert"
-        title="Les étapes ne s'affichent pas. Recharge la page."
+        title="L'itinéraire ne s'affiche pas. Recharge la page."
       />
       <UEmpty
         v-else-if="steps?.length === 0"
@@ -61,7 +62,8 @@ function openDeletion(step: Step) {
       />
       <ItineraryStepList
         v-else
-        :steps="steps"
+        :steps="transports && steps"
+        :transports="transports"
         :editable="canEdit"
         :reorder="reorderSteps"
         @edit="openEditing"

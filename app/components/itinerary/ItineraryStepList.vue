@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
+import type { Transport } from '#shared/types/transport'
 import { VueDraggable } from 'vue-draggable-plus'
 
-const { steps = [], editable, reorder } = defineProps<{
+const { steps = [], transports = [], editable, reorder } = defineProps<{
   steps?: Step[]
+  transports?: Transport[]
   editable: boolean
   reorder: (steps: Step[]) => Promise<void>
 }>()
@@ -74,6 +76,11 @@ function moveStep(step: Step, newIndex: number) {
             />
           </template>
         </ItineraryStep>
+        <ItineraryTransportList
+          :transports="transports"
+          :steps="steps"
+          :index="index"
+        />
       </li>
     </VueDraggable>
     <ol v-else>
