@@ -1,17 +1,22 @@
 <script setup lang="ts">
+import type { Activity } from '#shared/types/activity'
 import type { Step } from '#shared/types/step'
 import type { Transport } from '#shared/types/transport'
 import { VueDraggable } from 'vue-draggable-plus'
 
-const { steps = [], transports = [], editable, reorder } = defineProps<{
+const { steps = [], transports = [], activities = [], editable, reorder } = defineProps<{
   steps?: Step[]
   transports?: Transport[]
+  activities?: Activity[]
   editable: boolean
   reorder: (steps: Step[]) => Promise<void>
 }>()
 defineEmits<{
   edit: [step: Step]
   delete: [step: Step]
+  addActivity: [step: Step]
+  editActivity: [activity: Activity]
+  deleteActivity: [activity: Activity]
   addTransport: [fromStep: Step]
   editTransport: [transport: Transport]
   deleteTransport: [transport: Transport]
@@ -76,6 +81,7 @@ function moveStep(step: Step, newIndex: number) {
               :can-move-up="!isReordering && index > 0"
               :can-move-down="!isReordering && index < steps.length - 1"
               @edit="$emit('edit', step)"
+              @add-activity="$emit('addActivity', step)"
               @add-transport="$emit('addTransport', step)"
               @move-up="moveStep(step, index - 1)"
               @move-down="moveStep(step, index + 1)"
@@ -83,6 +89,13 @@ function moveStep(step: Step, newIndex: number) {
             />
           </template>
         </ItineraryStep>
+        <ItineraryActivityList
+          :activities="activities"
+          :step="step"
+          :editable="editable"
+          @edit="$emit('editActivity', $event)"
+          @delete="$emit('deleteActivity', $event)"
+        />
         <ItineraryTransportList
           :transports="transports"
           :steps="steps"

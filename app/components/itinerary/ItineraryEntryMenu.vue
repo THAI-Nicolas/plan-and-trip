@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ transportName: string }>()
+defineProps<{ entryName: string }>()
 const emit = defineEmits<{ edit: [], delete: [] }>()
 
 const items: ActionMenuItem[][] = [
@@ -10,7 +10,7 @@ const items: ActionMenuItem[][] = [
 
 <template>
   <UiActionMenu
-    :label="`Actions pour ${transportName}`"
+    :label="`Actions pour ${entryName}`"
     :items="items"
   />
 </template>

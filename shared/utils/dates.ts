@@ -11,6 +11,11 @@ interface TransportTimes {
   toStepId: string | null
 }
 
+interface ActivityTimes {
+  startsAt: string | null
+  endsAt: string | null
+}
+
 interface StepDates {
   arrivalAt: string | null
   departureAt: string | null
@@ -63,22 +68,54 @@ export function toLocalDateTime(date: string, timeZone: string) {
   return format.format(new Date(date)).replace(' ', 'T')
 }
 
+function getMoment(date: string, timeZone: string) {
+  const { day, month } = getDay(date, timeZone)
+  return { day: `${day} ${month}`, time: toLocalDateTime(date, timeZone).slice(11) }
+}
+
+type Moment = ReturnType<typeof getMoment>
+
+function formatPeriod(start: Moment, end: Moment) {
+  return start.day === end.day
+    ? `Le ${start.day} de ${start.time} à ${end.time}`
+    : `Du ${start.day} à ${start.time} au ${end.day} à ${end.time}`
+}
+
 // Chaque heure est celle du lieu où elle a lieu
 export function formatTransportTimes({ departureAt, arrivalAt, toStepId }: TransportTimes, departureTimezone: string, arrivalTimezone: string) {
-  const format = (date: string, timeZone: string) => {
-    const { day, month } = getDay(date, timeZone)
-    return { day: `${day} ${month}`, time: toLocalDateTime(date, timeZone).slice(11) }
-  }
-  const departure = departureAt ? format(departureAt, departureTimezone) : null
-  const arrival = arrivalAt ? format(arrivalAt, arrivalTimezone) : null
+  const departure = departureAt ? getMoment(departureAt, departureTimezone) : null
+  const arrival = arrivalAt ? getMoment(arrivalAt, arrivalTimezone) : null
 
-  if (departure && arrival) {
-    return departure.day === arrival.day
-      ? `Le ${departure.day} de ${departure.time} à ${arrival.time}`
-      : `Du ${departure.day} à ${departure.time} au ${arrival.day} à ${arrival.time}`
-  }
+  if (departure && arrival) return formatPeriod(departure, arrival)
   if (departure) return `${toStepId ? 'Départ' : 'Début'} le ${departure.day} à ${departure.time}`
   if (arrival) return `${toStepId ? 'Arrivée' : 'Fin'} le ${arrival.day} à ${arrival.time}`
+  return null
+}
+
+export function formatActivityTimes({ startsAt, endsAt }: ActivityTimes, timezone: string) {
+  const start = startsAt ? getMoment(startsAt, timezone) : null
+  const end = endsAt ? getMoment(endsAt, timezone) : null
+
+  if (start && end) return formatPeriod(start, end)
+  if (start) return `Le ${start.day} à ${start.time}`
+  if (end) return `Fin le ${end.day} à ${end.time}`
+  return null
+}
+
+// L'heure est précisée : une visite le matin d'une arrivée à 14 h est au bon jour, mais trop tôt
+export function getActivityDatesWarning({ startsAt, endsAt }: ActivityTimes, { arrivalAt, departureAt, timezone }: StepDates) {
+  const start = startsAt ?? endsAt
+  const end = endsAt ?? startsAt
+  if (!start || !end) return null
+
+  if (arrivalAt && Date.parse(start) < Date.parse(arrivalAt)) {
+    const { day, time } = getMoment(arrivalAt, timezone)
+    return `Cette activité commence avant l'arrivée du ${day} à ${time}.`
+  }
+  if (departureAt && Date.parse(end) > Date.parse(departureAt)) {
+    const { day, time } = getMoment(departureAt, timezone)
+    return `Cette activité finit après le départ du ${day} à ${time}.`
+  }
   return null
 }
 

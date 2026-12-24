@@ -5,8 +5,8 @@ export function useSteps() {
   const path = `${tripPath}/steps`
   const request = useFetch<Step[]>(path, { key: path })
 
-  // Les étapes donnent les dates du voyage, affichées dans l'en-tête, et les fuseaux des transports
-  const refreshItinerary = () => refreshNuxtData([path, tripPath, `${tripPath}/transports`])
+  // Les étapes donnent les dates du voyage, affichées dans l'en-tête, et les fuseaux des transports et des activités
+  const refreshItinerary = () => refreshNuxtData([path, tripPath, `${tripPath}/transports`, `${tripPath}/activities`])
 
   async function createStep(input: StepInput) {
     await $fetch(path, { method: 'POST', body: input })

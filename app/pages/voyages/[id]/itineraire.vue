@@ -1,14 +1,19 @@
 <script setup lang="ts">
+import type { Activity, ActivityInput } from '#shared/types/activity'
 import type { Step, StepInput } from '#shared/types/step'
 import type { Transport, TransportInput } from '#shared/types/transport'
 
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
 const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
+const { data: activities, error: activitiesError, createActivity, updateActivity, deleteActivity } = useActivities()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
 const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
+const { item: activityStep, isOpen: isAddingActivity, open: openActivityAdding } = usePanel<Step>()
+const { item: editedActivity, isOpen: isEditingActivity, open: openActivityEditing } = usePanel<Activity>()
+const { item: deletedActivity, isOpen: isDeletingActivity, open: openActivityDeletion } = usePanel<Activity>()
 const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
 const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
 const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
@@ -41,7 +46,7 @@ const title = computed(() => {
         />
       </div>
       <UAlert
-        v-if="stepsError || transportsError"
+        v-if="stepsError || transportsError || activitiesError"
         color="error"
         variant="subtle"
         role="alert"
@@ -54,12 +59,16 @@ const title = computed(() => {
       />
       <ItineraryStepList
         v-else
-        :steps="transports && steps"
+        :steps="transports && activities && steps"
         :transports="transports"
+        :activities="activities"
         :editable="canEdit"
         :reorder="reorderSteps"
         @edit="openEditing"
         @delete="openDeletion"
+        @add-activity="openActivityAdding"
+        @edit-activity="openActivityEditing"
+        @delete-activity="openActivityDeletion"
         @add-transport="openTransportAdding"
         @edit-transport="openTransportEditing"
         @delete-transport="openTransportDeletion"
@@ -85,6 +94,26 @@ const title = computed(() => {
       :step="deletedStep"
       :load-linked-items="loadLinkedItems"
       :remove="deleteStep"
+    />
+    <ItineraryActivitySlideover
+      v-if="canEdit && steps && activityStep"
+      v-model:open="isAddingActivity"
+      :steps="steps"
+      :step="activityStep"
+      :save="createActivity"
+    />
+    <ItineraryActivitySlideover
+      v-if="canEdit && steps && editedActivity"
+      v-model:open="isEditingActivity"
+      :steps="steps"
+      :activity="editedActivity"
+      :save="(input: ActivityInput) => updateActivity(editedActivity!, input)"
+    />
+    <ItineraryActivityDeleteModal
+      v-if="canEdit && deletedActivity"
+      v-model:open="isDeletingActivity"
+      :activity="deletedActivity"
+      :remove="deleteActivity"
     />
     <ItineraryTransportSlideover
       v-if="canEdit && steps && transportOrigin"
