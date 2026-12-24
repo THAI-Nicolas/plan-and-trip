@@ -9,10 +9,11 @@ const { todo } = defineProps<{
 
 const isOpen = defineModel<boolean>('open', { required: true })
 
-const state = ref({ content: todo.content })
+const getState = (): TodoInput => ({ content: todo.content, visibility: todo.visibility })
+const state = ref(getState())
 
 watch(isOpen, (open) => {
-  if (open) state.value = { content: todo.content }
+  if (open) state.value = getState()
 })
 </script>
 

@@ -7,7 +7,7 @@ const { add } = defineProps<{ add: (input: TodoInput) => Promise<void> }>()
 
 const toast = useToast()
 const form = useTemplateRef('form')
-const state = reactive({ content: '' })
+const state = reactive<TodoInput>({ content: '', visibility: 'private' })
 const isAdding = ref(false)
 
 // L'erreur disparaît dès que la saisie est corrigée
