@@ -65,7 +65,10 @@ export async function requireInvitation(event: H3Event, userId: string) {
       `
     : []
 
-  if (!invitation) throw createError({ statusCode: 404, message: 'Aucune invitation ne correspond à ce code. Vérifie-le.' })
+  if (!invitation) {
+    const message = 'Aucune invitation ne correspond à ce code. Vérifie-le.'
+    throw createError({ statusCode: 404, message, data: { code: [message] } })
+  }
   // Seuls les codes inconnus comptent : la limite sert à empêcher de les deviner
   releaseAttempt(limits)
 

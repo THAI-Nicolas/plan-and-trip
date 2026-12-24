@@ -1,8 +1,9 @@
 import type { z } from 'zod'
-import type { invitationSchema } from '../schemas/invitation'
+import type { invitationCodeFormSchema, invitationSchema } from '../schemas/invitation'
 import type { TripCover } from '../utils/covers'
 
 export type InvitationInput = z.output<typeof invitationSchema>
+export type InvitationCodeInput = z.output<typeof invitationCodeFormSchema>
 
 // Les dates sont des objets côté serveur, puis du texte une fois reçues par la page
 export interface Invitation<DateValue = string> {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 useHead({ title: 'Mes voyages' })
 
-const { data: trips, error, tripLimit, ownedCount, createTrip } = useTrips()
+const { data: trips, error, tripLimit, ownedCount, createTrip, joinTrip } = useTrips()
 
 const isCreating = ref(false)
+const isJoining = ref(false)
 const isLimitReached = computed(() => ownedCount.value >= tripLimit.value)
 const counter = computed(() => {
   if (!ownedCount.value || tripLimit.value === Infinity) return null
@@ -25,13 +26,24 @@ const isEmpty = computed(() => trips.value?.length === 0)
           {{ counter }}
         </p>
       </div>
-      <UButton
+      <div
         v-if="!isEmpty"
-        size="lg"
-        label="Créer un voyage"
-        :disabled="isLimitReached"
-        @click="isCreating = true"
-      />
+        class="flex flex-wrap gap-3"
+      >
+        <UButton
+          size="lg"
+          color="neutral"
+          variant="outline"
+          label="Rejoindre avec un code"
+          @click="isJoining = true"
+        />
+        <UButton
+          size="lg"
+          label="Créer un voyage"
+          :disabled="isLimitReached"
+          @click="isCreating = true"
+        />
+      </div>
     </div>
 
     <UAlert
@@ -44,7 +56,10 @@ const isEmpty = computed(() => trips.value?.length === 0)
     <UEmpty
       v-else-if="isEmpty"
       title="Tu n'as pas encore de voyage."
-      :actions="[{ label: 'Créer un voyage', size: 'lg', onClick: () => { isCreating = true } }]"
+      :actions="[
+        { label: 'Créer un voyage', size: 'lg', onClick: () => { isCreating = true } },
+        { label: 'Rejoindre avec un code', size: 'lg', color: 'neutral', variant: 'outline', onClick: () => { isJoining = true } }
+      ]"
     />
     <TripList
       v-else
@@ -54,6 +69,10 @@ const isEmpty = computed(() => trips.value?.length === 0)
     <TripCreateSlideover
       v-model:open="isCreating"
       :save="createTrip"
+    />
+    <TripJoinSlideover
+      v-model:open="isJoining"
+      :join="joinTrip"
     />
   </div>
 </template>

@@ -65,7 +65,7 @@ VPS Ubuntu 24.04, à côté d'autres sites : ne jamais toucher à leur configura
 
 ```
 app/
-  pages/            # / (landing), /connexion, /inscription, /voyages/**, /profil, /premium
+  pages/            # / (landing), /connexion, /inscription, /voyages/**, /invitation/[code], /profil, /premium
   layouts/          # default (app), public (landing), auth (connexion, inscription)
   components/       # par domaine : trip/, itinerary/, budget/, notes/, group/, map/, billing/, landing/, ui/
   composables/      # useTrip, useBudget, useRealtime… (logique côté client)
