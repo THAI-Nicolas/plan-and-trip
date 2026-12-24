@@ -41,6 +41,8 @@ definePageMeta({ layout: 'public' })
       <p>
         Les membres d'un voyage voient son contenu, ton nom et ta photo.
         Tes dépenses personnelles et tes tâches restent visibles par toi seul.
+        Ton lien d'invitation montre ton nom, celui du voyage et le nombre de membres.
+        Il faut un compte pour l'ouvrir.
       </p>
       <p>
         Les données sont stockées chez <NuxtLink to="/mentions-legales">notre hébergeur</NuxtLink>.

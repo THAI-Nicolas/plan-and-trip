@@ -39,6 +39,7 @@ async function onSubmit(event: FormSubmitEvent<LoginInput>) {
 <template>
   <UAuthForm
     title="Se connecter"
+    :description="isInvitationReturn(route.query.retour) ? 'Connecte-toi ou crée un compte pour voir ton invitation.' : undefined"
     :as="{ title: 'h1' }"
     method="post"
     :schema="loginSchema"

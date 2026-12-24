@@ -4,7 +4,7 @@ const summaryColumns = sql`
   trips.id, trips.name, trips.cover, me.role,
   (
     SELECT json_agg(
-      json_build_object('id', users.id, 'displayName', display_name, 'avatarFilename', avatar_filename, 'color', color)
+      json_build_object('id', users.id, 'displayName', display_name, 'avatarFilename', avatar_filename, 'color', color, 'role', role)
       ORDER BY joined_at, users.id
     )
     FROM trip_members
@@ -55,7 +55,8 @@ export async function getTrips(userId: string) {
 
 export async function getTrip(tripId: string, userId: string) {
   const [trip] = await sql<TripDetails<Date>[]>`
-    SELECT ${summaryColumns}, trips.description, trips.version
+    SELECT ${summaryColumns}, trips.description, trips.version,
+      (SELECT plan FROM users JOIN trip_members ON user_id = users.id WHERE trip_id = trips.id AND role = 'owner') AS owner_plan
     FROM ${myTrips}
     WHERE me.user_id = ${userId} AND trips.id = ${tripId}
   `

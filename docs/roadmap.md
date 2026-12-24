@@ -49,7 +49,7 @@
 ## Phase 2 — Collaboratif
 
 - [ ] `shared/utils/permissions.ts` + `server/utils/access.ts` (matrice des rôles)
-- [ ] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
+- [x] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
 - [ ] Gestion des membres : promotion, rétrogradation, exclusion
 - [ ] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
 - [ ] Messages (fil, suppression, rafraîchissement 30 s)
@@ -202,3 +202,6 @@
 | 2026-12-24 | Une activité est signalée si elle commence avant l'arrivée à l'étape ou finit après le départ, à l'heure près. Le bouton qui déplie la liste l'annonce aussi | Repliée, la liste cacherait l'avertissement |
 | 2026-12-24 | À l'écran, un todo s'appelle une « tâche ». Cocher ne change pas son numéro de version | Interface en français uniquement. Cocher et modifier le texte ne se gênent pas |
 | 2026-12-24 | Onglets du voyage : Itinéraire et Notes pour l'instant, Budget et Groupe s'ajouteront avec leur page. Barre du bas sous 640 px, masquée dans les paramètres | Pas d'onglet qui mène à une page vide |
+| 2026-12-24 | Onglet Groupe ajouté avec les membres et les liens d'invitation. À l'écran, on « désactive » un lien au lieu de le « révoquer » | Mot plus simple. Seuls le propriétaire et les éditeurs voient les liens : un lecteur pourrait se donner plus de droits avec un lien d'éditeur |
+| 2026-12-24 | Limite de membres vérifiée à la création du lien et à l'arrivée. Un code inconnu compte dans une limite de 20 essais par quart d'heure et par compte | Le groupe a pu se remplir entre les deux. Un code ne se devine pas |
+| 2026-12-24 | Page d'invitation : nom du voyage, photo, nom de la personne qui invite, nombre de membres et droits accordés. Il faut être connecté | Assez pour décider, sans montrer l'itinéraire ni le nom des autres membres |

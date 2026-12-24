@@ -23,7 +23,8 @@ interface StepDates {
 }
 
 const MINUTE = 60 * 1000
-const DAY = 24 * 60 * MINUTE
+const HOUR = 60 * MINUTE
+const DAY = 24 * HOUR
 
 function getDay(date: string, timeZone: string) {
   const parts = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone }).formatToParts(new Date(date))
@@ -134,4 +135,13 @@ export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {
   if (!arrivalAt || !departureAt) return 0
   const getTime = (date: string) => Date.parse(toLocalDateTime(date, timezone).slice(0, 10))
   return (getTime(departureAt) - getTime(arrivalAt)) / DAY
+}
+
+// « dans 7 jours », puis « dans 5 heures » le dernier jour
+export function formatTimeLeft(date: string, now = Date.now()) {
+  const format = new Intl.RelativeTimeFormat('fr')
+  const timeLeft = Date.parse(date) - now
+  return timeLeft > DAY
+    ? format.format(Math.ceil(timeLeft / DAY), 'day')
+    : format.format(Math.max(1, Math.ceil(timeLeft / HOUR)), 'hour')
 }

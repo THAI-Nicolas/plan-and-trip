@@ -50,6 +50,9 @@ export default defineAppConfig({
     checkbox: {
       slots: { base: 'ring-primary/60' }
     },
+    radioGroup: {
+      slots: { base: 'ring-primary/60' }
+    },
     formField: {
       slots: { label: 'font-semibold text-highlighted' },
       variants: {

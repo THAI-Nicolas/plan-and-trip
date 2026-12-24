@@ -1,3 +1,4 @@
+import type { InvitationCodeInput } from '#shared/types/invitation'
 import type { TripInput } from '#shared/types/trip'
 
 export function useTrips() {
@@ -12,5 +13,9 @@ export function useTrips() {
     return $fetch('/api/trips', { method: 'POST', body: input })
   }
 
-  return { ...request, tripLimit, ownedCount, createTrip }
+  function joinTrip({ code }: InvitationCodeInput) {
+    return $fetch<{ tripId: string }>(`/api/invitations/${code}/join`, { method: 'POST' })
+  }
+
+  return { ...request, tripLimit, ownedCount, createTrip, joinTrip }
 }
