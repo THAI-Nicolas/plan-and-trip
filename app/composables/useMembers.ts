@@ -12,5 +12,10 @@ export function useMembers() {
     await refreshGroup()
   }
 
-  return { updateMemberRole }
+  async function excludeMember({ id }: TripMember) {
+    await $fetch(`${tripPath}/members/${id}`, { method: 'DELETE' })
+    await refreshGroup()
+  }
+
+  return { updateMemberRole, excludeMember }
 }

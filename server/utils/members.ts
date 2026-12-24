@@ -42,3 +42,17 @@ export async function updateMemberRole(tripId: string, userId: string, memberId:
     if (role === 'viewer') await revokeMemberInvitations(tx, tripId, memberId)
   })
 }
+
+// Ses messages, tâches partagées et dépenses partagées restent dans le voyage. Ses dépenses personnelles partent avec la ligne
+async function removeMember(tx: TransactionSql, tripId: string, userId: string) {
+  await revokeMemberInvitations(tx, tripId, userId)
+  await tx`DELETE FROM todos WHERE trip_id = ${tripId} AND author_id = ${userId} AND visibility = 'private'`
+  await tx`DELETE FROM trip_members WHERE trip_id = ${tripId} AND user_id = ${userId}`
+}
+
+export async function excludeMember(tripId: string, userId: string, memberId: string) {
+  await sql.begin(async (tx) => {
+    await requireManageableMember(tx, tripId, userId, memberId)
+    await removeMember(tx, tripId, memberId)
+  })
+}
