@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import type { Todo } from '#shared/types/todo'
+import type { Todo, TodoInput } from '#shared/types/todo'
 
 useHead({ title: 'Notes du voyage' })
 
 const { data: trip } = useTrip()
-const { data: todos, error, createTodo, setTodoDone } = useTodos()
+const { data: todos, error, createTodo, updateTodo, setTodoDone } = useTodos()
 
+const { item: editedTodo, isOpen: isEditing, open: openEditing } = usePanel<Todo>()
 const toast = useToast()
 
 const title = computed(() => {
@@ -50,6 +51,13 @@ async function onToggle(todo: Todo, isDone: boolean) {
       <NotesTodoList
         :todos="todos"
         @toggle="onToggle"
+        @edit="openEditing"
+      />
+      <NotesTodoSlideover
+        v-if="editedTodo"
+        v-model:open="isEditing"
+        :todo="editedTodo"
+        :save="(input: TodoInput) => updateTodo(editedTodo!, input)"
       />
     </template>
   </section>

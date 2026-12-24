@@ -9,6 +9,11 @@ export function useTodos() {
     await request.refresh()
   }
 
+  async function updateTodo({ id, version }: Todo, input: TodoInput) {
+    await $fetch(`${path}/${id}`, { method: 'PATCH', body: { ...input, version } })
+    await request.refresh()
+  }
+
   // L'un après l'autre : deux clics rapides arrivent au serveur dans le bon ordre
   let lastSaving = Promise.resolve()
 
@@ -25,5 +30,5 @@ export function useTodos() {
     }
   }
 
-  return { ...request, createTodo, setTodoDone }
+  return { ...request, createTodo, updateTodo, setTodoDone }
 }

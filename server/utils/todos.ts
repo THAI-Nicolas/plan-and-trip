@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import type { Todo, TodoInput } from '#shared/types/todo'
+import type { Todo, TodoInput, TodoUpdateInput } from '#shared/types/todo'
 
 const todoColumns = sql`
   id, content, done_at IS NOT NULL AS is_done, version
@@ -31,6 +31,21 @@ export async function createTodo(tripId: string, userId: string, { content }: To
     RETURNING ${todoColumns}
   `
   return todo
+}
+
+export async function updateTodo(tripId: string, todoId: string, userId: string, { content, version }: TodoUpdateInput) {
+  const isMine = sql`id = ${todoId} AND trip_id = ${tripId} AND author_id = ${userId}`
+
+  const [todo] = await sql<Todo[]>`
+    UPDATE todos
+    SET content = ${content}, version = version + 1, updated_at = now()
+    WHERE ${isMine} AND version = ${version}
+    RETURNING ${todoColumns}
+  `
+  if (todo) return todo
+
+  const [existingTodo] = await sql`SELECT id FROM todos WHERE ${isMine}`
+  throw existingTodo ? createConflictError() : createTodoNotFoundError()
 }
 
 // Sans numéro de version : cocher ne change pas le texte, et le dernier clic l'emporte

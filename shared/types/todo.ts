@@ -1,7 +1,8 @@
 import type { z } from 'zod'
-import type { todoSchema } from '../schemas/todo'
+import type { todoSchema, todoUpdateSchema } from '../schemas/todo'
 
 export type TodoInput = z.output<typeof todoSchema>
+export type TodoUpdateInput = z.output<typeof todoUpdateSchema>
 
 export interface Todo {
   id: string
