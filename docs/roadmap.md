@@ -53,7 +53,7 @@
 - [x] Gestion des membres : promotion, rétrogradation, exclusion
 - [x] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
 - [x] Messages (fil, suppression, rafraîchissement 30 s)
-- [ ] Todos partagés (visibilité private/shared)
+- [x] Todos partagés (visibilité private/shared)
 - [ ] Verrouillage optimiste (`version`) + toast de conflit
 
 ## Phase 3 — Budget
@@ -210,3 +210,4 @@
 | 2026-12-24 | Messages : liste faite en composants, sans les composants de discussion de Nuxt UI. Le fil entier est lu à chaque fois, sans pagination | Ceux de Nuxt UI sont conçus pour parler à une IA, avec deux rôles seulement. Un voyage a peu de messages |
 | 2026-12-24 | L'actualisation relit les messages et les membres, toutes les 30 secondes et au retour sur l'onglet. Le reste du voyage n'est pas relu | Un nouveau venu garde son nom. Une modification en cours reste protégée par son numéro de version |
 | 2026-12-24 | Le message d'un ancien membre n'est supprimable que par le propriétaire. Seul dans un voyage, le fil n'est pas affiché | Une personne partie n'a plus de rôle. Il n'y a plus personne à qui écrire |
+| 2026-12-24 | Tâches : en groupe, les partagées et les privées sont dans deux listes, avec un filtre. Seule la personne qui a ajouté une tâche peut changer sa visibilité | On sait toujours qui voit quoi. Rendue privée par un autre, une tâche disparaîtrait pour lui et pour le groupe |

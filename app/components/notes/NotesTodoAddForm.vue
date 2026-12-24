@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
-import type { TodoInput } from '#shared/types/todo'
+import type { Todo, TodoInput } from '#shared/types/todo'
 import { TODO_CONTENT_MAX_LENGTH, todoSchema } from '#shared/schemas/todo'
 
-const { add } = defineProps<{ add: (input: TodoInput) => Promise<void> }>()
+const { add } = defineProps<{
+  canShare: boolean
+  add: (input: TodoInput) => Promise<void>
+}>()
+const visibility = defineModel<Todo['visibility']>('visibility', { required: true })
 
 const toast = useToast()
 const form = useTemplateRef('form')
-const state = reactive({ content: '' })
+const state = reactive({ content: '', visibility })
 const isAdding = ref(false)
 
 // L'erreur disparaît dès que la saisie est corrigée
@@ -41,29 +45,35 @@ async function onSubmit(event: FormSubmitEvent<TodoInput>) {
     :validate-on="[]"
     :loading-auto="false"
     method="post"
-    class="flex items-start gap-3"
+    class="flex flex-col gap-3"
     @submit="onSubmit"
     @error="focusFirstError"
   >
-    <UFormField
-      name="content"
-      label="Nouvelle tâche"
-      :hint="getLengthHint(state.content, TODO_CONTENT_MAX_LENGTH)"
-      size="lg"
-      class="min-w-0 flex-1"
-    >
-      <UInput
-        v-model="state.content"
-        autocomplete="off"
-        enterkeyhint="done"
-        class="w-full"
+    <div class="flex items-start gap-3">
+      <UFormField
+        name="content"
+        label="Nouvelle tâche"
+        :hint="getLengthHint(state.content, TODO_CONTENT_MAX_LENGTH)"
+        size="lg"
+        class="min-w-0 flex-1"
+      >
+        <UInput
+          v-model="state.content"
+          autocomplete="off"
+          enterkeyhint="done"
+          class="w-full"
+        />
+      </UFormField>
+      <UButton
+        type="submit"
+        size="lg"
+        label="Ajouter"
+        class="mt-6"
       />
-    </UFormField>
-    <UButton
-      type="submit"
-      size="lg"
-      label="Ajouter"
-      class="mt-6"
+    </div>
+    <NotesTodoShareField
+      v-if="canShare"
+      v-model="visibility"
     />
   </UForm>
 </template>

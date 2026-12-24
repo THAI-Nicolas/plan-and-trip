@@ -34,3 +34,8 @@ export function canManageMember(role: TripRole, memberRole: TripRole) {
 export function canDeleteMessage(role: TripRole, isAuthor: boolean, authorRole?: TripRole | null) {
   return isAuthor || role === 'owner' || (role === 'editor' && authorRole === 'viewer')
 }
+
+// Une tâche partagée est commune : un lecteur ne modifie que les siennes, les autres rôles les modifient toutes
+export function canManageSharedTodo(role: TripRole, isAuthor: boolean) {
+  return isAuthor || role !== 'viewer'
+}

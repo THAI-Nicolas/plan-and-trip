@@ -3,6 +3,7 @@ import type { Todo, TodoInput } from '#shared/types/todo'
 export function useTodos() {
   const path = `/api/trips/${useRoute().params.id}/todos`
   const request = useFetch<Todo[]>(path, { key: path })
+  const { data: user } = useCurrentUser()
 
   async function createTodo(input: TodoInput) {
     await $fetch(path, { method: 'POST', body: input })
@@ -23,7 +24,9 @@ export function useTodos() {
   let lastSaving = Promise.resolve()
 
   async function setTodoDone({ id }: Todo, isDone: boolean) {
-    request.data.value = request.data.value?.map(todo => todo.id === id ? { ...todo, isDone } : todo)
+    const checker = isDone ? user.value : undefined
+    const change = { isDone, doneById: checker?.id ?? null, doneByName: checker?.displayName ?? null }
+    request.data.value = request.data.value?.map(todo => todo.id === id ? { ...todo, ...change } : todo)
 
     const saving = lastSaving.then(() => $fetch<undefined>(`${path}/${id}/done`, { method: 'PUT', body: { isDone } }))
     lastSaving = saving.catch(() => {})
