@@ -2,7 +2,7 @@
 useHead({ title: 'Notes du voyage' })
 
 const { data: trip } = useTrip()
-const { data: todos, error } = useTodos()
+const { data: todos, error, createTodo } = useTodos()
 
 const isGroup = computed(() => !!trip.value && trip.value.members.length > 1)
 </script>
@@ -25,9 +25,9 @@ const isGroup = computed(() => !!trip.value && trip.value.members.length > 1)
       role="alert"
       title="Tes tâches ne s'affichent pas. Recharge la page."
     />
-    <NotesTodoList
-      v-else
-      :todos="todos"
-    />
+    <template v-else>
+      <NotesTodoAddForm :add="createTodo" />
+      <NotesTodoList :todos="todos" />
+    </template>
   </section>
 </template>
