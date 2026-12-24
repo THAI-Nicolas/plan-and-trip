@@ -2,7 +2,7 @@
 import type { Step, StepInput } from '#shared/types/step'
 
 const { data: trip } = useTrip()
-const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep } = useSteps()
+const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
 
 const isAdding = ref(false)
 const isEditing = ref(false)
@@ -63,6 +63,7 @@ function openDeletion(step: Step) {
         v-else
         :steps="steps"
         :editable="canEdit"
+        :reorder="reorderSteps"
         @edit="openEditing"
         @delete="openDeletion"
       />

@@ -25,5 +25,18 @@ export function useSteps() {
     await refreshStepsAndTrip()
   }
 
-  return { ...request, createStep, updateStep, loadLinkedItems, deleteStep }
+  async function reorderSteps(reordered: Step[]) {
+    const previous = request.data.value ?? []
+    const getIds = (steps: Step[]) => steps.map(({ id }) => id)
+
+    request.data.value = reordered
+    try {
+      await $fetch(`${path}/order`, { method: 'PUT', body: { previousIds: getIds(previous), stepIds: getIds(reordered) } })
+    } catch (error) {
+      request.data.value = previous
+      throw error
+    }
+  }
+
+  return { ...request, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps }
 }

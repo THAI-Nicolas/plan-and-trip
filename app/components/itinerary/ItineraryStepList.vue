@@ -1,13 +1,56 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
+import { VueDraggable } from 'vue-draggable-plus'
 
-defineProps<{ steps?: Step[], editable: boolean }>()
+const { steps = [], editable, reorder } = defineProps<{
+  steps?: Step[]
+  editable: boolean
+  reorder: (steps: Step[]) => Promise<void>
+}>()
 defineEmits<{ edit: [step: Step], delete: [step: Step] }>()
+
+const ANIMATION_MS = 150
+
+const toast = useToast()
+const isReordering = ref(false)
+const announcement = ref('')
+const isMovable = computed(() => editable && steps.length > 1)
+
+const animation = import.meta.client && matchMedia('(prefers-reduced-motion: no-preference)').matches ? ANIMATION_MS : 0
+
+async function saveOrder(reordered: Step[]) {
+  isReordering.value = true
+  try {
+    await reorder(reordered)
+  } catch (error) {
+    toast.add({ title: getApiErrorMessage(error), color: 'error' })
+  } finally {
+    isReordering.value = false
+  }
+}
+
+function moveStep(step: Step, newIndex: number) {
+  const reordered = steps.filter(({ id }) => id !== step.id).toSpliced(newIndex, 0, step)
+  announcement.value = `${step.placeName}, étape ${newIndex + 1} sur ${steps.length}`
+  return saveOrder(reordered)
+}
 </script>
 
 <template>
-  <ol>
-    <template v-if="steps">
+  <div>
+    <!-- Sans forceFallback, chaque navigateur dessine l'élément déplacé à sa façon -->
+    <VueDraggable
+      v-if="steps.length"
+      tag="ol"
+      :model-value="steps"
+      handle="[data-step-handle]"
+      :disabled="!isMovable || isReordering"
+      :animation="animation"
+      ghost-class="opacity-30"
+      fallback-class="bg-default"
+      :force-fallback="true"
+      @update:model-value="saveOrder"
+    >
       <li
         v-for="(step, index) in steps"
         :key="step.id"
@@ -15,13 +58,24 @@ defineEmits<{ edit: [step: Step], delete: [step: Step] }>()
         <ItineraryStep
           :step="step"
           :number="index + 1"
-          :editable="editable"
-          @edit="$emit('edit', step)"
-          @delete="$emit('delete', step)"
-        />
+          :movable="isMovable"
+        >
+          <template #actions>
+            <ItineraryStepMenu
+              v-if="editable"
+              :place-name="step.placeName"
+              :can-move-up="!isReordering && index > 0"
+              :can-move-down="!isReordering && index < steps.length - 1"
+              @edit="$emit('edit', step)"
+              @move-up="moveStep(step, index - 1)"
+              @move-down="moveStep(step, index + 1)"
+              @delete="$emit('delete', step)"
+            />
+          </template>
+        </ItineraryStep>
       </li>
-    </template>
-    <template v-else>
+    </VueDraggable>
+    <ol v-else>
       <li
         v-for="index in 3"
         :key="index"
@@ -31,6 +85,12 @@ defineEmits<{ edit: [step: Step], delete: [step: Step] }>()
         <USkeleton class="size-8 rounded-full" />
         <USkeleton class="h-14 flex-1" />
       </li>
-    </template>
-  </ol>
+    </ol>
+    <p
+      class="sr-only"
+      aria-live="polite"
+    >
+      {{ announcement }}
+    </p>
+  </div>
 </template>

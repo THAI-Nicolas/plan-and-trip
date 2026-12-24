@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from '@nuxt/ui'
 
-defineProps<{ placeName: string }>()
-const emit = defineEmits<{ edit: [], delete: [] }>()
+const { canMoveUp, canMoveDown } = defineProps<{ placeName: string, canMoveUp: boolean, canMoveDown: boolean }>()
+const emit = defineEmits<{ edit: [], moveUp: [], moveDown: [], delete: [] }>()
 
 const trigger = useTemplateRef('trigger')
 let openPanel: (() => void) | null = null
 
-const items: DropdownMenuItem[][] = [
-  [{ label: 'Modifier', onSelect: () => { openPanel = () => emit('edit') } }],
+const items = computed<DropdownMenuItem[][]>(() => [
+  [
+    { label: 'Modifier', onSelect: () => { openPanel = () => emit('edit') } },
+    { label: 'Monter', disabled: !canMoveUp, onSelect: () => emit('moveUp') },
+    { label: 'Descendre', disabled: !canMoveDown, onSelect: () => emit('moveDown') }
+  ],
   [{ label: 'Supprimer', color: 'error', onSelect: () => { openPanel = () => emit('delete') } }]
-]
+])
 
 // En se fermant, un panneau rend le focus à l'élément qui l'avait à son ouverture.
 // Le bouton doit donc le reprendre avant, sinon le focus part avec le menu.

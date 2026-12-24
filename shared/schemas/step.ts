@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { placeSchema } from './place'
 import { optionalText } from './text'
-import { versionSchema } from './version'
+import { OUTDATED_PAGE, versionSchema } from './version'
 
 export const STEP_NOTES_MAX_LENGTH = 1000
 
@@ -27,3 +27,14 @@ export const stepSchema = z
   })
 
 export const stepUpdateSchema = stepSchema.safeExtend({ version: versionSchema })
+
+// L'ordre lu par l'utilisateur joue le rôle d'une version : il change si un autre membre a touché aux étapes
+export const stepOrderSchema = z
+  .object({
+    previousIds: z.array(z.uuid(OUTDATED_PAGE), OUTDATED_PAGE),
+    stepIds: z.array(z.uuid(OUTDATED_PAGE), OUTDATED_PAGE)
+  })
+  .refine(({ previousIds, stepIds }) => previousIds.toSorted().join() === stepIds.toSorted().join(), {
+    path: ['stepIds'],
+    error: OUTDATED_PAGE
+  })

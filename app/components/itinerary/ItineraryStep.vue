@@ -1,18 +1,28 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
 
-const { step } = defineProps<{ step: Step, number: number, editable: boolean }>()
-defineEmits<{ edit: [], delete: [] }>()
+const { step } = defineProps<{ step: Step, number: number, movable: boolean }>()
 
 const dates = computed(() => formatStepDates(step) ?? 'Pas encore de dates')
 const nights = computed(() => countNights(step))
 </script>
 
 <template>
-  <div class="flex gap-4 py-3">
-    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-inverted tabular-nums">
-      {{ number }}
-    </span>
+  <div class="group/step flex gap-4 py-3">
+    <div
+      class="flex shrink-0 flex-col items-center gap-1 self-start"
+      :class="movable && 'cursor-grab touch-none pointer-coarse:-m-1.5 pointer-coarse:p-1.5'"
+      :data-step-handle="movable || undefined"
+    >
+      <span class="grid size-8 place-items-center rounded-full bg-primary text-sm font-semibold text-inverted tabular-nums">
+        {{ number }}
+      </span>
+      <UIcon
+        v-if="movable"
+        name="i-lucide-grip-horizontal"
+        class="size-4 text-muted opacity-0 group-hover/step:opacity-100 pointer-coarse:opacity-100"
+      />
+    </div>
     <div class="flex min-w-0 flex-1 flex-col gap-1">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4">
         <h3 class="min-w-0 wrap-anywhere">
@@ -35,11 +45,6 @@ const nights = computed(() => countNights(step))
         {{ step.notes }}
       </p>
     </div>
-    <ItineraryStepMenu
-      v-if="editable"
-      :place-name="step.placeName"
-      @edit="$emit('edit')"
-      @delete="$emit('delete')"
-    />
+    <slot name="actions" />
   </div>
 </template>

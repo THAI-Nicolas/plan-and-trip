@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
-import type { LinkedTransport, Step, StepInput, StepLinkedItems, StepUpdateInput } from '#shared/types/step'
+import type { TransactionSql } from 'postgres'
+import type { LinkedTransport, Step, StepInput, StepLinkedItems, StepOrderInput, StepUpdateInput } from '#shared/types/step'
 import findTimezone from '@photostructure/tz-lookup'
 import { z } from 'zod'
 
@@ -15,6 +16,9 @@ export function readStepId(event: H3Event) {
   return stepId
 }
 
+// Le voyage reste verrouillé jusqu'à la fin de la transaction : un seul membre à la fois change les positions
+const lockPositions = (tx: TransactionSql, tripId: string) => tx`SELECT id FROM trips WHERE id = ${tripId} FOR UPDATE`
+
 export function getSteps(tripId: string) {
   return sql<Step<Date>[]>`
     SELECT ${stepColumns}
@@ -29,8 +33,7 @@ export function createStep(tripId: string, { place, arrivalAt, departureAt, note
   const timezone = findTimezone(latitude, longitude)
 
   return sql.begin(async (tx) => {
-    // Le voyage reste verrouillé : deux ajouts simultanés n'obtiennent pas la même position
-    await tx`SELECT id FROM trips WHERE id = ${tripId} FOR UPDATE`
+    await lockPositions(tx, tripId)
 
     const [step] = await tx<[Step<Date>]>`
       INSERT INTO steps (trip_id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes)
@@ -106,5 +109,21 @@ export async function deleteStep(tripId: string, stepId: string) {
       WHERE trip_id = ${tripId} AND target_step_id = ${stepId}
     `
     await tx`DELETE FROM steps WHERE id = ${stepId}`
+  })
+}
+
+export async function reorderSteps(tripId: string, { previousIds, stepIds }: StepOrderInput) {
+  await sql.begin(async (tx) => {
+    await lockPositions(tx, tripId)
+
+    const steps = await tx<{ id: string }[]>`SELECT id FROM steps WHERE trip_id = ${tripId} ORDER BY position FOR UPDATE`
+    if (steps.map(({ id }) => id).join() !== previousIds.join()) throw createConflictError()
+
+    await tx`
+      UPDATE steps
+      SET position = new_order.position
+      FROM unnest(${stepIds}::uuid[]) WITH ORDINALITY AS new_order (id, position)
+      WHERE steps.id = new_order.id
+    `
   })
 }
