@@ -4,6 +4,7 @@ import { TODO_CONTENT_MAX_LENGTH, todoSchema } from '#shared/schemas/todo'
 
 const { todo } = defineProps<{
   todo: Todo
+  canShare: boolean
   save: (input: TodoInput) => Promise<void>
 }>()
 
@@ -40,5 +41,10 @@ watch(isOpen, (open) => {
         class="w-full"
       />
     </UFormField>
+    <NotesTodoShareField
+      v-if="canShare"
+      v-model="state.visibility"
+      class="mt-4"
+    />
   </UiFormSlideover>
 </template>

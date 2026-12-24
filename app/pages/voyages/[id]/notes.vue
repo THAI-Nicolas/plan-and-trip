@@ -29,7 +29,20 @@ const GROUPS = [
   { visibility: 'shared', title: 'Partagées avec le groupe', emptyTitle: 'Pas encore de tâche partagée.' },
   { visibility: 'private', title: 'Visibles par toi seul', emptyTitle: 'Pas encore de tâche privée.' }
 ]
-const filter = ref('all')
+const filter = ref<Todo['visibility'] | 'all'>('all')
+const newVisibility = ref<Todo['visibility']>('private')
+
+// Une tâche ajoutée depuis la liste partagée est d'abord proposée au groupe, et inversement
+watch(filter, (value) => {
+  if (value !== 'all') newVisibility.value = value
+})
+
+async function onAdd(input: TodoInput) {
+  await createTodo(input)
+  // Sinon, la tâche ajoutée serait cachée par le filtre
+  if (filter.value !== input.visibility) filter.value = 'all'
+}
+
 const groups = computed(() => GROUPS
   .filter(({ visibility }) => filter.value === 'all' || filter.value === visibility)
   .map(group => ({ ...group, todos: todos.value?.filter(({ visibility }) => visibility === group.visibility) })))
@@ -59,7 +72,11 @@ async function onToggle(todo: Todo, isDone: boolean) {
       title="Tes tâches ne s'affichent pas. Recharge la page."
     />
     <template v-else>
-      <NotesTodoAddForm :add="createTodo" />
+      <NotesTodoAddForm
+        v-model:visibility="newVisibility"
+        :can-share="isGroup"
+        :add="onAdd"
+      />
       <template v-if="isGroup">
         <UTabs
           v-model="filter"
@@ -98,6 +115,7 @@ async function onToggle(todo: Todo, isDone: boolean) {
         v-if="editedTodo"
         v-model:open="isEditing"
         :todo="editedTodo"
+        :can-share="isGroup && editedTodo.authorId === user?.id"
         :save="(input: TodoInput) => updateTodo(editedTodo!, input)"
       />
       <NotesTodoDeleteModal
