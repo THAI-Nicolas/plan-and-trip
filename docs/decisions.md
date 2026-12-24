@@ -95,6 +95,7 @@
 | 2026-12-24 | Dépense personnelle sans numéro de version : le dernier enregistrement l'emporte | Une seule personne y touche, pas de conflit entre membres |
 | 2026-12-24 | Montants saisis en texte (« 49,90 » ou « 49.90 ») puis lus en centimes avec des entiers | Un champ numérique refuse la virgule ou le point selon le clavier, et un calcul à virgule arrondit mal |
 | 2026-12-24 | Total du budget dans un bloc à la couleur de la personne connectée | C'est le chiffre à voir en premier, et la seule grande surface de couleur de l'écran |
+| 2026-12-24 | Barre du plafond sous le bloc du total, sur fond blanc | Le rouge du dépassement ne se lit pas sur la couleur d'une personne |
 
 ## Remplacées
 

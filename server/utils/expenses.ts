@@ -102,3 +102,11 @@ export async function setExpenseChecked(tripId: string, expenseId: string, userI
   `
   if (count === 0) throw createExpenseNotFoundError()
 }
+
+export async function setBudgetLimit(tripId: string, userId: string, limitCents: number | null) {
+  await sql`
+    UPDATE trip_members
+    SET budget_limit_cents = ${limitCents}
+    WHERE trip_id = ${tripId} AND user_id = ${userId}
+  `
+}

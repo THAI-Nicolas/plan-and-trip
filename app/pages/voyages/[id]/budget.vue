@@ -3,13 +3,14 @@ import type { Expense, ExpenseInput } from '#shared/types/expense'
 
 useHead({ title: 'Budget du voyage' })
 
-const { data: trip } = useTrip()
+const { data: trip, setBudgetLimit } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
 const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense, setExpenseChecked } = useExpenses()
 const { filter, filteredExpenses, subtotalCents, isVisible, resetFilter } = useExpenseFilter(expenses)
 const itineraryItems = useItineraryItems()
 
+const isEditingLimit = ref(false)
 const isAdding = ref(false)
 const { item: editedExpense, isOpen: isEditing, open: openEditing } = usePanel<Expense>()
 const { item: deletedExpense, isOpen: isDeleting, open: openDeletion } = usePanel<Expense>()
@@ -50,11 +51,30 @@ async function onToggle(expense: Expense, isChecked: boolean) {
       title="Ton budget ne s'affiche pas. Recharge la page."
     />
     <template v-else>
-      <BudgetTotal
-        :total-cents="totalCents"
-        :color="me.color"
-        :is-group="trip.members.length > 1"
-      />
+      <div class="flex flex-col gap-4">
+        <BudgetTotal
+          :total-cents="totalCents"
+          :color="me.color"
+          :is-group="trip.members.length > 1"
+        />
+        <template v-if="totalCents !== undefined">
+          <BudgetLimit
+            v-if="trip.budgetLimitCents !== null"
+            :limit-cents="trip.budgetLimitCents"
+            :total-cents="totalCents"
+            @edit="isEditingLimit = true"
+          />
+          <UButton
+            v-else
+            color="neutral"
+            variant="outline"
+            size="lg"
+            label="Fixer un plafond"
+            class="self-start"
+            @click="isEditingLimit = true"
+          />
+        </template>
+      </div>
       <section class="flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <h2 aria-live="polite">
@@ -88,6 +108,11 @@ async function onToggle(expense: Expense, isChecked: boolean) {
         />
       </section>
 
+      <BudgetLimitSlideover
+        v-model:open="isEditingLimit"
+        :limit-cents="trip.budgetLimitCents"
+        :save="setBudgetLimit"
+      />
       <BudgetExpenseSlideover
         v-model:open="isAdding"
         :itinerary-items="itineraryItems"

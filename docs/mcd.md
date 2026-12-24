@@ -134,7 +134,7 @@ Cardinalités notées `(min,max)` du côté de chaque entité. `(1,1) R` marque 
 - **RG24** Une dépense partagée est avancée par un seul utilisateur, relève d'un seul voyage et est partagée entre un ou plusieurs participants. Le payeur peut faire partie des participants ou non.
 - **RG25** Chaque participant a une part. La somme des parts est égale au montant de la dépense.
 - **RG26** Une dépense partagée n'est visible que par son payeur et ses participants. Seul le payeur peut la modifier ou la supprimer.
-- **RG27** Les montants sont exprimés en euros. Une dépense personnelle peut valoir 0 € (affaires à emporter) ; une dépense partagée a un montant strictement positif.
+- **RG27** Les montants sont exprimés en euros. Une dépense personnelle peut valoir 0 € (affaires à emporter) ; une dépense partagée a un montant strictement positif, comme un plafond.
 
 **Notes et messages**
 - **RG28** Un todo est rédigé par un seul utilisateur dans un seul voyage. Un todo privé n'est visible que par son auteur ; un todo partagé est visible par tous les membres.
