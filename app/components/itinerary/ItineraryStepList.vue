@@ -5,7 +5,7 @@ defineProps<{ steps?: Step[] }>()
 </script>
 
 <template>
-  <ol class="max-w-2xl">
+  <ol>
     <template v-if="steps">
       <li
         v-for="(step, index) in steps"
