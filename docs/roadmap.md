@@ -1,7 +1,7 @@
 # Roadmap
 
 > Rendu : **7 janvier 2027**. Chaque phase doit laisser l'app utilisable avant de passer à la suivante.
-> Prochaine étape : **phase 3, budget**. Puis la carte, et la copie, le freemium et le compte. Le bonus (phase 6) passe en dernier.
+> Prochaine étape : **phase 3, dépenses partagées et Équilibre**. Puis la carte, et la copie, le freemium et le compte. Le bonus (phase 6) passe en dernier.
 > Cocher les cases au fil de l'eau. Une branche et une PR par phase ou par gros module.
 > Les choix faits et leurs raisons sont dans `docs/decisions.md`.
 
@@ -59,9 +59,9 @@
 
 ## Phase 3 — Budget
 
-- [ ] Dépenses personnelles (les citer aussi dans les messages « Quitter le voyage » et « Exclure du voyage ») : CRUD, catégories et sous-catégories, montants en centimes
-- [ ] Équipement : dépenses à cocher, filtres
-- [ ] Plafond et barre de progression
+- [x] Dépenses personnelles : CRUD, catégories et sous-catégories, montants en centimes
+- [x] Équipement : dépenses à cocher, filtres
+- [x] Plafond et barre de progression
 - [ ] Dépenses partagées : création, répartition égale, visibilité payeur/participants
 - [ ] Intégration de mes parts dans mon budget perso
 - [ ] Vue Équilibre (soldes + dettes simplifiées)

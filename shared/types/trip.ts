@@ -32,5 +32,7 @@ export interface TripDetails<DateValue = string> extends TripSummary<DateValue> 
   description: string | null
   // Le plan du propriétaire fixe les limites du voyage pour tous ses membres
   ownerPlan: Plan
+  // Le plafond de la personne connectée. Celui des autres membres n'est jamais envoyé
+  budgetLimitCents: number | null
   version: number
 }

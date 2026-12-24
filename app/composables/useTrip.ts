@@ -10,6 +10,11 @@ export function useTrip() {
     request.data.value = await $fetch<TripDetails>(path, { method: 'PATCH', body: { ...input, version } })
   }
 
+  async function setBudgetLimit(limitCents: number | null) {
+    await $fetch(`${path}/budget-limit`, { method: 'PUT', body: { limitCents } })
+    await request.refresh()
+  }
+
   async function deleteTrip() {
     await $fetch(path, { method: 'DELETE' })
   }
@@ -18,5 +23,5 @@ export function useTrip() {
     await $fetch(`${path}/leave`, { method: 'POST' })
   }
 
-  return { ...request, updateTrip, deleteTrip, leaveTrip }
+  return { ...request, updateTrip, setBudgetLimit, deleteTrip, leaveTrip }
 }

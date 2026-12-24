@@ -13,7 +13,7 @@ const isOpen = defineModel<boolean>('open', { required: true })
   <UiDeleteModal
     v-model:open="isOpen"
     title="Exclure du voyage"
-    :description="`${member.displayName} n'aura plus accès au voyage. Ses tâches privées seront supprimées. Un nouveau lien d'invitation permettra son retour.`"
+    :description="`${member.displayName} n'aura plus accès au voyage. Ses tâches privées et ses dépenses personnelles seront supprimées. Un nouveau lien d'invitation permettra son retour.`"
     success-message="Membre exclu."
     :remove="() => exclude(member)"
   />

@@ -55,7 +55,7 @@ export async function getTrips(userId: string) {
 
 export async function getTrip(tripId: string, userId: string) {
   const [trip] = await sql<TripDetails<Date>[]>`
-    SELECT ${summaryColumns}, trips.description, trips.version,
+    SELECT ${summaryColumns}, trips.description, trips.version, me.budget_limit_cents,
       (SELECT plan FROM users JOIN trip_members ON user_id = users.id WHERE trip_id = trips.id AND role = 'owner') AS owner_plan
     FROM ${myTrips}
     WHERE me.user_id = ${userId} AND trips.id = ${tripId}

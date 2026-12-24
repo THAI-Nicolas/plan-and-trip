@@ -92,6 +92,10 @@
 | 2026-12-24 | Tâches : en groupe, les partagées et les privées sont dans deux listes, avec un filtre. Seule la personne qui a ajouté une tâche peut changer sa visibilité | On sait toujours qui voit quoi. Rendue privée par un autre, une tâche disparaîtrait pour lui et pour le groupe |
 | 2026-12-24 | L'agent enchaîne les commits d'une liste validée, sans attendre entre deux. Relecture avant le push | Même relecture, moins d'attente avant le rendu |
 | 2026-12-24 | Documentation répartie : `CLAUDE.md` court, règles par type de fichier dans `.claude/rules/`, décisions et déploiement à part. Un seul commit réservé à la documentation, par exception | `CLAUDE.md` est lu à chaque session : seul ce qui sert toujours y reste |
+| 2026-12-24 | Dépense personnelle sans numéro de version : le dernier enregistrement l'emporte | Une seule personne y touche, pas de conflit entre membres |
+| 2026-12-24 | Montants saisis en texte (« 49,90 » ou « 49.90 ») puis lus en centimes avec des entiers | Un champ numérique refuse la virgule ou le point selon le clavier, et un calcul à virgule arrondit mal |
+| 2026-12-24 | Total du budget dans un bloc à la couleur de la personne connectée | C'est le chiffre à voir en premier, et la seule grande surface de couleur de l'écran |
+| 2026-12-24 | Barre du plafond sous le bloc du total, sur fond blanc | Le rouge du dépassement ne se lit pas sur la couleur d'une personne |
 
 ## Remplacées
 
