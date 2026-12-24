@@ -9,7 +9,7 @@ const { transport, fromStep, toStep, isDirect } = defineProps<{
   isDirect: boolean
   editable: boolean
 }>()
-defineEmits<{ edit: [] }>()
+defineEmits<{ edit: [], delete: [] }>()
 
 const title = computed(() => {
   const label = TRANSPORT_LABELS[transport.type]
@@ -66,6 +66,7 @@ const duration = computed(() => {
       v-if="editable"
       :transport-name="name"
       @edit="$emit('edit')"
+      @delete="$emit('delete')"
     />
   </div>
 </template>

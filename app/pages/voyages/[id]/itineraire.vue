@@ -4,13 +4,14 @@ import type { Transport, TransportInput } from '#shared/types/transport'
 
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
-const { data: transports, error: transportsError, createTransport, updateTransport } = useTransports()
+const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
 const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
 const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
 const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
+const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -61,6 +62,7 @@ const title = computed(() => {
         @delete="openDeletion"
         @add-transport="openTransportAdding"
         @edit-transport="openTransportEditing"
+        @delete-transport="openTransportDeletion"
       />
     </section>
 
@@ -97,6 +99,13 @@ const title = computed(() => {
       :steps="steps"
       :transport="editedTransport"
       :save="(input: TransportInput) => updateTransport(editedTransport!, input)"
+    />
+    <ItineraryTransportDeleteModal
+      v-if="canEdit && steps && deletedTransport"
+      v-model:open="isDeletingTransport"
+      :steps="steps"
+      :transport="deletedTransport"
+      :remove="deleteTransport"
     />
   </div>
 </template>

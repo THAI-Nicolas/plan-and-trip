@@ -104,6 +104,11 @@ export async function updateTransport(tripId: string, transportId: string, input
   }
 }
 
+export async function deleteTransport(tripId: string, transportId: string) {
+  const { count } = await sql`DELETE FROM transports WHERE id = ${transportId} AND trip_id = ${tripId}`
+  if (count === 0) throw createTransportNotFoundError()
+}
+
 // Un train de 9 h 10 reste à 9 h 10 quand son étape change de fuseau.
 // Un transport dont l'arrivée passerait avant le départ garde ses instants d'origine.
 export async function keepTransportLocalTimes(tx: TransactionSql, stepId: string, oldTimezone: string, newTimezone: string) {

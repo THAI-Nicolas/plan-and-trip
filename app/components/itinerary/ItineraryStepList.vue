@@ -14,6 +14,7 @@ defineEmits<{
   delete: [step: Step]
   addTransport: [fromStep: Step]
   editTransport: [transport: Transport]
+  deleteTransport: [transport: Transport]
 }>()
 
 const ANIMATION_MS = 150
@@ -88,6 +89,7 @@ function moveStep(step: Step, newIndex: number) {
           :index="index"
           :editable="editable"
           @edit="$emit('editTransport', $event)"
+          @delete="$emit('deleteTransport', $event)"
         />
       </li>
     </VueDraggable>

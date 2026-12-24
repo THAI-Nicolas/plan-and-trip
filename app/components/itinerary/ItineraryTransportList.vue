@@ -3,7 +3,7 @@ import type { Step } from '#shared/types/step'
 import type { Transport } from '#shared/types/transport'
 
 const { transports, steps, index } = defineProps<{ transports: Transport[], steps: Step[], index: number, editable: boolean }>()
-defineEmits<{ edit: [transport: Transport] }>()
+defineEmits<{ edit: [transport: Transport], delete: [transport: Transport] }>()
 
 const items = computed(() => {
   const fromStep = steps[index]!
@@ -31,6 +31,7 @@ const items = computed(() => {
         v-bind="item"
         :editable="editable"
         @edit="$emit('edit', item.transport)"
+        @delete="$emit('delete', item.transport)"
       />
     </li>
   </ul>

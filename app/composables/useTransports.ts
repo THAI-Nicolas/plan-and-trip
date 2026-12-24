@@ -14,5 +14,10 @@ export function useTransports() {
     await request.refresh()
   }
 
-  return { ...request, createTransport, updateTransport }
+  async function deleteTransport({ id }: Transport) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
+  return { ...request, createTransport, updateTransport, deleteTransport }
 }
