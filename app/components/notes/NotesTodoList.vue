@@ -2,6 +2,7 @@
 import type { Todo } from '#shared/types/todo'
 
 defineProps<{ todos?: Todo[] }>()
+defineEmits<{ toggle: [todo: Todo, isDone: boolean] }>()
 </script>
 
 <template>
@@ -13,7 +14,10 @@ defineProps<{ todos?: Todo[] }>()
       v-for="todo in todos"
       :key="todo.id"
     >
-      <NotesTodo :todo="todo" />
+      <NotesTodo
+        :todo="todo"
+        @toggle="$emit('toggle', todo, $event)"
+      />
     </li>
   </ul>
   <UEmpty

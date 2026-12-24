@@ -47,6 +47,9 @@ export default defineAppConfig({
     selectMenu: { ...field, slots: touchItem },
     inputMenu: { ...field, slots: touchItem },
     dropdownMenu: { slots: { ...touchItem, itemDescription: 'font-normal' } },
+    checkbox: {
+      slots: { base: 'ring-primary/60' }
+    },
     formField: {
       slots: { label: 'font-semibold text-highlighted' },
       variants: {

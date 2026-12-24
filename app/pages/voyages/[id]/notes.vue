@@ -1,16 +1,36 @@
 <script setup lang="ts">
+import type { Todo } from '#shared/types/todo'
+
 useHead({ title: 'Notes du voyage' })
 
 const { data: trip } = useTrip()
-const { data: todos, error, createTodo } = useTodos()
+const { data: todos, error, createTodo, setTodoDone } = useTodos()
 
+const toast = useToast()
+
+const title = computed(() => {
+  if (!todos.value?.length) return 'Tâches'
+  const remaining = todos.value.filter(({ isDone }) => !isDone).length
+  if (!remaining) return 'Tout est fait'
+  return remaining > 1 ? `${remaining} tâches à faire` : '1 tâche à faire'
+})
 const isGroup = computed(() => !!trip.value && trip.value.members.length > 1)
+
+async function onToggle(todo: Todo, isDone: boolean) {
+  try {
+    await setTodoDone(todo, isDone)
+  } catch (error) {
+    toast.add({ title: getApiErrorMessage(error), color: 'error' })
+  }
+}
 </script>
 
 <template>
   <section class="flex max-w-2xl flex-col gap-4">
     <div class="flex flex-col gap-1">
-      <h2>Tâches</h2>
+      <h2 aria-live="polite">
+        {{ title }}
+      </h2>
       <p
         v-if="isGroup"
         class="text-muted"
@@ -27,7 +47,10 @@ const isGroup = computed(() => !!trip.value && trip.value.members.length > 1)
     />
     <template v-else>
       <NotesTodoAddForm :add="createTodo" />
-      <NotesTodoList :todos="todos" />
+      <NotesTodoList
+        :todos="todos"
+        @toggle="onToggle"
+      />
     </template>
   </section>
 </template>
