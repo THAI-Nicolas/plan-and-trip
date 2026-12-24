@@ -30,7 +30,7 @@
 - [x] Upload d'avatar (vérification du type et de la taille, stockage hors repo, initiales par défaut)
 - [x] Mes voyages : liste, création, modification, suppression
 - [x] Galerie d'images de couverture des voyages (libres de droits, mêmes fichiers que la OnePage dans `app/assets/img/landing`, choix dans le formulaire)
-- [ ] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
+- [x] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
 - [ ] Activités : CRUD, catégories
