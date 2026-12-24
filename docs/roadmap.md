@@ -32,7 +32,7 @@
 - [x] Galerie d'images de couverture des voyages (libres de droits, mêmes fichiers que la OnePage dans `app/assets/img/landing`, choix dans le formulaire)
 - [x] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [x] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer, « Monter » et « Descendre »), avertissements de dates
-- [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
+- [x] Transports : CRUD, trajet / transport local, avertissement de cohérence
 - [ ] Activités : CRUD, catégories
 - [ ] Todos privés
 - [x] **Premier déploiement sur le VPS** (Node + systemd + Nginx + HTTPS + PostgreSQL)
@@ -196,3 +196,5 @@
 | 2026-12-24 | Étape : l'heure saisie est celle du lieu. Le navigateur l'envoie sans fuseau, le serveur trouve le fuseau et enregistre l'instant exact | 14 h à Tokyo reste 14 h, même saisi depuis Paris. Le serveur ne fait pas confiance à un fuseau envoyé |
 | 2026-12-24 | Ordre des étapes : glisser-déposer par le numéro, ou « Monter » et « Descendre » dans le menu « … ». La page envoie aussi l'ordre qu'elle affichait, refusé s'il a changé entre-temps | Le menu suffit au clavier et sur mobile. L'ordre lu sert de version, sans colonne en plus |
 | 2026-12-24 | Avertissement de dates : une étape est signalée si elle commence avant la fin de la dernière étape datée qui la précède. Tous les membres le voient | Couvre l'ordre inversé et les dates qui se chevauchent. Une étape sans date n'est jamais signalée |
+| 2026-12-24 | Transport : l'heure de départ est celle du lieu de départ, l'heure d'arrivée celle du lieu d'arrivée. Si une étape change de lieu, l'heure sur place est gardée, sauf si l'arrivée passait avant le départ | Un billet indique toujours l'heure locale. La durée affichée tient compte du décalage |
+| 2026-12-24 | Un transport s'ajoute depuis le menu « … » de son étape de départ et s'affiche sous elle. Il est signalé si ses deux étapes ne se suivent pas dans l'ordre du voyage | L'étape suivante est déjà choisie comme arrivée. L'avertissement couvre aussi un trajet dans le mauvais sens |

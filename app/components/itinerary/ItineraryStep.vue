@@ -38,16 +38,10 @@ const nights = computed(() => countNights(step))
       <p class="text-muted">
         {{ dates }}
       </p>
-      <p
+      <ItineraryWarning
         v-if="warning"
-        class="flex gap-2 font-medium text-highlighted"
-      >
-        <UIcon
-          name="i-lucide-triangle-alert"
-          class="mt-1 size-4 shrink-0"
-        />
-        <span class="min-w-0 wrap-anywhere">{{ warning }}</span>
-      </p>
+        :message="warning"
+      />
       <p
         v-if="step.notes"
         class="whitespace-pre-line wrap-anywhere"

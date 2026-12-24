@@ -48,6 +48,10 @@ const duration = computed(() => {
         >
           {{ times }}
         </p>
+        <ItineraryWarning
+          v-if="toStep && !isDirect"
+          message="Les étapes de ce trajet ne se suivent pas."
+        />
         <p
           v-if="transport.reference"
           class="wrap-anywhere"
