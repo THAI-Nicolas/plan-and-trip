@@ -5,6 +5,7 @@ import type { Transport, TransportInput } from '#shared/types/transport'
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
 const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
+const { data: activities, error: activitiesError } = useActivities()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
@@ -41,7 +42,7 @@ const title = computed(() => {
         />
       </div>
       <UAlert
-        v-if="stepsError || transportsError"
+        v-if="stepsError || transportsError || activitiesError"
         color="error"
         variant="subtle"
         role="alert"
@@ -54,8 +55,9 @@ const title = computed(() => {
       />
       <ItineraryStepList
         v-else
-        :steps="transports && steps"
+        :steps="transports && activities && steps"
         :transports="transports"
+        :activities="activities"
         :editable="canEdit"
         :reorder="reorderSteps"
         @edit="openEditing"
