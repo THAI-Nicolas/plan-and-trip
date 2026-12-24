@@ -312,7 +312,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
 
-**Créer un voyage** — « Où vas-tu ? » en premier : on ajoute un ou plusieurs lieux, puis la date de début, qui permet de régler les nuits de chaque étape. Le nom est proposé d'après les lieux et reste modifiable. Quatre images de couverture. La création mène à l'itinéraire, déjà rempli. La saisie est gardée si on quitte la page, jusqu'à la déconnexion.
+**Créer un voyage** — « Où vas-tu ? » en premier : on ajoute un ou plusieurs lieux, puis la date de début, qui permet de régler les nuits de chaque étape. Le nom est proposé d'après les lieux et reste modifiable. Quatre images de couverture. Sur ordinateur, un aperçu à droite montre la photo, et le nom, les dates et les nuits en grand sur la couleur de la personne. La création mène à l'itinéraire, déjà rempli. La saisie est gardée si on quitte la page, jusqu'à la déconnexion.
 
 **Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 
