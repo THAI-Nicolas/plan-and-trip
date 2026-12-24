@@ -1,4 +1,4 @@
-import type { Step, StepInput } from '#shared/types/step'
+import type { Step, StepInput, StepLinkedItems } from '#shared/types/step'
 
 export function useSteps() {
   const tripPath = `/api/trips/${useRoute().params.id}`
@@ -18,5 +18,12 @@ export function useSteps() {
     await refreshStepsAndTrip()
   }
 
-  return { ...request, createStep, updateStep }
+  const loadLinkedItems = ({ id }: Step) => $fetch<StepLinkedItems>(`${path}/${id}/linked-items`)
+
+  async function deleteStep({ id }: Step) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await refreshStepsAndTrip()
+  }
+
+  return { ...request, createStep, updateStep, loadLinkedItems, deleteStep }
 }

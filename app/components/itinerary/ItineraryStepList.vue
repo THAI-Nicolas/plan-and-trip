@@ -2,7 +2,7 @@
 import type { Step } from '#shared/types/step'
 
 defineProps<{ steps?: Step[], editable: boolean }>()
-defineEmits<{ edit: [step: Step] }>()
+defineEmits<{ edit: [step: Step], delete: [step: Step] }>()
 </script>
 
 <template>
@@ -17,6 +17,7 @@ defineEmits<{ edit: [step: Step] }>()
           :number="index + 1"
           :editable="editable"
           @edit="$emit('edit', step)"
+          @delete="$emit('delete', step)"
         />
       </li>
     </template>

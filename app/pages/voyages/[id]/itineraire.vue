@@ -2,11 +2,13 @@
 import type { Step, StepInput } from '#shared/types/step'
 
 const { data: trip } = useTrip()
-const { data: steps, error, createStep, updateStep } = useSteps()
+const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep } = useSteps()
 
 const isAdding = ref(false)
 const isEditing = ref(false)
 const editedStep = ref<Step>()
+const isDeleting = ref(false)
+const deletedStep = ref<Step>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -18,6 +20,11 @@ const title = computed(() => {
 function openEditing(step: Step) {
   editedStep.value = step
   isEditing.value = true
+}
+
+function openDeletion(step: Step) {
+  deletedStep.value = step
+  isDeleting.value = true
 }
 </script>
 
@@ -57,6 +64,7 @@ function openEditing(step: Step) {
         :steps="steps"
         :editable="canEdit"
         @edit="openEditing"
+        @delete="openDeletion"
       />
     </section>
 
@@ -70,6 +78,15 @@ function openEditing(step: Step) {
       v-model:open="isEditing"
       :step="editedStep"
       :save="(input: StepInput) => updateStep(editedStep!, input)"
+    />
+    <!-- La clé évite d'afficher la liste d'une étape, encore en chargement, pour une autre -->
+    <ItineraryStepDeleteModal
+      v-if="canEdit && deletedStep"
+      :key="deletedStep.id"
+      v-model:open="isDeleting"
+      :step="deletedStep"
+      :load-linked-items="loadLinkedItems"
+      :remove="deleteStep"
     />
   </div>
 </template>

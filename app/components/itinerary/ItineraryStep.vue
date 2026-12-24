@@ -2,7 +2,7 @@
 import type { Step } from '#shared/types/step'
 
 const { step } = defineProps<{ step: Step, number: number, editable: boolean }>()
-defineEmits<{ edit: [] }>()
+defineEmits<{ edit: [], delete: [] }>()
 
 const dates = computed(() => formatStepDates(step) ?? 'Pas encore de dates')
 const nights = computed(() => countNights(step))
@@ -35,18 +35,11 @@ const nights = computed(() => countNights(step))
         {{ step.notes }}
       </p>
     </div>
-    <UTooltip
+    <ItineraryStepMenu
       v-if="editable"
-      text="Modifier"
-    >
-      <UButton
-        icon="i-lucide-pencil"
-        color="neutral"
-        variant="ghost"
-        class="-my-1 self-start"
-        :aria-label="`Modifier ${step.placeName}`"
-        @click="$emit('edit')"
-      />
-    </UTooltip>
+      :place-name="step.placeName"
+      @edit="$emit('edit')"
+      @delete="$emit('delete')"
+    />
   </div>
 </template>

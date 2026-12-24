@@ -1,5 +1,6 @@
 import type { z } from 'zod'
 import type { stepSchema, stepUpdateSchema } from '../schemas/step'
+import type { TransportMode } from '../utils/transports'
 import type { Place } from './place'
 
 export type StepForm = Omit<z.input<typeof stepSchema>, 'place'> & { place?: Place }
@@ -19,4 +20,15 @@ export interface Step<DateValue = string> {
   departureAt: DateValue | null
   notes: string | null
   version: number
+}
+
+export interface LinkedTransport {
+  type: TransportMode
+  from: string
+  to: string | null
+}
+
+export interface StepLinkedItems {
+  transports: LinkedTransport[]
+  activities: string[]
 }

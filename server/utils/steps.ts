@@ -1,5 +1,5 @@
 import type { H3Event } from 'h3'
-import type { Step, StepInput, StepUpdateInput } from '#shared/types/step'
+import type { LinkedTransport, Step, StepInput, StepLinkedItems, StepUpdateInput } from '#shared/types/step'
 import findTimezone from '@photostructure/tz-lookup'
 import { z } from 'zod'
 
@@ -7,7 +7,7 @@ const stepColumns = sql`
   id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes, version
 `
 
-const createStepNotFoundError = () => createError({ statusCode: 404, message: 'Cette étape n\'existe plus.' })
+const createStepNotFoundError = () => createError({ statusCode: 404, message: 'Cette étape n\'existe plus. Recharge la page.' })
 
 export function readStepId(event: H3Event) {
   const { data: stepId } = z.uuid().safeParse(getRouterParam(event, 'stepId'))
@@ -70,4 +70,41 @@ export async function updateStep(tripId: string, stepId: string, { place, arriva
 
   const [existingStep] = await sql`SELECT id FROM steps WHERE id = ${stepId} AND trip_id = ${tripId}`
   throw existingStep ? createConflictError() : createStepNotFoundError()
+}
+
+// Les transports et activités que la base supprime en même temps que l'étape
+export async function getStepLinkedItems(tripId: string, stepId: string): Promise<StepLinkedItems> {
+  const [transports, activities] = await Promise.all([
+    sql<LinkedTransport[]>`
+      SELECT transports.type, from_steps.place_name AS "from", to_steps.place_name AS "to"
+      FROM transports
+      JOIN steps AS from_steps ON from_steps.id = transports.from_step_id
+      LEFT JOIN steps AS to_steps ON to_steps.id = transports.to_step_id
+      WHERE transports.trip_id = ${tripId} AND ${stepId} IN (transports.from_step_id, transports.to_step_id)
+      ORDER BY transports.departure_at, transports.created_at
+    `,
+    sql<{ name: string }[]>`
+      SELECT name
+      FROM activities
+      WHERE trip_id = ${tripId} AND step_id = ${stepId}
+      ORDER BY starts_at, created_at
+    `
+  ])
+  return { transports, activities: activities.map(({ name }) => name) }
+}
+
+export async function deleteStep(tripId: string, stepId: string) {
+  await sql.begin(async (tx) => {
+    // Verrouillée avant tout : aucun membre ne peut la viser pendant sa suppression
+    const [step] = await tx`SELECT id FROM steps WHERE id = ${stepId} AND trip_id = ${tripId} FOR UPDATE`
+    if (!step) throw createStepNotFoundError()
+
+    // La base refuse de supprimer une étape visée par le statut d'un membre
+    await tx`
+      UPDATE trip_members
+      SET travel_status = 'none', target_step_id = NULL, status_updated_at = now()
+      WHERE trip_id = ${tripId} AND target_step_id = ${stepId}
+    `
+    await tx`DELETE FROM steps WHERE id = ${stepId}`
+  })
 }
