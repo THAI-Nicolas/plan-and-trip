@@ -21,5 +21,21 @@ export function useExpenses() {
     await request.refresh()
   }
 
-  return { ...request, totalCents, createExpense, updateExpense, deleteExpense }
+  // L'un après l'autre : deux clics rapides arrivent au serveur dans le bon ordre
+  let lastSaving = Promise.resolve()
+
+  async function setExpenseChecked({ id }: Expense, isChecked: boolean) {
+    request.data.value = request.data.value?.map(expense => expense.id === id ? { ...expense, isChecked } : expense)
+
+    const saving = lastSaving.then(() => $fetch<undefined>(`${path}/${id}/checked`, { method: 'PUT', body: { isChecked } }))
+    lastSaving = saving.catch(() => {})
+    try {
+      await saving
+    } catch (error) {
+      await request.refresh()
+      throw error
+    }
+  }
+
+  return { ...request, totalCents, createExpense, updateExpense, deleteExpense, setExpenseChecked }
 }

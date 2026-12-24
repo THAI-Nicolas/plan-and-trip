@@ -9,4 +9,5 @@ export type LinkedItem = NonNullable<ExpenseInput['linkedItem']>
 
 export interface Expense extends ExpenseInput {
   id: string
+  isChecked: boolean
 }

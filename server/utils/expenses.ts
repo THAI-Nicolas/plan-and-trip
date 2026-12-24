@@ -16,7 +16,7 @@ export function getExpenses(tripId: string, userId: string) {
   // spent_on en texte : le pilote en ferait une date avec un fuseau
   return sql<Expense[]>`
     SELECT
-      id, label, amount_cents, category, subcategory, spent_on::text,
+      id, label, amount_cents, category, subcategory, is_checked, spent_on::text,
       booking_reference, address, notes,
       CASE
         WHEN step_id IS NOT NULL THEN json_build_object('type', 'step', 'id', step_id)
@@ -89,6 +89,15 @@ export async function updateExpense(tripId: string, expenseId: string, userId: s
 export async function deleteExpense(tripId: string, expenseId: string, userId: string) {
   const { count } = await sql`
     DELETE FROM expenses
+    WHERE id = ${expenseId} AND trip_id = ${tripId} AND user_id = ${userId}
+  `
+  if (count === 0) throw createExpenseNotFoundError()
+}
+
+export async function setExpenseChecked(tripId: string, expenseId: string, userId: string, isChecked: boolean) {
+  const { count } = await sql`
+    UPDATE expenses
+    SET is_checked = ${isChecked}
     WHERE id = ${expenseId} AND trip_id = ${tripId} AND user_id = ${userId}
   `
   if (count === 0) throw createExpenseNotFoundError()

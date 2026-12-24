@@ -37,3 +37,5 @@ export const expenseSchema = z
     path: ['subcategory'],
     error: 'Ce type ne correspond pas à la catégorie.'
   })
+
+export const expenseCheckedSchema = z.object({ isChecked: z.boolean(OUTDATED_PAGE) })

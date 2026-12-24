@@ -6,18 +6,28 @@ useHead({ title: 'Budget du voyage' })
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
-const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense } = useExpenses()
+const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense, setExpenseChecked } = useExpenses()
 const itineraryItems = useItineraryItems()
 
 const isAdding = ref(false)
 const { item: editedExpense, isOpen: isEditing, open: openEditing } = usePanel<Expense>()
 const { item: deletedExpense, isOpen: isDeleting, open: openDeletion } = usePanel<Expense>()
 
+const toast = useToast()
+
 const title = computed(() => {
   const count = expenses.value?.length
   if (!count) return 'Dépenses'
   return count > 1 ? `${count} dépenses` : '1 dépense'
 })
+
+async function onToggle(expense: Expense, isChecked: boolean) {
+  try {
+    await setExpenseChecked(expense, isChecked)
+  } catch (error) {
+    toast.add({ title: getApiErrorMessage(error), color: 'error' })
+  }
+}
 </script>
 
 <template>
@@ -57,6 +67,7 @@ const title = computed(() => {
           v-else
           :expenses="expenses"
           :itinerary-items="itineraryItems"
+          @toggle="onToggle"
           @edit="openEditing"
           @delete="openDeletion"
         />
