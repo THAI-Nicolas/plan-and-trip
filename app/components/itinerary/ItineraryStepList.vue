@@ -14,6 +14,7 @@ const { steps = [], transports = [], activities = [], editable, reorder } = defi
 defineEmits<{
   edit: [step: Step]
   delete: [step: Step]
+  addActivity: [step: Step]
   addTransport: [fromStep: Step]
   editTransport: [transport: Transport]
   deleteTransport: [transport: Transport]
@@ -78,6 +79,7 @@ function moveStep(step: Step, newIndex: number) {
               :can-move-up="!isReordering && index > 0"
               :can-move-down="!isReordering && index < steps.length - 1"
               @edit="$emit('edit', step)"
+              @add-activity="$emit('addActivity', step)"
               @add-transport="$emit('addTransport', step)"
               @move-up="moveStep(step, index - 1)"
               @move-down="moveStep(step, index + 1)"

@@ -8,7 +8,7 @@ const { steps } = defineProps<{ steps: Step[] }>()
 const form = defineModel<TransportForm>({ required: true })
 
 const typeItems = TRANSPORT_MODES.map(mode => ({ label: TRANSPORT_LABELS[mode], value: mode, icon: TRANSPORT_ICONS[mode] }))
-const departureItems = computed(() => steps.map(({ id, placeName }, index) => ({ label: `${index + 1}. ${placeName}`, value: id })))
+const departureItems = computed(() => getStepItems(steps))
 const arrivalItems = computed(() => [...departureItems.value, { label: 'Sur place', value: null }])
 
 const timeFields = computed(() => form.value.toStepId

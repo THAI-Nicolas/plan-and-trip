@@ -5,11 +5,12 @@ import type { Transport, TransportInput } from '#shared/types/transport'
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
 const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
-const { data: activities, error: activitiesError } = useActivities()
+const { data: activities, error: activitiesError, createActivity } = useActivities()
 
 const isAdding = ref(false)
 const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
 const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
+const { item: activityStep, isOpen: isAddingActivity, open: openActivityAdding } = usePanel<Step>()
 const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
 const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
 const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
@@ -62,6 +63,7 @@ const title = computed(() => {
         :reorder="reorderSteps"
         @edit="openEditing"
         @delete="openDeletion"
+        @add-activity="openActivityAdding"
         @add-transport="openTransportAdding"
         @edit-transport="openTransportEditing"
         @delete-transport="openTransportDeletion"
@@ -87,6 +89,13 @@ const title = computed(() => {
       :step="deletedStep"
       :load-linked-items="loadLinkedItems"
       :remove="deleteStep"
+    />
+    <ItineraryActivitySlideover
+      v-if="canEdit && steps && activityStep"
+      v-model:open="isAddingActivity"
+      :steps="steps"
+      :step="activityStep"
+      :save="createActivity"
     />
     <ItineraryTransportSlideover
       v-if="canEdit && steps && transportOrigin"

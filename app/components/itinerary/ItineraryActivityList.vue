@@ -8,6 +8,11 @@ const isOpen = ref(false)
 
 const items = computed(() => activities.filter(({ stepId }) => stepId === step.id))
 const label = computed(() => items.value.length > 1 ? `${items.value.length} activités` : '1 activité')
+
+// Une activité qu'on vient d'ajouter doit se voir, même si la liste était repliée
+watch(() => items.value.length, (count, previousCount) => {
+  if (count > previousCount) isOpen.value = true
+})
 </script>
 
 <template>
