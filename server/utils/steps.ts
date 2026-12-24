@@ -8,7 +8,9 @@ const stepColumns = sql`
   id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes, version
 `
 
-const createStepNotFoundError = () => createError({ statusCode: 404, message: 'Cette étape n\'existe plus. Recharge la page.' })
+export function createStepNotFoundError() {
+  return createError({ statusCode: 404, message: 'Cette étape n\'existe plus. Recharge la page.' })
+}
 
 export function readStepId(event: H3Event) {
   const { data: stepId } = z.uuid().safeParse(getRouterParam(event, 'stepId'))
