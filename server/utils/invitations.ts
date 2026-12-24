@@ -35,6 +35,23 @@ export function createInvitation(tripId: string, userId: string, { role }: Invit
   })
 }
 
+export async function revokeInvitation(tripId: string, invitationId: string | undefined, userId: string, role: TripRole) {
+  const [invitation] = invitationId
+    ? await sql<{ id: string, createdBy: string }[]>`
+        SELECT id, created_by
+        FROM trip_invitations
+        WHERE id = ${invitationId} AND trip_id = ${tripId} AND revoked_at IS NULL
+      `
+    : []
+
+  if (!invitation) throw createError({ statusCode: 404, message: 'Ce lien est déjà désactivé.' })
+  if (invitation.createdBy !== userId && !canDo(role, 'revokeAnyInvitation')) {
+    throw createError({ statusCode: 403, message: 'Tu peux désactiver seulement les liens que tu as créés.' })
+  }
+
+  await sql`UPDATE trip_invitations SET revoked_at = now() WHERE id = ${invitation.id}`
+}
+
 export async function requireInvitation(event: H3Event, userId: string) {
   const limits = [{ key: `invitation:${userId}`, max: 20, windowMinutes: 15 }]
   reserveAttempt(event, limits)

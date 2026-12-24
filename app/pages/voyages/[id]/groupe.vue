@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import type { Invitation } from '#shared/types/invitation'
+
 useHead({ title: 'Groupe du voyage' })
 
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 
 const canInvite = computed(() => !!trip.value && canDo(trip.value.role, 'invite'))
-const { data: invitations, error, createInvitation } = useInvitations(canInvite)
+const canRevokeAll = computed(() => !!trip.value && canDo(trip.value.role, 'revokeAnyInvitation'))
+const { data: invitations, error, createInvitation, revokeInvitation } = useInvitations(canInvite)
 
 const isInviting = ref(false)
+const { item: revokedInvitation, isOpen: isRevoking, open: openRevocation } = usePanel<Invitation>()
 const members = computed(() => trip.value?.members ?? [])
 const memberLimit = computed(() => PLAN_MEMBER_LIMITS[trip.value?.ownerPlan ?? 'free'])
 const isFull = computed(() => members.value.length >= memberLimit.value)
@@ -64,13 +68,23 @@ const title = computed(() => {
       class="flex max-w-2xl flex-col gap-4"
     >
       <h2>Liens d'invitation</h2>
-      <GroupInvitationList :invitations="invitations" />
+      <GroupInvitationList
+        :invitations="invitations"
+        :can-revoke-all="canRevokeAll"
+        @revoke="openRevocation"
+      />
     </section>
 
     <GroupInviteSlideover
       v-if="canInvite"
       v-model:open="isInviting"
       :create="createInvitation"
+    />
+    <GroupInvitationRevokeModal
+      v-if="revokedInvitation"
+      v-model:open="isRevoking"
+      :invitation="revokedInvitation"
+      :revoke="revokeInvitation"
     />
   </div>
 </template>

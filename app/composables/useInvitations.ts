@@ -10,5 +10,10 @@ export function useInvitations(enabled: MaybeRefOrGetter<boolean>) {
     return invitation
   }
 
-  return { ...request, createInvitation }
+  async function revokeInvitation({ id }: Invitation) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
+  return { ...request, createInvitation, revokeInvitation }
 }

@@ -12,7 +12,8 @@ const ALLOWED_ROLES = {
   updateTrip: ['owner', 'editor'],
   deleteTrip: ['owner'],
   updateItinerary: ['owner', 'editor'],
-  invite: ['owner', 'editor']
+  invite: ['owner', 'editor'],
+  revokeAnyInvitation: ['owner']
 } satisfies Record<string, TripRole[]>
 
 export type TripAction = keyof typeof ALLOWED_ROLES
