@@ -15,10 +15,16 @@ const backLink = computed(() => route.path === settingsPath.value
 </script>
 
 <template>
-  <header class="flex flex-col items-start gap-3">
-    <UiBackLink v-bind="backLink" />
-    <div class="flex w-full items-end justify-between gap-4">
-      <div class="flex min-w-0 flex-col gap-1">
+  <header class="grid gap-4 lg:grid-cols-[42rem_minmax(0,1fr)] lg:gap-10">
+    <TripCoverImage
+      :cover="trip.cover"
+      sizes="(min-width: 64rem) 32rem, 100vw"
+      loading="eager"
+      class="h-32 rounded-lg sm:h-52 lg:order-last"
+    />
+    <div class="flex min-w-0 flex-col items-start gap-3">
+      <UiBackLink v-bind="backLink" />
+      <div class="flex flex-col gap-1">
         <h1 class="wrap-anywhere">
           {{ trip.name }}
         </h1>
@@ -26,11 +32,10 @@ const backLink = computed(() => route.path === settingsPath.value
           {{ dates }}
         </p>
       </div>
-      <div class="flex shrink-0 items-center gap-4">
+      <div class="flex w-full items-center gap-3 lg:mt-auto">
         <TripMembers
-          v-if="isGroup"
           :members="trip.members"
-          class="hidden sm:inline-flex"
+          :class="isGroup && 'max-sm:hidden'"
         />
         <UTooltip text="Paramètres du voyage">
           <UButton
@@ -41,6 +46,7 @@ const backLink = computed(() => route.path === settingsPath.value
             active-variant="soft"
             size="lg"
             aria-label="Paramètres du voyage"
+            class="ms-auto"
           />
         </UTooltip>
       </div>

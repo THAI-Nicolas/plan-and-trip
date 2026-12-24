@@ -98,6 +98,7 @@
 | 2026-12-24 | Barre du plafond sous le bloc du total, sur fond blanc | Le rouge du dépassement ne se lit pas sur la couleur d'une personne |
 | 2026-12-24 | Étape : l'heure d'arrivée et de départ est facultative. Deux colonnes disent si elle est connue. Sans heure, l'arrivée est enregistrée au début du jour et le départ à sa fin | On connaît souvent le jour avant l'heure. Une heure inventée déclencherait de faux avertissements |
 | 2026-12-24 | Créer un voyage : une page au lieu d'un panneau, avec le voyage et ses étapes enregistrés en une fois. On commence par les lieux, le nom est proposé, et on donne des nuits plutôt que des dates | Le voyage créé n'est plus vide. Une seule date suffit pour tout le voyage. C'est ce que font Wanderlog et Stippl |
+| 2026-12-25 | Image de couverture affichée dans l'en-tête du voyage, sur tous les onglets | Choisie à la création, elle disparaissait une fois le voyage ouvert. Chaque voyage garde son ambiance |
 
 ## Remplacées
 
