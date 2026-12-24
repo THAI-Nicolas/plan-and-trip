@@ -2,7 +2,7 @@
 import type { DropdownMenuItem } from '@nuxt/ui'
 
 const { canMoveUp, canMoveDown } = defineProps<{ placeName: string, canMoveUp: boolean, canMoveDown: boolean }>()
-const emit = defineEmits<{ edit: [], moveUp: [], moveDown: [], delete: [] }>()
+const emit = defineEmits<{ edit: [], addTransport: [], moveUp: [], moveDown: [], delete: [] }>()
 
 const trigger = useTemplateRef('trigger')
 let openPanel: (() => void) | null = null
@@ -10,6 +10,9 @@ let openPanel: (() => void) | null = null
 const items = computed<DropdownMenuItem[][]>(() => [
   [
     { label: 'Modifier', onSelect: () => { openPanel = () => emit('edit') } },
+    { label: 'Ajouter un transport', onSelect: () => { openPanel = () => emit('addTransport') } }
+  ],
+  [
     { label: 'Monter', disabled: !canMoveUp, onSelect: () => emit('moveUp') },
     { label: 'Descendre', disabled: !canMoveDown, onSelect: () => emit('moveDown') }
   ],

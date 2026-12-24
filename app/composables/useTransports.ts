@@ -1,6 +1,13 @@
-import type { Transport } from '#shared/types/transport'
+import type { Transport, TransportInput } from '#shared/types/transport'
 
 export function useTransports() {
   const path = `/api/trips/${useRoute().params.id}/transports`
-  return useFetch<Transport[]>(path, { key: path })
+  const request = useFetch<Transport[]>(path, { key: path })
+
+  async function createTransport(input: TransportInput) {
+    await $fetch(path, { method: 'POST', body: input })
+    await request.refresh()
+  }
+
+  return { ...request, createTransport }
 }

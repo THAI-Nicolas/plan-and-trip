@@ -3,13 +3,12 @@ import type { Step, StepInput } from '#shared/types/step'
 
 const { data: trip } = useTrip()
 const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
-const { data: transports, error: transportsError } = useTransports()
+const { data: transports, error: transportsError, createTransport } = useTransports()
 
 const isAdding = ref(false)
-const isEditing = ref(false)
-const editedStep = ref<Step>()
-const isDeleting = ref(false)
-const deletedStep = ref<Step>()
+const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
+const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
+const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -17,16 +16,6 @@ const title = computed(() => {
   if (!count) return 'Itinéraire'
   return count > 1 ? `${count} étapes` : '1 étape'
 })
-
-function openEditing(step: Step) {
-  editedStep.value = step
-  isEditing.value = true
-}
-
-function openDeletion(step: Step) {
-  deletedStep.value = step
-  isDeleting.value = true
-}
 </script>
 
 <template>
@@ -68,6 +57,7 @@ function openDeletion(step: Step) {
         :reorder="reorderSteps"
         @edit="openEditing"
         @delete="openDeletion"
+        @add-transport="openTransportAdding"
       />
     </section>
 
@@ -90,6 +80,13 @@ function openDeletion(step: Step) {
       :step="deletedStep"
       :load-linked-items="loadLinkedItems"
       :remove="deleteStep"
+    />
+    <ItineraryTransportSlideover
+      v-if="canEdit && steps && transportOrigin"
+      v-model:open="isAddingTransport"
+      :steps="steps"
+      :from-step="transportOrigin"
+      :save="createTransport"
     />
   </div>
 </template>
