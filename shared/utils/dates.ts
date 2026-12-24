@@ -102,6 +102,23 @@ export function formatActivityTimes({ startsAt, endsAt }: ActivityTimes, timezon
   return null
 }
 
+// L'heure est précisée : une visite le matin d'une arrivée à 14 h est au bon jour, mais trop tôt
+export function getActivityDatesWarning({ startsAt, endsAt }: ActivityTimes, { arrivalAt, departureAt, timezone }: StepDates) {
+  const start = startsAt ?? endsAt
+  const end = endsAt ?? startsAt
+  if (!start || !end) return null
+
+  if (arrivalAt && Date.parse(start) < Date.parse(arrivalAt)) {
+    const { day, time } = getMoment(arrivalAt, timezone)
+    return `Cette activité commence avant l'arrivée du ${day} à ${time}.`
+  }
+  if (departureAt && Date.parse(end) > Date.parse(departureAt)) {
+    const { day, time } = getMoment(departureAt, timezone)
+    return `Cette activité finit après le départ du ${day} à ${time}.`
+  }
+  return null
+}
+
 // « 1 h 35 », ou « 2 j 4 h » à partir d'un jour
 export function formatDuration(start: string, end: string) {
   const minutes = Math.round((Date.parse(end) - Date.parse(start)) / MINUTE)

@@ -33,7 +33,7 @@
 - [x] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
 - [x] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer, « Monter » et « Descendre »), avertissements de dates
 - [x] Transports : CRUD, trajet / transport local, avertissement de cohérence
-- [ ] Activités : CRUD, catégories
+- [x] Activités : CRUD, catégories, avertissement de dates
 - [ ] Todos privés
 - [x] **Premier déploiement sur le VPS** (Node + systemd + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et systemd lancer une seule instance
@@ -198,3 +198,5 @@
 | 2026-12-24 | Avertissement de dates : une étape est signalée si elle commence avant la fin de la dernière étape datée qui la précède. Tous les membres le voient | Couvre l'ordre inversé et les dates qui se chevauchent. Une étape sans date n'est jamais signalée |
 | 2026-12-24 | Transport : l'heure de départ est celle du lieu de départ, l'heure d'arrivée celle du lieu d'arrivée. Si une étape change de lieu, l'heure sur place est gardée, sauf si l'arrivée passait avant le départ | Un billet indique toujours l'heure locale. La durée affichée tient compte du décalage |
 | 2026-12-24 | Un transport s'ajoute depuis le menu « … » de son étape de départ et s'affiche sous elle. Il est signalé si ses deux étapes ne se suivent pas dans l'ordre du voyage | L'étape suivante est déjà choisie comme arrivée. L'avertissement couvre aussi un trajet dans le mauvais sens |
+| 2026-12-24 | Activité : ajoutée depuis le menu « … » de son étape, à l'heure du lieu, et déplaçable vers une autre étape. Les activités sont repliées sous l'étape, puis dépliées après un ajout | L'itinéraire reste court. Un ajout se voit tout de suite |
+| 2026-12-24 | Une activité est signalée si elle commence avant l'arrivée à l'étape ou finit après le départ, à l'heure près. Le bouton qui déplie la liste l'annonce aussi | Repliée, la liste cacherait l'avertissement |

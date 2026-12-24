@@ -2,7 +2,7 @@
 import type { Activity } from '#shared/types/activity'
 import type { Step } from '#shared/types/step'
 
-const { activity, step } = defineProps<{ activity: Activity, step: Step, editable: boolean }>()
+const { activity, step } = defineProps<{ activity: Activity, step: Step, warning: string | null, editable: boolean }>()
 defineEmits<{ edit: [], delete: [] }>()
 
 const times = computed(() => formatActivityTimes(activity, step.timezone))
@@ -16,6 +16,10 @@ const times = computed(() => formatActivityTimes(activity, step.timezone))
     :times="times"
     :notes="activity.notes"
   >
+    <ItineraryWarning
+      v-if="warning"
+      :message="warning"
+    />
     <p
       v-if="activity.address"
       class="wrap-anywhere"

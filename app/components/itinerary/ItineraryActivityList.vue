@@ -7,8 +7,15 @@ defineEmits<{ edit: [activity: Activity], delete: [activity: Activity] }>()
 
 const isOpen = ref(false)
 
-const items = computed(() => activities.filter(({ stepId }) => stepId === step.id))
-const label = computed(() => items.value.length > 1 ? `${items.value.length} activités` : '1 activité')
+const items = computed(() => activities
+  .filter(({ stepId }) => stepId === step.id)
+  .map(activity => ({ activity, warning: getActivityDatesWarning(activity, step) })))
+const hasWarning = computed(() => items.value.some(({ warning }) => warning))
+// Repliée, la liste cacherait ses avertissements : le bouton les annonce
+const label = computed(() => {
+  const count = items.value.length > 1 ? `${items.value.length} activités` : '1 activité'
+  return hasWarning.value ? `${count}, dates à vérifier` : count
+})
 
 // Une activité qu'on vient d'ajouter ou de changer d'étape doit se voir, même si la liste était repliée
 watch(() => items.value.length, (count, previousCount) => {
@@ -24,6 +31,7 @@ watch(() => items.value.length, (count, previousCount) => {
   >
     <UButton
       :label="label"
+      :icon="hasWarning ? 'i-lucide-triangle-alert' : undefined"
       color="neutral"
       variant="ghost"
       trailing-icon="i-lucide-chevron-down"
@@ -33,12 +41,13 @@ watch(() => items.value.length, (count, previousCount) => {
     <template #content>
       <ul class="flex flex-col gap-4 pt-2 pb-6">
         <li
-          v-for="activity in items"
+          v-for="{ activity, warning } in items"
           :key="activity.id"
         >
           <ItineraryActivity
             :activity="activity"
             :step="step"
+            :warning="warning"
             :editable="editable"
             @edit="$emit('edit', activity)"
             @delete="$emit('delete', activity)"
