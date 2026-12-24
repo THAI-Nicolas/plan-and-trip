@@ -101,7 +101,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Liste ordonnée** (colonne `position`), réordonnée par **glisser-déposer**, ou avec « Monter » et « Descendre » dans le menu « … » de l'étape.
 - Un voyage peut n'avoir **qu'une seule étape**.
 - Si l'ordre contredit les dates (étape placée avant une étape antérieure), on **affiche un avertissement**, on ne bloque pas.
-- Les dates d'arrivée et de départ sont **facultatives** (on peut ajouter une étape avant de connaître ses dates). Si les deux sont renseignées, le départ est après l'arrivée.
+- Les dates d'arrivée et de départ sont **facultatives** (on peut ajouter une étape avant de connaître ses dates). Si les deux sont renseignées, le départ est après l'arrivée. On peut donner un jour sans heure : les avertissements comparent alors les jours, pas les heures.
 - **Supprimer une étape** supprime ses activités et les transports qui partent d'elle ou y arrivent. Avant de confirmer, l'interface liste ces éléments. Les dépenses liées à l'étape sont gardées, sans lien.
 - Géocodage : champ avec autocomplétion → route serveur `/api/geocode` → Photon, avec cache en base. Le front n'appelle jamais Photon directement.
 

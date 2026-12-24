@@ -13,11 +13,11 @@ const texts = computed(() => step
 function createForm(): StepForm {
   if (!step) return { place: undefined, arrivalAt: null, departureAt: null, notes: null }
 
-  const { placeName, country, latitude, longitude, timezone, arrivalAt, departureAt, notes } = step
+  const { placeName, country, latitude, longitude, timezone, arrivalAt, departureAt, hasArrivalTime, hasDepartureTime, notes } = step
   return {
     place: { name: placeName, region: null, country, latitude, longitude },
-    arrivalAt: arrivalAt && toLocalDateTime(arrivalAt, timezone),
-    departureAt: departureAt && toLocalDateTime(departureAt, timezone),
+    arrivalAt: arrivalAt && (hasArrivalTime ? toLocalDateTime : getLocalDay)(arrivalAt, timezone),
+    departureAt: departureAt && (hasDepartureTime ? toLocalDateTime : getLocalDay)(departureAt, timezone),
     notes
   }
 }

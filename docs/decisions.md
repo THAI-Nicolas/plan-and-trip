@@ -96,6 +96,7 @@
 | 2026-12-24 | Montants saisis en texte (« 49,90 » ou « 49.90 ») puis lus en centimes avec des entiers | Un champ numérique refuse la virgule ou le point selon le clavier, et un calcul à virgule arrondit mal |
 | 2026-12-24 | Total du budget dans un bloc à la couleur de la personne connectée | C'est le chiffre à voir en premier, et la seule grande surface de couleur de l'écran |
 | 2026-12-24 | Barre du plafond sous le bloc du total, sur fond blanc | Le rouge du dépassement ne se lit pas sur la couleur d'une personne |
+| 2026-12-24 | Étape : l'heure d'arrivée et de départ est facultative. Deux colonnes disent si elle est connue. Sans heure, l'arrivée est enregistrée au début du jour et le départ à sa fin | On connaît souvent le jour avant l'heure. Une heure inventée déclencherait de faux avertissements |
 
 ## Remplacées
 

@@ -4,7 +4,7 @@ import type { LinkedTransport, Step, StepInput, StepLinkedItems, StepOrderInput,
 import findTimezone from '@photostructure/tz-lookup'
 
 const stepColumns = sql`
-  id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes, version
+  id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, has_arrival_time, has_departure_time, notes, version
 `
 
 export function createStepNotFoundError() {
@@ -37,12 +37,12 @@ export function createStep(tripId: string, { place, arrivalAt, departureAt, note
     await lockPositions(tx, tripId)
 
     const [step] = await tx<[Step<Date>]>`
-      INSERT INTO steps (trip_id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, notes)
+      INSERT INTO steps (trip_id, position, place_name, country, latitude, longitude, timezone, arrival_at, departure_at, has_arrival_time, has_departure_time, notes)
       SELECT
         ${tripId}, coalesce(max(position), 0) + 1, ${name}, ${country}, ${latitude}, ${longitude}, ${timezone},
-        ${arrivalAt}::timestamp AT TIME ZONE ${timezone},
-        ${departureAt}::timestamp AT TIME ZONE ${timezone},
-        ${notes}
+        ${arrivalAt && toStepStart(arrivalAt)}::timestamp AT TIME ZONE ${timezone},
+        ${departureAt && toStepEnd(departureAt)}::timestamp AT TIME ZONE ${timezone},
+        ${!arrivalAt || hasTime(arrivalAt)}, ${!departureAt || hasTime(departureAt)}, ${notes}
       FROM steps
       WHERE trip_id = ${tripId}
       RETURNING ${stepColumns}
@@ -72,8 +72,10 @@ export function updateStep(tripId: string, stepId: string, { place, arrivalAt, d
           latitude = ${latitude},
           longitude = ${longitude},
           timezone = ${timezone},
-          arrival_at = ${arrivalAt}::timestamp AT TIME ZONE ${timezone},
-          departure_at = ${departureAt}::timestamp AT TIME ZONE ${timezone},
+          arrival_at = ${arrivalAt && toStepStart(arrivalAt)}::timestamp AT TIME ZONE ${timezone},
+          departure_at = ${departureAt && toStepEnd(departureAt)}::timestamp AT TIME ZONE ${timezone},
+          has_arrival_time = ${!arrivalAt || hasTime(arrivalAt)},
+          has_departure_time = ${!departureAt || hasTime(departureAt)},
           notes = ${notes},
           version = version + 1,
           updated_at = now()

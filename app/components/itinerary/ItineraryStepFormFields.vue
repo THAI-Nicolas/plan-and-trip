@@ -20,12 +20,14 @@ const form = defineModel<StepForm>({ required: true })
       name="arrivalAt"
       label="Arrivée"
       time-label="Heure d'arrivée sur place"
+      optional-time
     />
     <ItineraryDateTimeFields
       v-model="form.departureAt"
       name="departureAt"
       label="Départ"
       time-label="Heure de départ sur place"
+      optional-time
     />
 
     <UFormField

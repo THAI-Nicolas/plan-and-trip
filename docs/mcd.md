@@ -18,7 +18,7 @@ Identifiant relatif : un membre est identifié par son UTILISATEUR et son VOYAGE
 
 **INVITATION** (**id_invitation**, code, role, expire_le, revoquee_le, cree_le)
 
-**ETAPE** (**id_etape**, position, lieu, pays, latitude, longitude, fuseau_horaire, arrivee_le, depart_le, notes, cree_le, modifie_le)
+**ETAPE** (**id_etape**, position, lieu, pays, latitude, longitude, fuseau_horaire, arrivee_le, depart_le, heure_arrivee_connue, heure_depart_connue, notes, cree_le, modifie_le)
 
 **TRANSPORT** (**id_transport**, type, depart_le, arrivee_le, reference, notes, cree_le, modifie_le)
 
@@ -123,7 +123,7 @@ Cardinalités notées `(min,max)` du côté de chaque entité. `(1,1) R` marque 
 
 **Itinéraire**
 - **RG17** Une étape appartient à un seul voyage. Un voyage a zéro ou plusieurs étapes, chacune avec une position unique dans le voyage.
-- **RG18** Les dates d'arrivée et de départ d'une étape sont facultatives. Si les deux sont renseignées, le départ est après l'arrivée.
+- **RG18** Les dates d'arrivée et de départ d'une étape sont facultatives. Si les deux sont renseignées, le départ est après l'arrivée. L'heure est facultative : sans elle, l'arrivée compte dès le début du jour et le départ jusqu'à sa fin.
 - **RG19** Un transport part d'une seule étape et arrive à zéro ou une étape. Sans étape d'arrivée, c'est un transport local. L'étape d'arrivée est différente de l'étape de départ et appartient au même voyage. Si ses deux horaires sont renseignés, l'arrivée est après le départ.
 - **RG20** Une activité se déroule dans une seule étape. Si ses deux horaires sont renseignés, la fin est après le début.
 - **RG21** La suppression d'une étape entraîne celle de ses activités et des transports qui partent d'elle ou y arrivent.

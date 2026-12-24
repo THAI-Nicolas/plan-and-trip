@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import { localDateTimeSchema } from './date-time'
+import { toStepEnd, toStepStart } from '../utils/dates'
+import { localDayOrDateTimeSchema } from './date-time'
 import { placeSchema } from './place'
 import { optionalText } from './text'
 import { OUTDATED_PAGE, versionSchema } from './version'
@@ -11,11 +12,11 @@ export const stepIdSchema = z.uuid('Choisis une étape.')
 export const stepSchema = z
   .object({
     place: placeSchema,
-    arrivalAt: localDateTimeSchema.nullable(),
-    departureAt: localDateTimeSchema.nullable(),
+    arrivalAt: localDayOrDateTimeSchema.nullable(),
+    departureAt: localDayOrDateTimeSchema.nullable(),
     notes: optionalText(STEP_NOTES_MAX_LENGTH)
   })
-  .refine(({ arrivalAt, departureAt }) => !arrivalAt || !departureAt || departureAt > arrivalAt, {
+  .refine(({ arrivalAt, departureAt }) => !arrivalAt || !departureAt || toStepEnd(departureAt) > toStepStart(arrivalAt), {
     path: ['departureAt'],
     error: 'Le départ doit être après l\'arrivée.'
   })
