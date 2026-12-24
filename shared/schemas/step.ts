@@ -1,0 +1,26 @@
+import { z } from 'zod'
+import { placeSchema } from './place'
+import { optionalText } from './text'
+
+export const STEP_NOTES_MAX_LENGTH = 1000
+
+const INVALID_DATE = 'Indique une date et une heure valides.'
+
+// Heure sur place, sans fuseau : « 2027-04-12T14:00 ». Le serveur ajoute le fuseau du lieu.
+const localDateTime = z.iso
+  .datetime({ local: true, precision: -1, error: INVALID_DATE })
+  .length('2027-04-12T14:00'.length, INVALID_DATE)
+  .refine(date => date >= '2000' && date < '2100', INVALID_DATE)
+  .nullable()
+
+export const stepSchema = z
+  .object({
+    place: placeSchema,
+    arrivalAt: localDateTime,
+    departureAt: localDateTime,
+    notes: optionalText(STEP_NOTES_MAX_LENGTH)
+  })
+  .refine(({ arrivalAt, departureAt }) => !arrivalAt || !departureAt || departureAt > arrivalAt, {
+    path: ['departureAt'],
+    error: 'Le départ doit être après l\'arrivée.'
+  })

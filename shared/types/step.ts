@@ -1,0 +1,19 @@
+import type { z } from 'zod'
+import type { stepSchema } from '../schemas/step'
+
+export type StepInput = z.output<typeof stepSchema>
+
+// Les dates sont des objets côté serveur, puis du texte une fois reçues par la page
+export interface Step<DateValue = string> {
+  id: string
+  position: number
+  placeName: string
+  country: string | null
+  latitude: number
+  longitude: number
+  timezone: string
+  arrivalAt: DateValue | null
+  departureAt: DateValue | null
+  notes: string | null
+  version: number
+}
