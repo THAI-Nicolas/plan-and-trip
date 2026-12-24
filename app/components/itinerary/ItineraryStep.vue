@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
 
-const { step } = defineProps<{ step: Step, number: number, movable: boolean }>()
+const { step } = defineProps<{ step: Step, number: number, movable: boolean, warning: string | null }>()
 
 const dates = computed(() => formatStepDates(step) ?? 'Pas encore de dates')
 const nights = computed(() => countNights(step))
@@ -37,6 +37,16 @@ const nights = computed(() => countNights(step))
       </div>
       <p class="text-muted">
         {{ dates }}
+      </p>
+      <p
+        v-if="warning"
+        class="flex gap-2 font-medium text-highlighted"
+      >
+        <UIcon
+          name="i-lucide-triangle-alert"
+          class="mt-1 size-4 shrink-0"
+        />
+        <span class="min-w-0 wrap-anywhere">{{ warning }}</span>
       </p>
       <p
         v-if="step.notes"

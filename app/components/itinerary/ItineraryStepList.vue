@@ -59,6 +59,7 @@ function moveStep(step: Step, newIndex: number) {
           :step="step"
           :number="index + 1"
           :movable="isMovable"
+          :warning="getStepOrderWarning(steps, index)"
         >
           <template #actions>
             <ItineraryStepMenu

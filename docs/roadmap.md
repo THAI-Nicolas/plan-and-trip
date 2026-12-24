@@ -31,7 +31,7 @@
 - [x] Mes voyages : liste, création, modification, suppression
 - [x] Galerie d'images de couverture des voyages (libres de droits, mêmes fichiers que la OnePage dans `app/assets/img/landing`, choix dans le formulaire)
 - [x] Géocodage : `/api/geocode` (Photon + cache) + champ d'autocomplétion
-- [ ] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer + ↑/↓), avertissements de dates
+- [x] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer, « Monter » et « Descendre »), avertissements de dates
 - [ ] Transports : CRUD, trajet / transport local, avertissement de cohérence
 - [ ] Activités : CRUD, catégories
 - [ ] Todos privés
@@ -195,3 +195,4 @@
 | 2026-12-24 | Recherche de lieux : villes, quartiers, régions, pays, îles et sites naturels, sans rue ni adresse. Résultats gardés 30 jours, 100 recherches par personne et par quart d'heure | Une étape est un lieu, pas une adresse. Le serveur public de Photon demande un usage raisonnable |
 | 2026-12-24 | Étape : l'heure saisie est celle du lieu. Le navigateur l'envoie sans fuseau, le serveur trouve le fuseau et enregistre l'instant exact | 14 h à Tokyo reste 14 h, même saisi depuis Paris. Le serveur ne fait pas confiance à un fuseau envoyé |
 | 2026-12-24 | Ordre des étapes : glisser-déposer par le numéro, ou « Monter » et « Descendre » dans le menu « … ». La page envoie aussi l'ordre qu'elle affichait, refusé s'il a changé entre-temps | Le menu suffit au clavier et sur mobile. L'ordre lu sert de version, sans colonne en plus |
+| 2026-12-24 | Avertissement de dates : une étape est signalée si elle commence avant la fin de la dernière étape datée qui la précède. Tous les membres le voient | Couvre l'ordre inversé et les dates qui se chevauchent. Une étape sans date n'est jamais signalée |
