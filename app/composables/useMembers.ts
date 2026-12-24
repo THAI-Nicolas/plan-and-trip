@@ -17,5 +17,10 @@ export function useMembers() {
     await refreshGroup()
   }
 
-  return { updateMemberRole, excludeMember }
+  async function transferTrip({ id }: TripMember) {
+    await $fetch(`${tripPath}/owner`, { method: 'PUT', body: { memberId: id } })
+    await refreshGroup()
+  }
+
+  return { updateMemberRole, excludeMember, transferTrip }
 }

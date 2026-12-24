@@ -11,12 +11,13 @@ const { data: user } = useCurrentUser()
 const canInvite = computed(() => !!trip.value && canDo(trip.value.role, 'invite'))
 const canRevokeAll = computed(() => !!trip.value && canDo(trip.value.role, 'revokeAnyInvitation'))
 const { data: invitations, error, createInvitation, revokeInvitation } = useInvitations(canInvite)
-const { updateMemberRole, excludeMember } = useMembers()
+const { updateMemberRole, excludeMember, transferTrip } = useMembers()
 const toast = useToast()
 
 const isInviting = ref(false)
 const { item: revokedInvitation, isOpen: isRevoking, open: openRevocation } = usePanel<Invitation>()
 const { item: excludedMember, isOpen: isExcluding, open: openExclusion } = usePanel<TripMember>()
+const { item: nextOwner, isOpen: isTransferring, open: openTransfer } = usePanel<TripMember>()
 const members = computed(() => trip.value?.members ?? [])
 const memberLimit = computed(() => PLAN_MEMBER_LIMITS[trip.value?.ownerPlan ?? 'free'])
 const isFull = computed(() => members.value.length >= memberLimit.value)
@@ -70,6 +71,7 @@ async function onChangeRole(member: TripMember, role: MemberRoleInput['role']) {
         :current-user-id="user?.id"
         :current-role="trip.role"
         @change-role="onChangeRole"
+        @transfer="openTransfer"
         @exclude="openExclusion"
       />
     </section>
@@ -98,6 +100,12 @@ async function onChangeRole(member: TripMember, role: MemberRoleInput['role']) {
       v-model:open="isExcluding"
       :member="excludedMember"
       :exclude="excludeMember"
+    />
+    <GroupTransferModal
+      v-if="nextOwner"
+      v-model:open="isTransferring"
+      :member="nextOwner"
+      :transfer="transferTrip"
     />
     <GroupInviteSlideover
       v-if="canInvite"

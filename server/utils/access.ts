@@ -1,5 +1,9 @@
 import type { H3Event } from 'h3'
 
+export function createRoleError() {
+  return createError({ statusCode: 403, message: 'Ton rôle dans ce voyage ne permet pas cette action.' })
+}
+
 // À appeler après requireUser dans chaque route /api/trips/[id]. Sans action, il suffit d'être membre.
 export async function requireTripAccess(event: H3Event, userId: string, action?: TripAction) {
   const tripId = readUuidParam(event, 'id')
@@ -17,8 +21,6 @@ export async function requireTripAccess(event: H3Event, userId: string, action?:
     throw createError({ statusCode: 404, message: 'Ce voyage n\'existe pas, ou tu n\'en fais pas partie.' })
   }
 
-  if (action && !canDo(member.role, action)) {
-    throw createError({ statusCode: 403, message: 'Ton rôle dans ce voyage ne permet pas cette action.' })
-  }
+  if (action && !canDo(member.role, action)) throw createRoleError()
   return { tripId, role: member.role }
 }

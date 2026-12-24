@@ -11,6 +11,7 @@ export const TRIP_ROLE_LABELS: Record<TripRole, string> = {
 const ALLOWED_ROLES = {
   updateTrip: ['owner', 'editor'],
   deleteTrip: ['owner'],
+  transferTrip: ['owner'],
   updateItinerary: ['owner', 'editor'],
   invite: ['owner', 'editor'],
   revokeAnyInvitation: ['owner']

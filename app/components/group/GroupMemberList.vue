@@ -3,7 +3,11 @@ import type { MemberRoleInput } from '#shared/types/member'
 import type { TripMember } from '#shared/types/trip'
 
 defineProps<{ members: TripMember[], currentUserId?: string, currentRole: TripRole }>()
-defineEmits<{ changeRole: [member: TripMember, role: MemberRoleInput['role']], exclude: [member: TripMember] }>()
+defineEmits<{
+  changeRole: [member: TripMember, role: MemberRoleInput['role']]
+  transfer: [member: TripMember]
+  exclude: [member: TripMember]
+}>()
 </script>
 
 <template>
@@ -33,7 +37,9 @@ defineEmits<{ changeRole: [member: TripMember, role: MemberRoleInput['role']], e
       <GroupMemberMenu
         v-if="canManageMember(currentRole, member.role)"
         :member="member"
+        :can-transfer="canDo(currentRole, 'transferTrip')"
         @change-role="$emit('changeRole', member, $event)"
+        @transfer="$emit('transfer', member)"
         @exclude="$emit('exclude', member)"
       />
     </li>

@@ -29,9 +29,8 @@ async function requireManageableMember(tx: TransactionSql, tripId: string, userI
   const member = members.find(({ id }) => id === memberId)
 
   if (!member) throw createMemberNotFoundError()
-  if (!user || !canManageMember(user.role, member.role)) {
-    throw createError({ statusCode: 403, message: 'Ton rôle dans ce voyage ne permet pas cette action.' })
-  }
+  if (!user || !canManageMember(user.role, member.role)) throw createRoleError()
+  return { userRole: user.role }
 }
 
 export async function updateMemberRole(tripId: string, userId: string, memberId: string, { role }: MemberRoleInput) {
@@ -54,5 +53,17 @@ export async function excludeMember(tripId: string, userId: string, memberId: st
   await sql.begin(async (tx) => {
     await requireManageableMember(tx, tripId, userId, memberId)
     await removeMember(tx, tripId, memberId)
+  })
+}
+
+export async function transferTrip(tripId: string, userId: string, memberId: string) {
+  await sql.begin(async (tx) => {
+    const { userRole } = await requireManageableMember(tx, tripId, userId, memberId)
+    // Le rôle a pu changer pendant l'attente du verrou
+    if (!canDo(userRole, 'transferTrip')) throw createRoleError()
+
+    // Dans cet ordre : la base refuse deux propriétaires, même un instant
+    await tx`UPDATE trip_members SET role = 'editor' WHERE trip_id = ${tripId} AND user_id = ${userId}`
+    await tx`UPDATE trip_members SET role = 'owner' WHERE trip_id = ${tripId} AND user_id = ${memberId}`
   })
 }
