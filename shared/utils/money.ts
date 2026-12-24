@@ -26,3 +26,5 @@ export function parseEuros(text: string) {
   const [, euros = '', cents = ''] = match
   return Number(euros) * 100 + Number(cents.padEnd(2, '0'))
 }
+
+export const sumExpenses = (expenses: { amountCents: number }[]) => expenses.reduce((total, { amountCents }) => total + amountCents, 0)

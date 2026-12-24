@@ -4,7 +4,7 @@ export function useExpenses() {
   const path = `/api/trips/${useRoute().params.id}/expenses`
   const request = useFetch<Expense[]>(path, { key: path })
 
-  const totalCents = computed(() => request.data.value?.reduce((total, { amountCents }) => total + amountCents, 0))
+  const totalCents = computed(() => request.data.value && sumExpenses(request.data.value))
 
   async function createExpense(input: ExpenseInput) {
     await $fetch(path, { method: 'POST', body: input })

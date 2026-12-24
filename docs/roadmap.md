@@ -60,7 +60,7 @@
 ## Phase 3 — Budget
 
 - [x] Dépenses personnelles : CRUD, catégories et sous-catégories, montants en centimes
-- [ ] Équipement : dépenses à cocher, filtres
+- [x] Équipement : dépenses à cocher, filtres
 - [ ] Plafond et barre de progression
 - [ ] Dépenses partagées : création, répartition égale, visibilité payeur/participants
 - [ ] Intégration de mes parts dans mon budget perso

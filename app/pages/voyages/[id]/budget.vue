@@ -7,6 +7,7 @@ const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
 const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense, setExpenseChecked } = useExpenses()
+const { filter, filteredExpenses, subtotalCents, isVisible, resetFilter } = useExpenseFilter(expenses)
 const itineraryItems = useItineraryItems()
 
 const isAdding = ref(false)
@@ -16,10 +17,16 @@ const { item: deletedExpense, isOpen: isDeleting, open: openDeletion } = usePane
 const toast = useToast()
 
 const title = computed(() => {
-  const count = expenses.value?.length
+  const count = filteredExpenses.value?.length
   if (!count) return 'Dépenses'
   return count > 1 ? `${count} dépenses` : '1 dépense'
 })
+
+async function onAdd(input: ExpenseInput) {
+  await createExpense(input)
+  // Sinon, la dépense ajoutée serait cachée par le filtre
+  if (!isVisible(input)) resetFilter()
+}
 
 async function onToggle(expense: Expense, isChecked: boolean) {
   try {
@@ -50,7 +57,9 @@ async function onToggle(expense: Expense, isChecked: boolean) {
       />
       <section class="flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <h2>{{ title }}</h2>
+          <h2 aria-live="polite">
+            {{ title }}
+          </h2>
           <UButton
             v-if="expenses?.length"
             size="lg"
@@ -58,6 +67,12 @@ async function onToggle(expense: Expense, isChecked: boolean) {
             @click="isAdding = true"
           />
         </div>
+        <BudgetExpenseFilter
+          v-if="expenses && expenses.length > 1"
+          v-model="filter"
+          :expenses="expenses"
+          :subtotal-cents="subtotalCents"
+        />
         <UEmpty
           v-if="expenses?.length === 0"
           title="Pas encore de dépense."
@@ -65,7 +80,7 @@ async function onToggle(expense: Expense, isChecked: boolean) {
         />
         <BudgetExpenseList
           v-else
-          :expenses="expenses"
+          :expenses="filteredExpenses"
           :itinerary-items="itineraryItems"
           @toggle="onToggle"
           @edit="openEditing"
@@ -76,7 +91,7 @@ async function onToggle(expense: Expense, isChecked: boolean) {
       <BudgetExpenseSlideover
         v-model:open="isAdding"
         :itinerary-items="itineraryItems"
-        :save="createExpense"
+        :save="onAdd"
       />
       <BudgetExpenseSlideover
         v-if="editedExpense"
