@@ -6,11 +6,11 @@ definePageMeta({ layout: 'public' })
   <LegalPage
     title="Confidentialité"
     description="Données enregistrées par plan&amp;trip, durée de conservation et droits sur tes données."
-    updated-at="16 décembre 2026"
+    updated-at="24 décembre 2026"
   >
     <LegalSection title="Responsable de tes données">
       <p>
-        Nicolas Thaï, éditeur de plan&amp;trip, est responsable de tes données.
+        {{ PUBLISHER.name }} ({{ PUBLISHER.tradeName }}), éditeur de plan&amp;trip, est responsable de tes données.
         Pour toute question, écris à <LegalContact />.
       </p>
     </LegalSection>

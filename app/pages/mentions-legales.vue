@@ -1,43 +1,49 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'public' })
+
+const { contactEmail } = useRuntimeConfig().public
+
+const publisher = [
+  { label: 'Nom', value: PUBLISHER.name },
+  { label: 'Nom commercial', value: PUBLISHER.tradeName },
+  { label: 'Forme juridique', value: PUBLISHER.legalForm },
+  { label: 'Adresse', value: PUBLISHER.address },
+  { label: 'Numéro RNE', value: PUBLISHER.rne },
+  { label: 'SIRET', value: PUBLISHER.siret },
+  { label: 'E-mail', value: contactEmail, to: `mailto:${contactEmail}` },
+  { label: 'Téléphone', value: PUBLISHER.phone, to: PUBLISHER.phoneLink },
+  { label: 'Directeur de la publication', value: PUBLISHER.name }
+]
+
+const host = [
+  { label: 'Nom', value: HOST.name },
+  { label: 'Adresse', value: HOST.address },
+  { label: 'Immatriculation', value: HOST.registration },
+  { label: 'Téléphone', value: HOST.phone, to: HOST.phoneLink }
+]
 </script>
 
 <template>
   <LegalPage
     title="Mentions légales"
     description="Éditeur, hébergeur et crédits photo du site plan&amp;trip."
-    updated-at="16 décembre 2026"
+    updated-at="24 décembre 2026"
   >
     <LegalSection title="Éditeur">
+      <LegalDetails :items="publisher" />
       <p>
-        Le site plan&amp;trip est édité par Nicolas Thaï, étudiant en BUT MMI.
-        Nicolas Thaï est aussi responsable de la publication.
-      </p>
-      <p>
-        C'est un projet étudiant, sans activité commerciale.
-      </p>
-    </LegalSection>
-
-    <LegalSection title="Contact">
-      <p>
-        Pour toute question, écris à <LegalContact />.
+        plan&amp;trip est aussi présenté dans le cadre du BUT MMI.
+        Rien n'y est vendu.
       </p>
     </LegalSection>
 
     <LegalSection title="Hébergeur">
-      <p>
-        Le site est hébergé par <a href="https://www.ovhcloud.com/fr/">OVHcloud</a>.
-      </p>
-      <address class="not-italic">
-        OVH SAS<br>
-        2 rue Kellermann, 59100 Roubaix, France<br>
-        RCS Lille Métropole 424 761 419
-      </address>
+      <LegalDetails :items="host" />
     </LegalSection>
 
     <LegalSection title="Propriété intellectuelle">
       <p>
-        Le nom, le logo, les textes et le code du site appartiennent à leur auteur.
+        Le nom, le logo, les textes et le code du site appartiennent à {{ PUBLISHER.name }}.
         Demande son accord avant de les réutiliser.
       </p>
       <p>

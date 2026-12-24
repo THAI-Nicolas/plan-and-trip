@@ -42,7 +42,8 @@
   - [ ] Déclarer `/sitemap.xml` dans la Search Console
   - Vitesse : HTTP/2 et compression des réponses du serveur (`gzip_types`, dont JSON) dans Nginx. Les fichiers, eux, sont déjà compressés au build
   - Pages légales : remplir `NUXT_PUBLIC_CONTACT_EMAIL` avant le build (`contact@padtay.fr` pour l'instant)
-  - [ ] Pages légales : ajouter le téléphone d'OVHcloud, et indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes (14 jours)
+  - [x] Pages légales : éditeur Studio PadTay et téléphone d'OVHcloud
+  - [ ] Pages légales : indiquer dans `/confidentialite` la durée des journaux Nginx (adresses IP) et des sauvegardes (14 jours)
   - [ ] Contrôle avec les skills `best-practices` (en-têtes, HTTPS) et `performance` (cache, images)
 
 ## Phase 2 — Collaboratif
@@ -190,3 +191,4 @@
 | 2026-12-23 | OnePage : un seul bouton « Créer un compte » dans le premier écran, celui de l'en-tête. L'écran de chargement revient, avec les quatre blocs qui se posent dans la mosaïque | Le bouton du milieu gênait la lecture. Le chargement présente l'idée « à chacun sa couleur » et devient le premier écran |
 | 2026-12-23 | Inscription : la photo laisse la place à un aperçu du compte, avec le prénom en très grand et le choix de la couleur | Faire comprendre « à chacun sa couleur » dès la création du compte, sans allonger le formulaire |
 | 2026-12-23 | Connexion : les photos de lieux qui défilent laissent la place aux blocs du groupe. Le bloc d'une personne et la photo passent dans `components/ui/` | Même identité que l'accueil, et plus rien ne bouge à côté du formulaire |
+| 2026-12-24 | Éditeur du site : Nicolas Thai, entrepreneur individuel, nom commercial Studio PadTay. Le BUT MMI reste cité dans les mentions légales | plan&trip est un produit du studio, aussi présenté pour la SAE |
