@@ -61,3 +61,27 @@ export async function createTransport(tripId: string, input: TransportInput) {
     throw toReadableError(error, input)
   }
 }
+
+// Un train de 9 h 10 reste à 9 h 10 quand son étape change de fuseau.
+// Un transport dont l'arrivée passerait avant le départ garde ses instants d'origine.
+export async function keepTransportLocalTimes(tx: TransactionSql, stepId: string, oldTimezone: string, newTimezone: string) {
+  await tx`
+    UPDATE transports
+    SET departure_at = moved.departure_at, arrival_at = moved.arrival_at
+    FROM (
+      SELECT
+        id,
+        CASE WHEN from_step_id = ${stepId}
+          THEN departure_at AT TIME ZONE ${oldTimezone} AT TIME ZONE ${newTimezone}
+          ELSE departure_at
+        END AS departure_at,
+        CASE WHEN coalesce(to_step_id, from_step_id) = ${stepId}
+          THEN arrival_at AT TIME ZONE ${oldTimezone} AT TIME ZONE ${newTimezone}
+          ELSE arrival_at
+        END AS arrival_at
+      FROM transports
+      WHERE ${stepId} IN (from_step_id, to_step_id)
+    ) AS moved
+    WHERE transports.id = moved.id AND (moved.arrival_at > moved.departure_at) IS NOT FALSE
+  `
+}

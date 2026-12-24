@@ -52,29 +52,38 @@ export function createStep(tripId: string, { place, arrivalAt, departureAt, note
   })
 }
 
-export async function updateStep(tripId: string, stepId: string, { place, arrivalAt, departureAt, notes, version }: StepUpdateInput) {
+export function updateStep(tripId: string, stepId: string, { place, arrivalAt, departureAt, notes, version }: StepUpdateInput) {
   const { name, country, latitude, longitude } = place
   const timezone = findTimezone(latitude, longitude)
 
-  const [step] = await sql<Step<Date>[]>`
-    UPDATE steps
-    SET place_name = ${name},
-        country = ${country},
-        latitude = ${latitude},
-        longitude = ${longitude},
-        timezone = ${timezone},
-        arrival_at = ${arrivalAt}::timestamp AT TIME ZONE ${timezone},
-        departure_at = ${departureAt}::timestamp AT TIME ZONE ${timezone},
-        notes = ${notes},
-        version = version + 1,
-        updated_at = now()
-    WHERE id = ${stepId} AND trip_id = ${tripId} AND version = ${version}
-    RETURNING ${stepColumns}
-  `
-  if (step) return step
+  return sql.begin(async (tx) => {
+    const [current] = await tx<Pick<Step, 'timezone' | 'version'>[]>`
+      SELECT timezone, version
+      FROM steps
+      WHERE id = ${stepId} AND trip_id = ${tripId}
+      FOR UPDATE
+    `
+    if (!current) throw createStepNotFoundError()
+    if (current.version !== version) throw createConflictError()
 
-  const [existingStep] = await sql`SELECT id FROM steps WHERE id = ${stepId} AND trip_id = ${tripId}`
-  throw existingStep ? createConflictError() : createStepNotFoundError()
+    const [step] = await tx<[Step<Date>]>`
+      UPDATE steps
+      SET place_name = ${name},
+          country = ${country},
+          latitude = ${latitude},
+          longitude = ${longitude},
+          timezone = ${timezone},
+          arrival_at = ${arrivalAt}::timestamp AT TIME ZONE ${timezone},
+          departure_at = ${departureAt}::timestamp AT TIME ZONE ${timezone},
+          notes = ${notes},
+          version = version + 1,
+          updated_at = now()
+      WHERE id = ${stepId}
+      RETURNING ${stepColumns}
+    `
+    if (current.timezone !== timezone) await keepTransportLocalTimes(tx, stepId, current.timezone, timezone)
+    return step
+  })
 }
 
 // Les transports et activités que la base supprime en même temps que l'étape
