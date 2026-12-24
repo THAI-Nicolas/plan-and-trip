@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles
 
 > Source : cahier des charges SAE 501 (`docs/sae-501.pdf`) + décisions prises le 14/12/2026.
-> Partie 1 (règles métier) : **validée**. Partie 2 : principes UX, rédaction et navigation **validés**, contenu détaillé des écrans **à affiner** après la maquette Figma.
+> Les deux parties sont validées. Le contenu d'un écran pas encore codé peut s'affiner au moment de le coder.
 
 ---
 
@@ -98,7 +98,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 ### 4.1 Étapes
 
 - Une étape : lieu (libellé + latitude/longitude issus de Photon), date-heure d'arrivée, date-heure de départ, **fuseau horaire** (déduit des coordonnées côté serveur), notes.
-- **Liste ordonnée** (colonne `position`), réordonnée par **glisser-déposer** (+ boutons ↑/↓ sur mobile).
+- **Liste ordonnée** (colonne `position`), réordonnée par **glisser-déposer**, ou avec « Monter » et « Descendre » dans le menu « … » de l'étape.
 - Un voyage peut n'avoir **qu'une seule étape**.
 - Si l'ordre contredit les dates (étape placée avant une étape antérieure), on **affiche un avertissement**, on ne bloque pas.
 - Les dates d'arrivée et de départ sont **facultatives** (on peut ajouter une étape avant de connaître ses dates). Si les deux sont renseignées, le départ est après l'arrivée.
@@ -242,7 +242,7 @@ Objectif : des textes courts et naturels, qui ne sonnent pas « générés par I
 | Budget · Dépenses · Équilibre | Onglets séparés, sans point médian |
 | Collaborez : invitez vos amis en un clic | Invite tes amis avec un lien. |
 
-## Navigation (validée, à tester sur maquette Figma)
+## Navigation
 
 Trois niveaux. La même structure sur ordinateur et sur mobile.
 
@@ -258,7 +258,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 **Niveau 3 : dans un onglet**, seulement où c'est utile.
 - Budget : Mes dépenses / Partagées / Équilibre. En solo, pas de sous-onglets (Mes dépenses seulement).
 - Groupe : ordinateur, messages à gauche et membres à droite. Mobile, sous-onglets Messages / Membres.
-- Notes : filtre Tous / Privés / Partagés, masqué en solo.
+- Notes : filtre Toutes / Partagées / Privées, masqué en solo.
 - Itinéraire : ordinateur, liste et carte côte à côte. Mobile, bascule Liste / Carte.
 
 ## Composants Nuxt UI par usage
@@ -282,7 +282,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 | Route | Écran | Accès |
 |---|---|---|
-| `/` | OnePage (phase 7). En attendant : page simple avec « Se connecter » / « Créer un compte » | public, prérendu |
+| `/` | OnePage | public, prérendu |
 | `/connexion`, `/inscription` | Formulaires | public |
 | `/mot-de-passe-oublie` | « Bientôt disponible » | public |
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales, liées depuis le pied de page et l'inscription | public |
@@ -317,7 +317,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 2. **Partagées** (voyage de groupe) : dépenses où je suis payeur ou participant.
 3. **Équilibre** (voyage de groupe) : soldes et « qui doit quoi à qui ».
 
-**Notes** — todos avec filtre Tous / Privés / Partagés ; ajout rapide.
+**Notes** — ajout rapide, avec « Partager avec le groupe ». En groupe, deux listes (partagées avec le groupe, visibles par toi seul) et un filtre Toutes / Partagées / Privées. Une tâche partagée indique qui l'a ajoutée ou cochée.
 
 **Groupe** (en solo : état vide avec bouton d'invitation) — fil de messages ; liste des membres (rôle, actions selon la matrice : changer le rôle, transférer la propriété, exclure) ; liens d'invitation (créer, copier, révoquer, voir l'expiration) ; compteur « x/5 membres » en gratuit.
 
