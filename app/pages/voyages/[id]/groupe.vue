@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { Invitation } from '#shared/types/invitation'
+import type { MemberRoleInput } from '#shared/types/member'
+import type { TripMember } from '#shared/types/trip'
 
 useHead({ title: 'Groupe du voyage' })
 
@@ -9,6 +11,8 @@ const { data: user } = useCurrentUser()
 const canInvite = computed(() => !!trip.value && canDo(trip.value.role, 'invite'))
 const canRevokeAll = computed(() => !!trip.value && canDo(trip.value.role, 'revokeAnyInvitation'))
 const { data: invitations, error, createInvitation, revokeInvitation } = useInvitations(canInvite)
+const { updateMemberRole } = useMembers()
+const toast = useToast()
 
 const isInviting = ref(false)
 const { item: revokedInvitation, isOpen: isRevoking, open: openRevocation } = usePanel<Invitation>()
@@ -19,6 +23,15 @@ const title = computed(() => {
   const count = members.value.length
   return memberLimit.value === Infinity ? `${count} membres` : `${count}/${memberLimit.value} membres`
 })
+
+async function onChangeRole(member: TripMember, role: MemberRoleInput['role']) {
+  try {
+    await updateMemberRole(member, role)
+    toast.add({ title: 'Rôle enregistré.', color: 'success' })
+  } catch (error) {
+    toast.add({ title: getApiErrorMessage(error), color: 'error' })
+  }
+}
 </script>
 
 <template>
@@ -51,8 +64,11 @@ const title = computed(() => {
         />
       </div>
       <GroupMemberList
+        v-if="trip"
         :members="members"
         :current-user-id="user?.id"
+        :current-role="trip.role"
+        @change-role="onChangeRole"
       />
     </section>
 

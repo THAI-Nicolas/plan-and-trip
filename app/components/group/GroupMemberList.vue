@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import type { MemberRoleInput } from '#shared/types/member'
 import type { TripMember } from '#shared/types/trip'
 
-defineProps<{ members: TripMember[], currentUserId?: string }>()
+defineProps<{ members: TripMember[], currentUserId?: string, currentRole: TripRole }>()
+defineEmits<{ changeRole: [member: TripMember, role: MemberRoleInput['role']] }>()
 </script>
 
 <template>
@@ -16,7 +18,7 @@ defineProps<{ members: TripMember[], currentUserId?: string }>()
         size="lg"
         aria-hidden="true"
       />
-      <div class="flex min-w-0 flex-col">
+      <div class="flex min-w-0 flex-1 flex-col">
         <p class="font-semibold text-highlighted wrap-anywhere">
           {{ member.displayName }}
           <span
@@ -28,6 +30,11 @@ defineProps<{ members: TripMember[], currentUserId?: string }>()
           {{ TRIP_ROLE_LABELS[member.role] }}
         </p>
       </div>
+      <GroupMemberMenu
+        v-if="canManageMember(currentRole, member.role)"
+        :member="member"
+        @change-role="$emit('changeRole', member, $event)"
+      />
     </li>
   </ul>
 </template>
