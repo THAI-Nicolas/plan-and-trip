@@ -6,7 +6,7 @@ definePageMeta({ layout: 'public' })
   <LegalPage
     title="Conditions d'utilisation"
     description="Règles d'utilisation de plan&amp;trip, compte, contenus et plan Pro."
-    updated-at="16 décembre 2026"
+    updated-at="24 décembre 2026"
   >
     <LegalSection title="Service">
       <p>
@@ -14,7 +14,6 @@ definePageMeta({ layout: 'public' })
         Créer un compte vaut accord avec ces conditions.
       </p>
       <p>
-        C'est un projet étudiant.
         Le service peut changer, être interrompu ou s'arrêter.
       </p>
     </LegalSection>
