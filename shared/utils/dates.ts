@@ -49,10 +49,15 @@ export function formatStepDates({ arrivalAt, departureAt, timezone }: StepDates)
   return `Le ${departureText}`
 }
 
+// « 2027-04-12T14:00 », le format des champs de saisie
+export function toLocalDateTime(date: string, timeZone: string) {
+  // « sv-SE » écrit la date sous la forme 2027-04-12 14:00
+  const format = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone })
+  return format.format(new Date(date)).replace(' ', 'T')
+}
+
 export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {
   if (!arrivalAt || !departureAt) return 0
-  // « en-CA » écrit la date sous la forme 2027-04-12
-  const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: timezone })
-  const getTime = (date: string) => Date.parse(localDate.format(new Date(date)))
+  const getTime = (date: string) => Date.parse(toLocalDateTime(date, timezone).slice(0, 10))
   return (getTime(departureAt) - getTime(arrivalAt)) / DAY
 }

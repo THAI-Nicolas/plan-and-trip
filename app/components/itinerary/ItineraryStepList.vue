@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
 
-defineProps<{ steps?: Step[] }>()
+defineProps<{ steps?: Step[], editable: boolean }>()
+defineEmits<{ edit: [step: Step] }>()
 </script>
 
 <template>
@@ -14,6 +15,8 @@ defineProps<{ steps?: Step[] }>()
         <ItineraryStep
           :step="step"
           :number="index + 1"
+          :editable="editable"
+          @edit="$emit('edit', step)"
         />
       </li>
     </template>

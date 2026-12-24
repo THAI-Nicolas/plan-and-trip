@@ -1,9 +1,10 @@
 import type { z } from 'zod'
-import type { stepSchema } from '../schemas/step'
+import type { stepSchema, stepUpdateSchema } from '../schemas/step'
 import type { Place } from './place'
 
 export type StepForm = Omit<z.input<typeof stepSchema>, 'place'> & { place?: Place }
 export type StepInput = z.output<typeof stepSchema>
+export type StepUpdateInput = z.output<typeof stepUpdateSchema>
 
 // Les dates sont des objets côté serveur, puis du texte une fois reçues par la page
 export interface Step<DateValue = string> {

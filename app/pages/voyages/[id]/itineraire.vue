@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import type { Step, StepInput } from '#shared/types/step'
+
 const { data: trip } = useTrip()
-const { data: steps, error, createStep } = useSteps()
+const { data: steps, error, createStep, updateStep } = useSteps()
 
 const isAdding = ref(false)
+const isEditing = ref(false)
+const editedStep = ref<Step>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -10,6 +14,11 @@ const title = computed(() => {
   if (!count) return 'Itinéraire'
   return count > 1 ? `${count} étapes` : '1 étape'
 })
+
+function openEditing(step: Step) {
+  editedStep.value = step
+  isEditing.value = true
+}
 </script>
 
 <template>
@@ -46,6 +55,8 @@ const title = computed(() => {
       <ItineraryStepList
         v-else
         :steps="steps"
+        :editable="canEdit"
+        @edit="openEditing"
       />
     </section>
 
@@ -53,6 +64,12 @@ const title = computed(() => {
       v-if="canEdit"
       v-model:open="isAdding"
       :save="createStep"
+    />
+    <ItineraryStepSlideover
+      v-if="canEdit && editedStep"
+      v-model:open="isEditing"
+      :step="editedStep"
+      :save="(input: StepInput) => updateStep(editedStep!, input)"
     />
   </div>
 </template>

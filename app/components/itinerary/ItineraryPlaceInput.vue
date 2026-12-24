@@ -35,7 +35,7 @@ const announcement = computed(() => {
       trailing-icon=""
       placeholder="Ville, île ou région"
       autocomplete="off"
-      autofocus
+      :autofocus="!place"
       class="w-full"
       :ui="{ itemLabel: 'whitespace-normal', itemDescription: 'whitespace-normal' }"
     >

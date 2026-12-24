@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { placeSchema } from './place'
 import { optionalText } from './text'
+import { versionSchema } from './version'
 
 export const STEP_NOTES_MAX_LENGTH = 1000
 
@@ -24,3 +25,5 @@ export const stepSchema = z
     path: ['departureAt'],
     error: 'Le départ doit être après l\'arrivée.'
   })
+
+export const stepUpdateSchema = stepSchema.safeExtend({ version: versionSchema })
