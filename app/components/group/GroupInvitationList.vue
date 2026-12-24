@@ -6,7 +6,7 @@ defineEmits<{ revoke: [invitation: Invitation] }>()
 </script>
 
 <template>
-  <ul class="divide-y divide-default">
+  <ul class="@container divide-y divide-default">
     <li
       v-for="invitation in invitations"
       :key="invitation.id"
@@ -25,7 +25,7 @@ defineEmits<{ revoke: [invitation: Invitation] }>()
           v-if="invitation.isMine || canRevokeAll"
           color="neutral"
           variant="ghost"
-          class="max-sm:-ms-4"
+          class="@max-md:-ms-4"
           label="Désactiver"
           :aria-label="`Désactiver le lien ${invitation.code}`"
           @click="$emit('revoke', invitation)"

@@ -145,3 +145,17 @@ export function formatTimeLeft(date: string, now = Date.now()) {
     ? format.format(Math.ceil(timeLeft / DAY), 'day')
     : format.format(Math.max(1, Math.ceil(timeLeft / HOUR)), 'hour')
 }
+
+// « Aujourd'hui », « Hier », « 12 avril », puis « 12 avril 2026 » si l'année a changé
+export function formatRecentDay(date: string, timeZone: string, now = Date.now()) {
+  const day = getDay(date, timeZone)
+  const isSameDay = (time: number) => {
+    const other = getDay(new Date(time).toISOString(), timeZone)
+    return day.day === other.day && day.month === other.month && day.year === other.year
+  }
+
+  if (isSameDay(now)) return 'Aujourd\'hui'
+  if (isSameDay(now - DAY)) return 'Hier'
+  const { year } = getDay(new Date(now).toISOString(), timeZone)
+  return `${day.day} ${day.month}${day.year === year ? '' : ` ${day.year}`}`
+}

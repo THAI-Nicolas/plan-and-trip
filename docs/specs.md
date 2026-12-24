@@ -152,7 +152,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
   - Privé : visible par son auteur seulement.
   - Partagé : visible et cochable par tous les membres.
   - Dans un voyage solo, le choix de visibilité est masqué (tout est privé).
-- **Messages** : fil unique par voyage, lisible par tous les membres. Contenu texte, auteur, date. Pas de modification, suppression possible (voir matrice).
+- **Messages** : fil unique par voyage, lisible par tous les membres. Contenu texte, auteur, date. Pas de modification, suppression possible (voir matrice). Le message d'un ancien membre n'est supprimable que par le propriétaire.
 - Rafraîchissement des messages : au retour sur l'onglet + toutes les 30 s (pas de WebSocket pour les messages en V1).
 
 ## 8. Modèle économique (Freemium)
