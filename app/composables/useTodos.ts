@@ -14,6 +14,11 @@ export function useTodos() {
     await request.refresh()
   }
 
+  async function deleteTodo({ id }: Todo) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
   // L'un après l'autre : deux clics rapides arrivent au serveur dans le bon ordre
   let lastSaving = Promise.resolve()
 
@@ -30,5 +35,5 @@ export function useTodos() {
     }
   }
 
-  return { ...request, createTodo, updateTodo, setTodoDone }
+  return { ...request, createTodo, updateTodo, deleteTodo, setTodoDone }
 }

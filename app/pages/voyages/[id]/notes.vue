@@ -4,9 +4,10 @@ import type { Todo, TodoInput } from '#shared/types/todo'
 useHead({ title: 'Notes du voyage' })
 
 const { data: trip } = useTrip()
-const { data: todos, error, createTodo, updateTodo, setTodoDone } = useTodos()
+const { data: todos, error, createTodo, updateTodo, deleteTodo, setTodoDone } = useTodos()
 
 const { item: editedTodo, isOpen: isEditing, open: openEditing } = usePanel<Todo>()
+const { item: deletedTodo, isOpen: isDeleting, open: openDeletion } = usePanel<Todo>()
 const toast = useToast()
 
 const title = computed(() => {
@@ -52,12 +53,19 @@ async function onToggle(todo: Todo, isDone: boolean) {
         :todos="todos"
         @toggle="onToggle"
         @edit="openEditing"
+        @delete="openDeletion"
       />
       <NotesTodoSlideover
         v-if="editedTodo"
         v-model:open="isEditing"
         :todo="editedTodo"
         :save="(input: TodoInput) => updateTodo(editedTodo!, input)"
+      />
+      <NotesTodoDeleteModal
+        v-if="deletedTodo"
+        v-model:open="isDeleting"
+        :todo="deletedTodo"
+        :remove="deleteTodo"
       />
     </template>
   </section>

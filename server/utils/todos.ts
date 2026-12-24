@@ -48,6 +48,11 @@ export async function updateTodo(tripId: string, todoId: string, userId: string,
   throw existingTodo ? createConflictError() : createTodoNotFoundError()
 }
 
+export async function deleteTodo(tripId: string, todoId: string, userId: string) {
+  const { count } = await sql`DELETE FROM todos WHERE id = ${todoId} AND trip_id = ${tripId} AND author_id = ${userId}`
+  if (count === 0) throw createTodoNotFoundError()
+}
+
 // Sans numéro de version : cocher ne change pas le texte, et le dernier clic l'emporte
 export async function setTodoDone(tripId: string, todoId: string, userId: string, isDone: boolean) {
   const { count } = await sql`

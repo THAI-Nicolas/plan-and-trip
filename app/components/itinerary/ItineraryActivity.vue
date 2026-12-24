@@ -27,7 +27,7 @@ const times = computed(() => formatActivityTimes(activity, step.timezone))
       {{ activity.address }}
     </p>
     <template #actions>
-      <ItineraryEntryMenu
+      <UiEntryMenu
         v-if="editable"
         :entry-name="activity.name"
         @edit="$emit('edit')"

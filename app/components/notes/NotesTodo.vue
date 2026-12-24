@@ -2,9 +2,7 @@
 import type { Todo } from '#shared/types/todo'
 
 defineProps<{ todo: Todo }>()
-const emit = defineEmits<{ toggle: [isDone: boolean], edit: [] }>()
-
-const menuItems: ActionMenuItem[][] = [[{ label: 'Modifier', opensPanel: true, onSelect: () => emit('edit') }]]
+defineEmits<{ toggle: [isDone: boolean], edit: [], delete: [] }>()
 </script>
 
 <template>
@@ -26,9 +24,10 @@ const menuItems: ActionMenuItem[][] = [[{ label: 'Modifier', opensPanel: true, o
       </template>
     </UCheckbox>
     <div class="shrink-0 py-2">
-      <UiActionMenu
-        :label="`Actions pour ${todo.content}`"
-        :items="menuItems"
+      <UiEntryMenu
+        :entry-name="todo.content"
+        @edit="$emit('edit')"
+        @delete="$emit('delete')"
       />
     </div>
   </div>

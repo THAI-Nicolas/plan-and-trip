@@ -2,7 +2,7 @@
 import type { Todo } from '#shared/types/todo'
 
 defineProps<{ todos?: Todo[] }>()
-defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo] }>()
+defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo], delete: [todo: Todo] }>()
 </script>
 
 <template>
@@ -18,6 +18,7 @@ defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo] }>()
         :todo="todo"
         @toggle="$emit('toggle', todo, $event)"
         @edit="$emit('edit', todo)"
+        @delete="$emit('delete', todo)"
       />
     </li>
   </ul>
