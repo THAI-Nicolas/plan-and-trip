@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import type { Todo } from '#shared/types/todo'
+import type { TripDetails } from '#shared/types/trip'
 
-defineProps<{ todos?: Todo[] }>()
+const { trip } = defineProps<{
+  todos?: Todo[]
+  trip: TripDetails
+  currentUserId?: string
+  emptyTitle: string
+}>()
 defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo], delete: [todo: Todo] }>()
 </script>
 
@@ -16,6 +22,9 @@ defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo], delete:
     >
       <NotesTodo
         :todo="todo"
+        :members="trip.members"
+        :current-user-id="currentUserId"
+        :can-manage="canManageSharedTodo(trip.role, todo.authorId === currentUserId)"
         @toggle="$emit('toggle', todo, $event)"
         @edit="$emit('edit', todo)"
         @delete="$emit('delete', todo)"
@@ -24,7 +33,7 @@ defineEmits<{ toggle: [todo: Todo, isDone: boolean], edit: [todo: Todo], delete:
   </ul>
   <UEmpty
     v-else-if="todos"
-    title="Pas encore de tâche."
+    :title="emptyTitle"
   />
   <div
     v-else
