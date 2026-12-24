@@ -7,6 +7,10 @@ const route = useRoute()
 
 const dates = computed(() => formatTripDates(trip) ?? 'Pas encore de dates')
 const isGroup = computed(() => trip.members.length > 1)
+// L'onglet Groupe a déjà son propre bouton
+const canInvite = computed(() => canDo(trip.role, 'invite')
+  && trip.members.length < PLAN_MEMBER_LIMITS[trip.ownerPlan]
+  && route.name !== 'voyages-id-groupe')
 const tripPath = computed(() => `/voyages/${trip.id}`)
 const settingsPath = computed(() => `${tripPath.value}/parametres`)
 const backLink = computed(() => route.path === settingsPath.value
@@ -37,6 +41,7 @@ const backLink = computed(() => route.path === settingsPath.value
           :members="trip.members"
           :class="isGroup && 'max-sm:hidden'"
         />
+        <GroupInviteButton v-if="canInvite" />
         <UTooltip text="Paramètres du voyage">
           <UButton
             :to="settingsPath"

@@ -250,7 +250,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 **Niveau 1 : hors voyage.** Barre en haut : logo, « Mes voyages », badge du plan, menu avatar (Profil, Passer Pro, Se déconnecter). Pas de barre latérale (trois destinations seulement, et elle disparaîtrait sur mobile). Sur mobile : logo et menu avatar.
 
 **Niveau 2 : dans un voyage.**
-- En-tête du voyage : image de couverture, retour vers Mes voyages, nom, dates, avatars des membres (en groupe, pas sur mobile : ils sont dans l'onglet Groupe), icône ⚙️ vers les paramètres.
+- En-tête du voyage : image de couverture, retour vers Mes voyages, nom, dates, avatars des membres (en groupe, pas sur mobile : ils sont dans l'onglet Groupe), bouton « Inviter quelqu'un » pour qui en a le droit et tant que le groupe n'est pas plein (sauf dans l'onglet Groupe, qui a le sien), icône ⚙️ vers les paramètres.
 - **4 onglets, toujours les mêmes** : Itinéraire, Budget, Notes, Groupe.
 - Ordinateur : onglets horizontaux sous l'en-tête. Mobile : **barre d'onglets fixe en bas** (icône + libellé).
 - Les paramètres ne sont pas un onglet (usage rare).
