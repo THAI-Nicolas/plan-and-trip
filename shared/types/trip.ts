@@ -3,6 +3,7 @@ import type { UserIdentity } from './auth'
 import type { tripSchema, tripUpdateSchema } from '../schemas/trip'
 import type { TripCover } from '../utils/covers'
 import type { TripRole } from '../utils/permissions'
+import type { Plan } from '../utils/plans'
 
 export type TripForm = z.input<typeof tripSchema>
 export type TripInput = z.output<typeof tripSchema>
@@ -11,6 +12,7 @@ export type TripUpdateInput = z.output<typeof tripUpdateSchema>
 // La couleur est celle du membre dans ce voyage, parfois différente de celle de son profil
 export interface TripMember extends UserIdentity {
   id: string
+  role: TripRole
 }
 
 // Les dates sont des objets côté serveur, puis du texte une fois reçues par la page
@@ -28,5 +30,7 @@ export interface TripSummary<DateValue = string> {
 
 export interface TripDetails<DateValue = string> extends TripSummary<DateValue> {
   description: string | null
+  // Le plan du propriétaire fixe les limites du voyage pour tous ses membres
+  ownerPlan: Plan
   version: number
 }
