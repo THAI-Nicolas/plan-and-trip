@@ -80,7 +80,10 @@ export function updateStep(tripId: string, stepId: string, { place, arrivalAt, d
       WHERE id = ${stepId}
       RETURNING ${stepColumns}
     `
-    if (current.timezone !== timezone) await keepTransportLocalTimes(tx, stepId, current.timezone, timezone)
+    if (current.timezone !== timezone) {
+      await keepTransportLocalTimes(tx, stepId, current.timezone, timezone)
+      await keepActivityLocalTimes(tx, stepId, current.timezone, timezone)
+    }
     return step
   })
 }

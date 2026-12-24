@@ -45,3 +45,21 @@ export function createActivity(tripId: string, input: ActivityInput) {
     return activity
   })
 }
+
+// Une visite à 10 h reste à 10 h quand son étape change de fuseau.
+// Si un changement d'heure plaçait la fin avant le début, l'activité garderait ses instants d'origine.
+export async function keepActivityLocalTimes(tx: TransactionSql, stepId: string, oldTimezone: string, newTimezone: string) {
+  await tx`
+    UPDATE activities
+    SET starts_at = moved.starts_at, ends_at = moved.ends_at
+    FROM (
+      SELECT
+        id,
+        starts_at AT TIME ZONE ${oldTimezone} AT TIME ZONE ${newTimezone} AS starts_at,
+        ends_at AT TIME ZONE ${oldTimezone} AT TIME ZONE ${newTimezone} AS ends_at
+      FROM activities
+      WHERE step_id = ${stepId}
+    ) AS moved
+    WHERE activities.id = moved.id AND (moved.ends_at > moved.starts_at) IS NOT FALSE
+  `
+}
