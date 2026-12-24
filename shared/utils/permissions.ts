@@ -22,3 +22,9 @@ export function canDo(role: TripRole, action: TripAction) {
   const roles: TripRole[] = ALLOWED_ROLES[action]
   return roles.includes(role)
 }
+
+// Changer le rôle ou exclure : le propriétaire agit sur tous les autres, un éditeur seulement sur les lecteurs
+export function canManageMember(role: TripRole, memberRole: TripRole) {
+  if (role === 'owner') return memberRole !== 'owner'
+  return role === 'editor' && memberRole === 'viewer'
+}
