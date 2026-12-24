@@ -6,6 +6,8 @@ import { OUTDATED_PAGE, versionSchema } from './version'
 
 export const STEP_NOTES_MAX_LENGTH = 1000
 
+export const stepIdSchema = z.uuid('Choisis une étape.')
+
 export const stepSchema = z
   .object({
     place: placeSchema,
