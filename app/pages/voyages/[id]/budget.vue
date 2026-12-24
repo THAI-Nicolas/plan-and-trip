@@ -4,7 +4,9 @@ useHead({ title: 'Budget du voyage' })
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
-const { data: expenses, error, totalCents } = useExpenses()
+const { data: expenses, error, totalCents, createExpense } = useExpenses()
+
+const isAdding = ref(false)
 
 const title = computed(() => {
   const count = expenses.value?.length
@@ -32,16 +34,30 @@ const title = computed(() => {
         :is-group="trip.members.length > 1"
       />
       <section class="flex flex-col gap-4">
-        <h2>{{ title }}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <h2>{{ title }}</h2>
+          <UButton
+            v-if="expenses?.length"
+            size="lg"
+            label="Ajouter une dépense"
+            @click="isAdding = true"
+          />
+        </div>
         <UEmpty
           v-if="expenses?.length === 0"
           title="Pas encore de dépense."
+          :actions="[{ label: 'Ajouter une dépense', size: 'lg', onClick: () => { isAdding = true } }]"
         />
         <BudgetExpenseList
           v-else
           :expenses="expenses"
         />
       </section>
+
+      <BudgetExpenseSlideover
+        v-model:open="isAdding"
+        :save="createExpense"
+      />
     </template>
   </div>
 </template>

@@ -1,4 +1,4 @@
-import type { Expense } from '#shared/types/expense'
+import type { Expense, ExpenseInput } from '#shared/types/expense'
 
 export function useExpenses() {
   const path = `/api/trips/${useRoute().params.id}/expenses`
@@ -6,5 +6,10 @@ export function useExpenses() {
 
   const totalCents = computed(() => request.data.value?.reduce((total, { amountCents }) => total + amountCents, 0))
 
-  return { ...request, totalCents }
+  async function createExpense(input: ExpenseInput) {
+    await $fetch(path, { method: 'POST', body: input })
+    await request.refresh()
+  }
+
+  return { ...request, totalCents, createExpense }
 }
