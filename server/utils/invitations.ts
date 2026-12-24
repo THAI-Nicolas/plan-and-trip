@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { invitationCodeSchema } from '#shared/schemas/invitation'
-import type { Invitation, InvitationInput } from '#shared/types/invitation'
+import type { Invitation, InvitationInput, InvitationPreview } from '#shared/types/invitation'
 
 // Sans I, L, O, 0 ni 1, faciles à confondre quand on recopie un code
 const CODE_CHARACTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
@@ -58,8 +58,8 @@ export async function requireInvitation(event: H3Event, userId: string) {
 
   const code = invitationCodeSchema.safeParse(getRouterParam(event, 'code')).data
   const [invitation] = code
-    ? await sql<{ tripId: string, role: InvitationInput['role'], isRevoked: boolean, isExpired: boolean }[]>`
-        SELECT trip_id, role, revoked_at IS NOT NULL AS is_revoked, expires_at <= now() AS is_expired
+    ? await sql<{ id: string, tripId: string, role: InvitationInput['role'], isRevoked: boolean, isExpired: boolean }[]>`
+        SELECT id, trip_id, role, revoked_at IS NOT NULL AS is_revoked, expires_at <= now() AS is_expired
         FROM trip_invitations
         WHERE code = ${code}
       `
@@ -69,16 +69,34 @@ export async function requireInvitation(event: H3Event, userId: string) {
   // Seuls les codes inconnus comptent : la limite sert à empêcher de les deviner
   releaseAttempt(limits)
 
+  // Pas de statut 410 : Chrome garde cette réponse en cache sans limite
   if (invitation.isRevoked) {
-    throw createError({ statusCode: 410, message: 'Ce lien a été désactivé. Demande un nouveau lien à un membre du voyage.' })
+    throw createError({ statusCode: 403, message: 'Ce lien a été désactivé. Demande un nouveau lien à un membre du voyage.' })
   }
   if (invitation.isExpired) {
-    throw createError({ statusCode: 410, message: 'Ce lien a expiré. Demande un nouveau lien à un membre du voyage.' })
+    throw createError({ statusCode: 403, message: 'Ce lien a expiré. Demande un nouveau lien à un membre du voyage.' })
   }
-  return { tripId: invitation.tripId, role: invitation.role }
+  return { id: invitation.id, tripId: invitation.tripId, role: invitation.role }
 }
 
-export async function joinTrip(userId: string, { tripId, role }: Awaited<ReturnType<typeof requireInvitation>>) {
+type ValidInvitation = Awaited<ReturnType<typeof requireInvitation>>
+
+export async function getInvitationPreview(userId: string, { id, tripId }: ValidInvitation) {
+  const [preview] = await sql<[InvitationPreview]>`
+    SELECT
+      trips.id AS trip_id, trips.name AS trip_name, trips.cover, display_name AS inviter_name, role,
+      (SELECT count(*)::integer FROM trip_members WHERE trip_id = trips.id) AS member_count,
+      EXISTS (SELECT FROM trip_members WHERE trip_id = trips.id AND user_id = ${userId}) AS is_member
+    FROM trip_invitations
+    JOIN trips ON trips.id = trip_id
+    JOIN users ON users.id = created_by
+    WHERE trip_invitations.id = ${id}
+  `
+  if (!preview.isMember) await requireMemberSlot(sql, tripId)
+  return preview
+}
+
+export async function joinTrip(userId: string, { tripId, role }: ValidInvitation) {
   await sql.begin(async (tx) => {
     const [member] = await tx`SELECT role FROM trip_members WHERE trip_id = ${tripId} AND user_id = ${userId}`
     if (member) throw createError({ statusCode: 409, message: 'Tu fais déjà partie de ce voyage.' })

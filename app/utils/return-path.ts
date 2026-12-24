@@ -10,3 +10,7 @@ export function getReturnPath(value: unknown) {
 
   return url.pathname + url.search + url.hash
 }
+
+export function isInvitationReturn(value: unknown) {
+  return getReturnPath(value).startsWith('/invitation/')
+}

@@ -58,6 +58,7 @@ async function onSubmit(event: FormSubmitEvent<RegisterInput>) {
   <UAuthForm
     ref="form"
     title="Créer un compte"
+    :description="isInvitationReturn(route.query.retour) ? 'Tu verras ton invitation juste après.' : undefined"
     :as="{ title: 'h1' }"
     method="post"
     :schema="registerSchema"

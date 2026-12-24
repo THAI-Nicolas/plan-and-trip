@@ -1,4 +1,4 @@
-import type { TransactionSql } from 'postgres'
+import type { ISql, TransactionSql } from 'postgres'
 
 // À appeler dans la transaction qui ajoute le voyage : la ligne de l'utilisateur reste verrouillée jusqu'à la fin,
 // donc deux créations simultanées ne peuvent pas dépasser la limite
@@ -26,7 +26,7 @@ export async function requireTripSlot(tx: TransactionSql, userId: string) {
 
 // À appeler dans la transaction qui ajoute le membre : le voyage reste verrouillé jusqu'à la fin,
 // donc deux arrivées simultanées ne peuvent pas dépasser la limite
-export async function requireMemberSlot(tx: TransactionSql, tripId: string) {
+export async function requireMemberSlot(tx: ISql, tripId: string) {
   await tx`SELECT id FROM trips WHERE id = ${tripId} FOR UPDATE`
 
   const [{ plan, count }] = await tx<[{ plan: Plan, count: number }]>`

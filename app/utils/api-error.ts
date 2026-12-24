@@ -1,7 +1,8 @@
 import { FetchError } from 'ofetch'
 
+// useFetch range l'erreur reçue dans une NuxtError, $fetch la laisse telle quelle
 export function getApiErrorMessage(error: unknown) {
-  const message = error instanceof FetchError ? error.data?.message : undefined
+  const { message } = (isNuxtError<{ message?: unknown }>(error) || error instanceof FetchError ? error.data : null) ?? {}
   return typeof message === 'string' && message ? message : 'Une erreur est survenue. Réessaie dans un instant.'
 }
 
