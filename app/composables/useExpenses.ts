@@ -11,5 +11,10 @@ export function useExpenses() {
     await request.refresh()
   }
 
-  return { ...request, totalCents, createExpense }
+  async function updateExpense({ id }: Expense, input: ExpenseInput) {
+    await $fetch(`${path}/${id}`, { method: 'PATCH', body: input })
+    await request.refresh()
+  }
+
+  return { ...request, totalCents, createExpense, updateExpense }
 }

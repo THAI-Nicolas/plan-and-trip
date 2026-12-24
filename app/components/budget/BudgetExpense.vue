@@ -2,6 +2,7 @@
 import type { Expense } from '#shared/types/expense'
 
 const { expense } = defineProps<{ expense: Expense }>()
+defineEmits<{ edit: [] }>()
 
 const caption = computed(() => {
   const { category, subcategory, spentOn } = expense
@@ -47,5 +48,15 @@ const caption = computed(() => {
         {{ expense.notes }}
       </p>
     </div>
+    <UTooltip text="Modifier la dépense">
+      <UButton
+        icon="i-lucide-pencil"
+        color="neutral"
+        variant="ghost"
+        class="-my-1 self-start"
+        :aria-label="`Modifier ${expense.label}`"
+        @click="$emit('edit')"
+      />
+    </UTooltip>
   </div>
 </template>

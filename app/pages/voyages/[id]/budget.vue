@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import type { Expense, ExpenseInput } from '#shared/types/expense'
+
 useHead({ title: 'Budget du voyage' })
 
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
-const { data: expenses, error, totalCents, createExpense } = useExpenses()
+const { data: expenses, error, totalCents, createExpense, updateExpense } = useExpenses()
 
 const isAdding = ref(false)
+const { item: editedExpense, isOpen: isEditing, open: openEditing } = usePanel<Expense>()
 
 const title = computed(() => {
   const count = expenses.value?.length
@@ -51,12 +54,19 @@ const title = computed(() => {
         <BudgetExpenseList
           v-else
           :expenses="expenses"
+          @edit="openEditing"
         />
       </section>
 
       <BudgetExpenseSlideover
         v-model:open="isAdding"
         :save="createExpense"
+      />
+      <BudgetExpenseSlideover
+        v-if="editedExpense"
+        v-model:open="isEditing"
+        :expense="editedExpense"
+        :save="(input: ExpenseInput) => updateExpense(editedExpense!, input)"
       />
     </template>
   </div>

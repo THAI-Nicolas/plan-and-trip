@@ -2,6 +2,7 @@
 import type { Expense } from '#shared/types/expense'
 
 defineProps<{ expenses?: Expense[] }>()
+defineEmits<{ edit: [expense: Expense] }>()
 </script>
 
 <template>
@@ -13,7 +14,10 @@ defineProps<{ expenses?: Expense[] }>()
       v-for="expense in expenses"
       :key="expense.id"
     >
-      <BudgetExpense :expense="expense" />
+      <BudgetExpense
+        :expense="expense"
+        @edit="$emit('edit', expense)"
+      />
     </li>
   </ul>
   <div
