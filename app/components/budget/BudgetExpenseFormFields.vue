@@ -2,6 +2,8 @@
 import type { ExpenseForm } from '#shared/types/expense'
 import { EXPENSE_ADDRESS_MAX_LENGTH, EXPENSE_LABEL_MAX_LENGTH, EXPENSE_NOTES_MAX_LENGTH, EXPENSE_REFERENCE_MAX_LENGTH } from '#shared/schemas/expense'
 
+defineProps<{ itineraryItems: ItineraryItem[] }>()
+
 const form = defineModel<ExpenseForm>({ required: true })
 
 const categoryItems = EXPENSE_CATEGORIES.map(category => ({ label: EXPENSE_CATEGORY_LABELS[category], value: category, icon: EXPENSE_ICONS[category] }))
@@ -72,6 +74,18 @@ const typeItems = computed(() => {
         v-model.nullable="form.spentOn"
         type="date"
         class="w-full"
+      />
+    </UFormField>
+    <UFormField
+      v-if="itineraryItems.length"
+      name="linkedItem"
+      label="Élément de l'itinéraire"
+      hint="Facultatif"
+      size="lg"
+    >
+      <BudgetLinkedItemSelect
+        v-model="form.linkedItem"
+        :items="itineraryItems"
       />
     </UFormField>
 

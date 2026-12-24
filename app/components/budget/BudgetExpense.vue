@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Expense } from '#shared/types/expense'
 
-const { expense } = defineProps<{ expense: Expense }>()
+const { expense } = defineProps<{ expense: Expense, linkedName?: string }>()
 defineEmits<{ edit: [], delete: [] }>()
 
 const caption = computed(() => {
@@ -28,6 +28,12 @@ const caption = computed(() => {
       </div>
       <p class="text-muted">
         {{ caption }}
+      </p>
+      <p
+        v-if="linkedName"
+        class="wrap-anywhere"
+      >
+        Itinéraire&nbsp;: {{ linkedName }}
       </p>
       <p
         v-if="expense.bookingReference"

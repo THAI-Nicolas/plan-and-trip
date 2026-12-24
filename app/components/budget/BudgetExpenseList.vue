@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Expense } from '#shared/types/expense'
 
-defineProps<{ expenses?: Expense[] }>()
+const { itineraryItems } = defineProps<{ expenses?: Expense[], itineraryItems: ItineraryItem[] }>()
 defineEmits<{ edit: [expense: Expense], delete: [expense: Expense] }>()
+
+const getLinkedName = ({ linkedItem }: Expense) => itineraryItems.find(({ id }) => id === linkedItem?.id)?.name
 </script>
 
 <template>
@@ -16,6 +18,7 @@ defineEmits<{ edit: [expense: Expense], delete: [expense: Expense] }>()
     >
       <BudgetExpense
         :expense="expense"
+        :linked-name="getLinkedName(expense)"
         @edit="$emit('edit', expense)"
         @delete="$emit('delete', expense)"
       />

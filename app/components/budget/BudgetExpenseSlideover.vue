@@ -4,6 +4,7 @@ import { expenseSchema } from '#shared/schemas/expense'
 
 const { expense } = defineProps<{
   expense?: Expense
+  itineraryItems: ItineraryItem[]
   save: (input: ExpenseInput) => Promise<void>
 }>()
 
@@ -22,6 +23,7 @@ function createForm(): ExpenseForm {
     category: undefined,
     subcategory: null,
     spentOn: null,
+    linkedItem: null,
     bookingReference: null,
     address: null,
     notes: null
@@ -43,6 +45,9 @@ watch(isOpen, (open) => {
     :state="state"
     :save="save"
   >
-    <BudgetExpenseFormFields v-model="state" />
+    <BudgetExpenseFormFields
+      v-model="state"
+      :itinerary-items="itineraryItems"
+    />
   </UiFormSlideover>
 </template>

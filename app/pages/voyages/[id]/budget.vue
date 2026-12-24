@@ -7,6 +7,7 @@ const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
 const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense } = useExpenses()
+const itineraryItems = useItineraryItems()
 
 const isAdding = ref(false)
 const { item: editedExpense, isOpen: isEditing, open: openEditing } = usePanel<Expense>()
@@ -55,6 +56,7 @@ const title = computed(() => {
         <BudgetExpenseList
           v-else
           :expenses="expenses"
+          :itinerary-items="itineraryItems"
           @edit="openEditing"
           @delete="openDeletion"
         />
@@ -62,12 +64,14 @@ const title = computed(() => {
 
       <BudgetExpenseSlideover
         v-model:open="isAdding"
+        :itinerary-items="itineraryItems"
         :save="createExpense"
       />
       <BudgetExpenseSlideover
         v-if="editedExpense"
         v-model:open="isEditing"
         :expense="editedExpense"
+        :itinerary-items="itineraryItems"
         :save="(input: ExpenseInput) => updateExpense(editedExpense!, input)"
       />
       <BudgetExpenseDeleteModal
