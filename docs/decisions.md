@@ -97,6 +97,7 @@
 | 2026-12-24 | Total du budget dans un bloc à la couleur de la personne connectée | C'est le chiffre à voir en premier, et la seule grande surface de couleur de l'écran |
 | 2026-12-24 | Barre du plafond sous le bloc du total, sur fond blanc | Le rouge du dépassement ne se lit pas sur la couleur d'une personne |
 | 2026-12-24 | Étape : l'heure d'arrivée et de départ est facultative. Deux colonnes disent si elle est connue. Sans heure, l'arrivée est enregistrée au début du jour et le départ à sa fin | On connaît souvent le jour avant l'heure. Une heure inventée déclencherait de faux avertissements |
+| 2026-12-24 | Créer un voyage : une page au lieu d'un panneau, avec le voyage et ses étapes enregistrés en une fois. On commence par les lieux, le nom est proposé, et on donne des nuits plutôt que des dates | Le voyage créé n'est plus vide. Une seule date suffit pour tout le voyage. C'est ce que font Wanderlog et Stippl |
 
 ## Remplacées
 

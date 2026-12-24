@@ -16,16 +16,7 @@ const backLink = computed(() => route.path === settingsPath.value
 
 <template>
   <header class="flex flex-col items-start gap-3">
-    <ULink
-      :to="backLink.to"
-      class="-ms-1 inline-flex items-center gap-1 font-medium text-muted hover:text-highlighted pointer-coarse:min-h-11"
-    >
-      <UIcon
-        name="i-lucide-chevron-left"
-        class="size-5"
-      />
-      {{ backLink.label }}
-    </ULink>
+    <UiBackLink v-bind="backLink" />
     <div class="flex w-full items-end justify-between gap-4">
       <div class="flex min-w-0 flex-col gap-1">
         <h1 class="wrap-anywhere">

@@ -32,7 +32,7 @@ const nights = computed(() => countNights(step))
           v-if="nights"
           class="shrink-0 text-muted"
         >
-          {{ nights }} {{ nights > 1 ? 'nuits' : 'nuit' }}
+          {{ formatNights(nights) }}
         </p>
       </div>
       <p class="text-muted">

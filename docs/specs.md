@@ -38,6 +38,7 @@
 - **Image de couverture** : choisie dans une petite galerie d'images fournie avec l'app, avec une image par défaut. Aucun upload. Une copie garde la couverture d'origine. Modifiable par le propriétaire et les éditeurs, comme le nom.
 - Un voyage est **solo** tant qu'il n'a qu'un membre ; il devient **de groupe** dès qu'un deuxième membre rejoint. Pas de distinction à la création.
 - Les **dates du voyage** sont déduites des étapes (première arrivée → dernier départ), pas saisies à part.
+- **Création** : le voyage est enregistré avec ses premières étapes, 30 au maximum, toutes facultatives. Avec une date de début, chaque étape a un nombre de nuits (0 à 90) et ses dates en sont déduites. Sans date de début, les étapes n'ont pas de dates. La description s'écrit ensuite, dans les paramètres.
 - Seul le propriétaire peut **supprimer** le voyage (confirmation obligatoire). La suppression vaut pour tous les membres.
 
 ## 3. Membres, rôles et invitations
@@ -268,7 +269,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 | Barre du haut, onglets du voyage (ce sont des routes) | `UNavigationMenu` |
 | Sous-onglets dans une page | `UTabs` |
 | Bascule Liste / Carte, filtre des notes | `UTabs` (version compacte) |
-| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. Exception : `/profil`, où les formulaires sont dans la page. |
+| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. Exceptions : `/profil` et `/voyages/nouveau`, où le formulaire est dans la page. |
 | Confirmation d'une action destructrice | `UModal` |
 | Actions sur une ligne (modifier, supprimer…) | `UDropdownMenu` derrière une icône ⋯ |
 | Retour après action, conflit de version | `useToast()` |
@@ -288,6 +289,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales, liées depuis le pied de page et l'inscription | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
 | `/voyages` | **Mes voyages** | connecté |
+| `/voyages/nouveau` | Créer un voyage | connecté |
 | `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
 | `/voyages/[id]/budget` | Onglet Budget | membre |
 | `/voyages/[id]/notes` | Onglet Notes | membre |
@@ -308,7 +310,9 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Connexion et mot de passe oublié** — formulaire à gauche, exemple de voyage en groupe à droite : quatre blocs, aux couleurs de Léa, Karim et Tom, et la photo du groupe. Sur mobile, seulement deux blocs au-dessus du formulaire, sans télécharger la photo.
 
-**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
+**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
+
+**Créer un voyage** — « Où vas-tu ? » en premier : on ajoute un ou plusieurs lieux, puis la date de début, qui permet de régler les nuits de chaque étape. Le nom est proposé d'après les lieux et reste modifiable. Quatre images de couverture. La création mène à l'itinéraire, déjà rempli. La saisie est gardée si on quitte la page, jusqu'à la déconnexion.
 
 **Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 

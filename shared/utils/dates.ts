@@ -150,6 +150,8 @@ export function formatDuration(start: string, end: string) {
   return [`${hours}\u00A0h`, minutes % 60 && String(minutes % 60).padStart(2, '0')].filter(Boolean).join('\u00A0')
 }
 
+export const formatNights = (count: number) => `${count} ${count > 1 ? 'nuits' : 'nuit'}`
+
 export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {
   if (!arrivalAt || !departureAt) return 0
   const getTime = (date: string) => Date.parse(getLocalDay(date, timezone))

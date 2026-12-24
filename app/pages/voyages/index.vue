@@ -1,11 +1,9 @@
 <script setup lang="ts">
 useHead({ title: 'Mes voyages' })
 
-const { data: trips, error, tripLimit, ownedCount, createTrip, joinTrip } = useTrips()
+const { data: trips, error, tripLimit, ownedCount, isLimitReached, joinTrip } = useTrips()
 
-const isCreating = ref(false)
 const isJoining = ref(false)
-const isLimitReached = computed(() => ownedCount.value >= tripLimit.value)
 const counter = computed(() => {
   if (!ownedCount.value || tripLimit.value === Infinity) return null
   const text = `${ownedCount.value}/${tripLimit.value} voyages créés`
@@ -39,9 +37,9 @@ const isEmpty = computed(() => trips.value?.length === 0)
         />
         <UButton
           size="lg"
+          to="/voyages/nouveau"
           label="Créer un voyage"
           :disabled="isLimitReached"
-          @click="isCreating = true"
         />
       </div>
     </div>
@@ -57,7 +55,7 @@ const isEmpty = computed(() => trips.value?.length === 0)
       v-else-if="isEmpty"
       title="Tu n'as pas encore de voyage."
       :actions="[
-        { label: 'Créer un voyage', size: 'lg', onClick: () => { isCreating = true } },
+        { label: 'Créer un voyage', size: 'lg', to: '/voyages/nouveau' },
         { label: 'Rejoindre avec un code', size: 'lg', color: 'neutral', variant: 'outline', onClick: () => { isJoining = true } }
       ]"
     />
@@ -66,10 +64,6 @@ const isEmpty = computed(() => trips.value?.length === 0)
       :trips="trips"
     />
 
-    <TripCreateSlideover
-      v-model:open="isCreating"
-      :save="createTrip"
-    />
     <TripJoinSlideover
       v-model:open="isJoining"
       :join="joinTrip"
