@@ -40,7 +40,7 @@ definePageMeta({ layout: 'public' })
     <LegalSection title="Accès à tes données">
       <p>
         Les membres d'un voyage voient son contenu, ton nom et ta photo.
-        Tes dépenses personnelles restent visibles par toi seul.
+        Tes dépenses personnelles et tes tâches restent visibles par toi seul.
       </p>
       <p>
         Les données sont stockées chez <NuxtLink to="/mentions-legales">notre hébergeur</NuxtLink>.

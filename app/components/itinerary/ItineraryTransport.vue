@@ -42,7 +42,7 @@ const duration = computed(() => {
       Référence {{ transport.reference }}
     </p>
     <template #actions>
-      <ItineraryEntryMenu
+      <UiEntryMenu
         v-if="editable"
         :entry-name="name"
         @edit="$emit('edit')"

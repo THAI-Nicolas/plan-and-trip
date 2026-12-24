@@ -34,7 +34,7 @@
 - [x] Étapes : CRUD, fuseau horaire, réordonnancement (glisser-déposer, « Monter » et « Descendre »), avertissements de dates
 - [x] Transports : CRUD, trajet / transport local, avertissement de cohérence
 - [x] Activités : CRUD, catégories, avertissement de dates
-- [ ] Todos privés
+- [x] Todos privés
 - [x] **Premier déploiement sur le VPS** (Node + systemd + Nginx + HTTPS + PostgreSQL)
   - Limite de tentatives : Nginx doit envoyer `X-Real-IP $remote_addr`, Node n'écouter que sur `127.0.0.1`, et systemd lancer une seule instance
   - Photos de profil : `NUXT_UPLOAD_DIR` hors du dossier de l'application, `client_max_body_size 2m` dans Nginx (1 Mo par défaut)
@@ -200,3 +200,5 @@
 | 2026-12-24 | Un transport s'ajoute depuis le menu « … » de son étape de départ et s'affiche sous elle. Il est signalé si ses deux étapes ne se suivent pas dans l'ordre du voyage | L'étape suivante est déjà choisie comme arrivée. L'avertissement couvre aussi un trajet dans le mauvais sens |
 | 2026-12-24 | Activité : ajoutée depuis le menu « … » de son étape, à l'heure du lieu, et déplaçable vers une autre étape. Les activités sont repliées sous l'étape, puis dépliées après un ajout | L'itinéraire reste court. Un ajout se voit tout de suite |
 | 2026-12-24 | Une activité est signalée si elle commence avant l'arrivée à l'étape ou finit après le départ, à l'heure près. Le bouton qui déplie la liste l'annonce aussi | Repliée, la liste cacherait l'avertissement |
+| 2026-12-24 | À l'écran, un todo s'appelle une « tâche ». Cocher ne change pas son numéro de version | Interface en français uniquement. Cocher et modifier le texte ne se gênent pas |
+| 2026-12-24 | Onglets du voyage : Itinéraire et Notes pour l'instant, Budget et Groupe s'ajouteront avec leur page. Barre du bas sous 640 px, masquée dans les paramètres | Pas d'onglet qui mène à une page vide |
