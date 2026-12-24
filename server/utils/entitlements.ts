@@ -23,3 +23,23 @@ export async function requireTripSlot(tx: TransactionSql, userId: string) {
     })
   }
 }
+
+// À appeler dans la transaction qui ajoute le membre : le voyage reste verrouillé jusqu'à la fin,
+// donc deux arrivées simultanées ne peuvent pas dépasser la limite
+export async function requireMemberSlot(tx: TransactionSql, tripId: string) {
+  await tx`SELECT id FROM trips WHERE id = ${tripId} FOR UPDATE`
+
+  const [{ plan, count }] = await tx<[{ plan: Plan, count: number }]>`
+    SELECT
+      (SELECT plan FROM users JOIN trip_members ON user_id = users.id WHERE trip_id = ${tripId} AND role = 'owner') AS plan,
+      (SELECT count(*)::integer FROM trip_members WHERE trip_id = ${tripId}) AS count
+  `
+
+  const limit = PLAN_MEMBER_LIMITS[plan]
+  if (count >= limit) {
+    throw createError({
+      statusCode: 403,
+      message: `Ce voyage a atteint la limite de ${limit} membres du plan ${PLAN_LABELS[plan]}. Son propriétaire peut passer au plan Pro.`
+    })
+  }
+}
