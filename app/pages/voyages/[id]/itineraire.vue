@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import type { Step, StepInput } from '#shared/types/step'
+import type { Transport, TransportInput } from '#shared/types/transport'
 
 const { data: trip } = useTrip()
-const { data: steps, error, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
+const { data: steps, error: stepsError, createStep, updateStep, loadLinkedItems, deleteStep, reorderSteps } = useSteps()
+const { data: transports, error: transportsError, createTransport, updateTransport, deleteTransport } = useTransports()
 
 const isAdding = ref(false)
-const isEditing = ref(false)
-const editedStep = ref<Step>()
-const isDeleting = ref(false)
-const deletedStep = ref<Step>()
+const { item: editedStep, isOpen: isEditing, open: openEditing } = usePanel<Step>()
+const { item: deletedStep, isOpen: isDeleting, open: openDeletion } = usePanel<Step>()
+const { item: transportOrigin, isOpen: isAddingTransport, open: openTransportAdding } = usePanel<Step>()
+const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEditing } = usePanel<Transport>()
+const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
 const title = computed(() => {
@@ -16,16 +19,6 @@ const title = computed(() => {
   if (!count) return 'Itinéraire'
   return count > 1 ? `${count} étapes` : '1 étape'
 })
-
-function openEditing(step: Step) {
-  editedStep.value = step
-  isEditing.value = true
-}
-
-function openDeletion(step: Step) {
-  deletedStep.value = step
-  isDeleting.value = true
-}
 </script>
 
 <template>
@@ -48,11 +41,11 @@ function openDeletion(step: Step) {
         />
       </div>
       <UAlert
-        v-if="error"
+        v-if="stepsError || transportsError"
         color="error"
         variant="subtle"
         role="alert"
-        title="Les étapes ne s'affichent pas. Recharge la page."
+        title="L'itinéraire ne s'affiche pas. Recharge la page."
       />
       <UEmpty
         v-else-if="steps?.length === 0"
@@ -61,11 +54,15 @@ function openDeletion(step: Step) {
       />
       <ItineraryStepList
         v-else
-        :steps="steps"
+        :steps="transports && steps"
+        :transports="transports"
         :editable="canEdit"
         :reorder="reorderSteps"
         @edit="openEditing"
         @delete="openDeletion"
+        @add-transport="openTransportAdding"
+        @edit-transport="openTransportEditing"
+        @delete-transport="openTransportDeletion"
       />
     </section>
 
@@ -88,6 +85,27 @@ function openDeletion(step: Step) {
       :step="deletedStep"
       :load-linked-items="loadLinkedItems"
       :remove="deleteStep"
+    />
+    <ItineraryTransportSlideover
+      v-if="canEdit && steps && transportOrigin"
+      v-model:open="isAddingTransport"
+      :steps="steps"
+      :from-step="transportOrigin"
+      :save="createTransport"
+    />
+    <ItineraryTransportSlideover
+      v-if="canEdit && steps && editedTransport"
+      v-model:open="isEditingTransport"
+      :steps="steps"
+      :transport="editedTransport"
+      :save="(input: TransportInput) => updateTransport(editedTransport!, input)"
+    />
+    <ItineraryTransportDeleteModal
+      v-if="canEdit && steps && deletedTransport"
+      v-model:open="isDeletingTransport"
+      :steps="steps"
+      :transport="deletedTransport"
+      :remove="deleteTransport"
     />
   </div>
 </template>

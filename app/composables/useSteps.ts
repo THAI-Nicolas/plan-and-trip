@@ -5,24 +5,24 @@ export function useSteps() {
   const path = `${tripPath}/steps`
   const request = useFetch<Step[]>(path, { key: path })
 
-  // Les dates du voyage, affichées dans l'en-tête, viennent des étapes
-  const refreshStepsAndTrip = () => refreshNuxtData([path, tripPath])
+  // Les étapes donnent les dates du voyage, affichées dans l'en-tête, et les fuseaux des transports
+  const refreshItinerary = () => refreshNuxtData([path, tripPath, `${tripPath}/transports`])
 
   async function createStep(input: StepInput) {
     await $fetch(path, { method: 'POST', body: input })
-    await refreshStepsAndTrip()
+    await refreshItinerary()
   }
 
   async function updateStep({ id, version }: Step, input: StepInput) {
     await $fetch(`${path}/${id}`, { method: 'PATCH', body: { ...input, version } })
-    await refreshStepsAndTrip()
+    await refreshItinerary()
   }
 
   const loadLinkedItems = ({ id }: Step) => $fetch<StepLinkedItems>(`${path}/${id}/linked-items`)
 
   async function deleteStep({ id }: Step) {
     await $fetch(`${path}/${id}`, { method: 'DELETE' })
-    await refreshStepsAndTrip()
+    await refreshItinerary()
   }
 
   async function reorderSteps(reordered: Step[]) {

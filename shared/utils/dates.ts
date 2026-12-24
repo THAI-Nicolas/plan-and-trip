@@ -5,13 +5,20 @@ interface TripDates {
   endTimezone: string | null
 }
 
+interface TransportTimes {
+  departureAt: string | null
+  arrivalAt: string | null
+  toStepId: string | null
+}
+
 interface StepDates {
   arrivalAt: string | null
   departureAt: string | null
   timezone: string
 }
 
-const DAY = 24 * 60 * 60 * 1000
+const MINUTE = 60 * 1000
+const DAY = 24 * 60 * MINUTE
 
 function getDay(date: string, timeZone: string) {
   const parts = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone }).formatToParts(new Date(date))
@@ -54,6 +61,36 @@ export function toLocalDateTime(date: string, timeZone: string) {
   // « sv-SE » écrit la date sous la forme 2027-04-12 14:00
   const format = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone })
   return format.format(new Date(date)).replace(' ', 'T')
+}
+
+// Chaque heure est celle du lieu où elle a lieu
+export function formatTransportTimes({ departureAt, arrivalAt, toStepId }: TransportTimes, departureTimezone: string, arrivalTimezone: string) {
+  const format = (date: string, timeZone: string) => {
+    const { day, month } = getDay(date, timeZone)
+    return { day: `${day} ${month}`, time: toLocalDateTime(date, timeZone).slice(11) }
+  }
+  const departure = departureAt ? format(departureAt, departureTimezone) : null
+  const arrival = arrivalAt ? format(arrivalAt, arrivalTimezone) : null
+
+  if (departure && arrival) {
+    return departure.day === arrival.day
+      ? `Le ${departure.day} de ${departure.time} à ${arrival.time}`
+      : `Du ${departure.day} à ${departure.time} au ${arrival.day} à ${arrival.time}`
+  }
+  if (departure) return `${toStepId ? 'Départ' : 'Début'} le ${departure.day} à ${departure.time}`
+  if (arrival) return `${toStepId ? 'Arrivée' : 'Fin'} le ${arrival.day} à ${arrival.time}`
+  return null
+}
+
+// « 1 h 35 », ou « 2 j 4 h » à partir d'un jour
+export function formatDuration(start: string, end: string) {
+  const minutes = Math.round((Date.parse(end) - Date.parse(start)) / MINUTE)
+  const hours = Math.floor(minutes / 60)
+  const days = Math.floor(hours / 24)
+
+  if (days) return [`${days}\u00A0j`, hours % 24 && `${hours % 24}\u00A0h`].filter(Boolean).join('\u00A0')
+  if (!hours) return `${minutes}\u00A0min`
+  return [`${hours}\u00A0h`, minutes % 60 && String(minutes % 60).padStart(2, '0')].filter(Boolean).join('\u00A0')
 }
 
 export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {

@@ -1,13 +1,21 @@
 <script setup lang="ts">
 import type { Step } from '#shared/types/step'
+import type { Transport } from '#shared/types/transport'
 import { VueDraggable } from 'vue-draggable-plus'
 
-const { steps = [], editable, reorder } = defineProps<{
+const { steps = [], transports = [], editable, reorder } = defineProps<{
   steps?: Step[]
+  transports?: Transport[]
   editable: boolean
   reorder: (steps: Step[]) => Promise<void>
 }>()
-defineEmits<{ edit: [step: Step], delete: [step: Step] }>()
+defineEmits<{
+  edit: [step: Step]
+  delete: [step: Step]
+  addTransport: [fromStep: Step]
+  editTransport: [transport: Transport]
+  deleteTransport: [transport: Transport]
+}>()
 
 const ANIMATION_MS = 150
 
@@ -68,12 +76,21 @@ function moveStep(step: Step, newIndex: number) {
               :can-move-up="!isReordering && index > 0"
               :can-move-down="!isReordering && index < steps.length - 1"
               @edit="$emit('edit', step)"
+              @add-transport="$emit('addTransport', step)"
               @move-up="moveStep(step, index - 1)"
               @move-down="moveStep(step, index + 1)"
               @delete="$emit('delete', step)"
             />
           </template>
         </ItineraryStep>
+        <ItineraryTransportList
+          :transports="transports"
+          :steps="steps"
+          :index="index"
+          :editable="editable"
+          @edit="$emit('editTransport', $event)"
+          @delete="$emit('deleteTransport', $event)"
+        />
       </li>
     </VueDraggable>
     <ol v-else>

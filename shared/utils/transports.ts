@@ -10,5 +10,10 @@ export const TRANSPORT_LABELS: Record<TransportMode, string> = {
   ferry: 'Ferry',
   taxi: 'Taxi',
   car: 'Voiture',
-  other: 'Autre'
+  other: 'Autre transport'
+}
+
+// « Train, Milan vers Gênes » : « vers » évite d'accorder « de » et « à » avec le nom du lieu
+export function getTransportName({ type, from, to }: { type: TransportMode, from: string, to?: string | null }) {
+  return to ? `${TRANSPORT_LABELS[type]}, ${from} vers ${to}` : `${TRANSPORT_LABELS[type]}, ${from}`
 }
