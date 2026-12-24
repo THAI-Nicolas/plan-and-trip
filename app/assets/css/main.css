@@ -10,12 +10,10 @@
 
 @theme static {
   --font-sans: 'Funnel Sans', sans-serif;
-  /* Titres et grands chiffres */
   --font-display: 'Funnel Display', sans-serif;
 
   --text-xs: max(12px, 0.75rem);
 
-  /* Titres de la OnePage (premier écran et sections), réglés plus bas pour l'ordinateur */
   --text-hero: clamp(2.5rem, 14vw, 5.5rem);
   --text-hero--line-height: 0.92;
   --text-hero--letter-spacing: -0.04em;
@@ -34,7 +32,6 @@
   @keyframes logo-pop { from { opacity: 0; transform: scale(0.4); } }
   @keyframes logo-end { from { opacity: 0; transform: translateX(-1rem); } }
 
-  /* Encre et gris : #15181C est la nuance 900 */
   --color-ink-50: #F4F5F6;
   --color-ink-100: #EDEFF2;
   --color-ink-200: #E3E5E8;
@@ -83,7 +80,6 @@
   }
 }
 
-/* Titres par défaut, modifiables au cas par cas avec les classes Tailwind */
 @layer base {
   h1,
   h2,

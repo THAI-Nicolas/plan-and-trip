@@ -32,7 +32,6 @@ const group = computed(() => isGroup.value
     <div class="flex items-start justify-between gap-4">
       <div class="flex min-w-0 flex-col gap-1">
         <h2 :class="size !== 'large' && 'text-base sm:text-lg'">
-          <!-- Le lien couvre toute la carte -->
           <NuxtLink
             :to="`/voyages/${trip.id}`"
             class="line-clamp-2 wrap-anywhere underline-offset-4 outline-none group-hover:underline after:absolute after:inset-0"

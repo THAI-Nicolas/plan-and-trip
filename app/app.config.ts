@@ -2,7 +2,6 @@
 const touchHeight = 'pointer-coarse:min-h-11'
 const touchItem = { item: 'pointer-coarse:py-3' }
 
-// Même apparence pour tous les champs
 const field = {
   variants: {
     variant: { outline: 'ring-primary/60' },

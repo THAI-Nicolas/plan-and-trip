@@ -1,3 +1,5 @@
+const THIRTY_DAYS_IN_SECONDS = 60 * 60 * 24 * 30
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui', 'nuxt-auth-utils'],
   $development: {
@@ -21,18 +23,15 @@ export default defineNuxtConfig({
     colorMode: false
   },
   runtimeConfig: {
-    // Remplacé par NUXT_DATABASE_URL
+    // Remplacées par les variables d'environnement NUXT_…, par exemple NUXT_DATABASE_URL
     databaseUrl: '',
-    // Remplacé par NUXT_UPLOAD_DIR
     uploadDir: '',
     public: {
-      // Remplacé par NUXT_PUBLIC_SITE_URL
       siteUrl: '',
-      // Remplacé par NUXT_PUBLIC_CONTACT_EMAIL
       contactEmail: ''
     },
     session: {
-      maxAge: 60 * 60 * 24 * 30 // 30 jours
+      maxAge: THIRTY_DAYS_IN_SECONDS
     }
   },
   // Créées une fois au build : le serveur n'a plus qu'à envoyer le fichier

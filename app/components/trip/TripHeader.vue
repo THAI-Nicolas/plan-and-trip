@@ -9,7 +9,6 @@ const dates = computed(() => formatTripDates(trip) ?? 'Pas encore de dates')
 const isGroup = computed(() => trip.members.length > 1)
 const tripPath = computed(() => `/voyages/${trip.id}`)
 const settingsPath = computed(() => `${tripPath.value}/parametres`)
-// Les paramètres ne sont pas un onglet : leur lien de retour ramène au voyage
 const backLink = computed(() => route.path === settingsPath.value
   ? { label: 'Retour au voyage', to: tripPath.value }
   : { label: 'Mes voyages', to: '/voyages' })

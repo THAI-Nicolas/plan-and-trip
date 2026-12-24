@@ -1,6 +1,5 @@
 import type { H3Event } from 'h3'
 
-// La photo est le corps de la demande, sans formulaire autour
 export async function readAvatar(event: H3Event) {
   // Node refuse un corps plus long que la taille annoncée : la vérifier suffit à ne jamais trop lire
   const size = Number(getRequestHeader(event, 'content-length'))

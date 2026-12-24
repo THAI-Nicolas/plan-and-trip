@@ -6,7 +6,6 @@ import type { UserColor } from '../utils/user-colors'
 export type RegisterInput = z.infer<typeof registerSchema>
 export type LoginInput = z.infer<typeof loginSchema>
 
-// Ce qui permet de reconnaître une personne à l'écran
 export interface UserIdentity {
   displayName: string
   avatarFilename: string | null

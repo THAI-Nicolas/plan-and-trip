@@ -1,4 +1,3 @@
-// Applique les migrations SQL de server/db/migrations qui ne l'ont pas encore été.
 import { readdir, readFile } from 'node:fs/promises'
 import postgres from 'postgres'
 

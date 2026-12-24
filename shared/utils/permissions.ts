@@ -15,7 +15,6 @@ const ALLOWED_ROLES = {
 
 export type TripAction = keyof typeof ALLOWED_ROLES
 
-// Sert au serveur pour autoriser, et aux pages pour masquer les boutons
 export function canDo(role: TripRole, action: TripAction) {
   const roles: TripRole[] = ALLOWED_ROLES[action]
   return roles.includes(role)
