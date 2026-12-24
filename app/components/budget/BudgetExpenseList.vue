@@ -2,7 +2,7 @@
 import type { Expense } from '#shared/types/expense'
 
 defineProps<{ expenses?: Expense[] }>()
-defineEmits<{ edit: [expense: Expense] }>()
+defineEmits<{ edit: [expense: Expense], delete: [expense: Expense] }>()
 </script>
 
 <template>
@@ -17,6 +17,7 @@ defineEmits<{ edit: [expense: Expense] }>()
       <BudgetExpense
         :expense="expense"
         @edit="$emit('edit', expense)"
+        @delete="$emit('delete', expense)"
       />
     </li>
   </ul>

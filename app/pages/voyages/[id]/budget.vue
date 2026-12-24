@@ -6,10 +6,11 @@ useHead({ title: 'Budget du voyage' })
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
 const me = computed(() => trip.value?.members.find(({ id }) => id === user.value?.id))
-const { data: expenses, error, totalCents, createExpense, updateExpense } = useExpenses()
+const { data: expenses, error, totalCents, createExpense, updateExpense, deleteExpense } = useExpenses()
 
 const isAdding = ref(false)
 const { item: editedExpense, isOpen: isEditing, open: openEditing } = usePanel<Expense>()
+const { item: deletedExpense, isOpen: isDeleting, open: openDeletion } = usePanel<Expense>()
 
 const title = computed(() => {
   const count = expenses.value?.length
@@ -55,6 +56,7 @@ const title = computed(() => {
           v-else
           :expenses="expenses"
           @edit="openEditing"
+          @delete="openDeletion"
         />
       </section>
 
@@ -67,6 +69,12 @@ const title = computed(() => {
         v-model:open="isEditing"
         :expense="editedExpense"
         :save="(input: ExpenseInput) => updateExpense(editedExpense!, input)"
+      />
+      <BudgetExpenseDeleteModal
+        v-if="deletedExpense"
+        v-model:open="isDeleting"
+        :expense="deletedExpense"
+        :remove="deleteExpense"
       />
     </template>
   </div>

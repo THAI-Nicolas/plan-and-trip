@@ -59,7 +59,7 @@
 
 ## Phase 3 — Budget
 
-- [ ] Dépenses personnelles (les citer aussi dans les messages « Quitter le voyage » et « Exclure du voyage ») : CRUD, catégories et sous-catégories, montants en centimes
+- [x] Dépenses personnelles : CRUD, catégories et sous-catégories, montants en centimes
 - [ ] Équipement : dépenses à cocher, filtres
 - [ ] Plafond et barre de progression
 - [ ] Dépenses partagées : création, répartition égale, visibilité payeur/participants

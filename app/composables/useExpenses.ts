@@ -16,5 +16,10 @@ export function useExpenses() {
     await request.refresh()
   }
 
-  return { ...request, totalCents, createExpense, updateExpense }
+  async function deleteExpense({ id }: Expense) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
+  return { ...request, totalCents, createExpense, updateExpense, deleteExpense }
 }
