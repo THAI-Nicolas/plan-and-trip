@@ -67,3 +67,19 @@ export async function transferTrip(tripId: string, userId: string, memberId: str
     await tx`UPDATE trip_members SET role = 'owner' WHERE trip_id = ${tripId} AND user_id = ${memberId}`
   })
 }
+
+export async function leaveTrip(tripId: string, userId: string) {
+  await sql.begin(async (tx) => {
+    const members = await lockMembers(tx, tripId)
+    const isOwner = members.some(({ id, role }) => id === userId && role === 'owner')
+    await removeMember(tx, tripId, userId)
+    if (!isOwner) return
+
+    const nextOwner = getNextOwner(members)
+    if (nextOwner) {
+      await tx`UPDATE trip_members SET role = 'owner' WHERE trip_id = ${tripId} AND user_id = ${nextOwner.id}`
+    } else {
+      await tx`DELETE FROM trips WHERE id = ${tripId}`
+    }
+  })
+}

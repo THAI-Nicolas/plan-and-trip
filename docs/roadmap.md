@@ -50,15 +50,15 @@
 
 - [ ] `shared/utils/permissions.ts` + `server/utils/access.ts` (matrice des rôles)
 - [x] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
-- [ ] Gestion des membres : promotion, rétrogradation, exclusion
-- [ ] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
+- [x] Gestion des membres : promotion, rétrogradation, exclusion
+- [x] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
 - [ ] Messages (fil, suppression, rafraîchissement 30 s)
 - [ ] Todos partagés (visibilité private/shared)
 - [ ] Verrouillage optimiste (`version`) + toast de conflit
 
 ## Phase 3 — Budget
 
-- [ ] Dépenses personnelles : CRUD, catégories et sous-catégories, montants en centimes
+- [ ] Dépenses personnelles (les citer aussi dans les messages « Quitter le voyage » et « Exclure du voyage ») : CRUD, catégories et sous-catégories, montants en centimes
 - [ ] Équipement : dépenses à cocher, filtres
 - [ ] Plafond et barre de progression
 - [ ] Dépenses partagées : création, répartition égale, visibilité payeur/participants
@@ -205,3 +205,5 @@
 | 2026-12-24 | Onglet Groupe ajouté avec les membres et les liens d'invitation. À l'écran, on « désactive » un lien au lieu de le « révoquer » | Mot plus simple. Seuls le propriétaire et les éditeurs voient les liens : un lecteur pourrait se donner plus de droits avec un lien d'éditeur |
 | 2026-12-24 | Limite de membres vérifiée à la création du lien et à l'arrivée. Un code inconnu compte dans une limite de 20 essais par quart d'heure et par compte | Le groupe a pu se remplir entre les deux. Un code ne se devine pas |
 | 2026-12-24 | Page d'invitation : nom du voyage, photo, nom de la personne qui invite, nombre de membres et droits accordés. Il faut être connecté | Assez pour décider, sans montrer l'itinéraire ni le nom des autres membres |
+| 2026-12-24 | Changer un rôle, transférer et exclure se font dans le menu « … » de chaque membre, dans l'onglet Groupe. Quitter reste dans les paramètres, ouverts à tous les membres | On agit sur la personne qu'on voit. Seul dans un voyage, on le supprime au lieu de le quitter |
+| 2026-12-24 | Rôles, exclusions, départs et arrivées d'un voyage passent un par un, avec un verrou sur le voyage | Deux actions en même temps ne laissent jamais zéro ou deux propriétaires |

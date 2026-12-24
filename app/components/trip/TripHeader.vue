@@ -41,10 +41,7 @@ const backLink = computed(() => route.path === settingsPath.value
           :members="trip.members"
           class="hidden sm:inline-flex"
         />
-        <UTooltip
-          v-if="canDo(trip.role, 'updateTrip')"
-          text="Paramètres du voyage"
-        >
+        <UTooltip text="Paramètres du voyage">
           <UButton
             :to="settingsPath"
             icon="i-lucide-settings"

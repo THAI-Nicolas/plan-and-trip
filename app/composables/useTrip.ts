@@ -14,5 +14,9 @@ export function useTrip() {
     await $fetch(path, { method: 'DELETE' })
   }
 
-  return { ...request, updateTrip, deleteTrip }
+  async function leaveTrip() {
+    await $fetch(`${path}/leave`, { method: 'POST' })
+  }
+
+  return { ...request, updateTrip, deleteTrip, leaveTrip }
 }
