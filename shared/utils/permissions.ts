@@ -29,3 +29,8 @@ export function canManageMember(role: TripRole, memberRole: TripRole) {
   if (role === 'owner') return memberRole !== 'owner'
   return role === 'editor' && memberRole === 'viewer'
 }
+
+// Un ancien membre n'a plus de rôle : seul le propriétaire peut supprimer ses messages
+export function canDeleteMessage(role: TripRole, isAuthor: boolean, authorRole?: TripRole | null) {
+  return isAuthor || role === 'owner' || (role === 'editor' && authorRole === 'viewer')
+}

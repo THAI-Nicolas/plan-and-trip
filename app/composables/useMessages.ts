@@ -13,6 +13,11 @@ export function useMessages() {
     await request.refresh()
   }
 
+  async function deleteMessage({ id }: Message) {
+    await $fetch(`${path}/${id}`, { method: 'DELETE' })
+    await request.refresh()
+  }
+
   // Sans refresh(), qui viderait la page si le réseau coupe.
   // Les membres suivent les messages : sinon, un nouveau venu serait affiché comme ancien membre.
   async function refreshThread() {
@@ -25,5 +30,5 @@ export function useMessages() {
     if (request.data.value === previousMessages) request.data.value = messages
   }
 
-  return { ...request, sendMessage, refreshThread }
+  return { ...request, sendMessage, deleteMessage, refreshThread }
 }

@@ -52,7 +52,7 @@
 - [x] Liens d'invitation : création, expiration, révocation, page `/invitation/[code]`, saisie du code
 - [x] Gestion des membres : promotion, rétrogradation, exclusion
 - [x] Quitter le voyage, transfert de propriété manuel et automatique (afficher alors ⚙️ aux lecteurs, masqué tant qu'ils n'ont rien à y faire)
-- [ ] Messages (fil, suppression, rafraîchissement 30 s)
+- [x] Messages (fil, suppression, rafraîchissement 30 s)
 - [ ] Todos partagés (visibilité private/shared)
 - [ ] Verrouillage optimiste (`version`) + toast de conflit
 
@@ -207,3 +207,6 @@
 | 2026-12-24 | Page d'invitation : nom du voyage, photo, nom de la personne qui invite, nombre de membres et droits accordés. Il faut être connecté | Assez pour décider, sans montrer l'itinéraire ni le nom des autres membres |
 | 2026-12-24 | Changer un rôle, transférer et exclure se font dans le menu « … » de chaque membre, dans l'onglet Groupe. Quitter reste dans les paramètres, ouverts à tous les membres | On agit sur la personne qu'on voit. Seul dans un voyage, on le supprime au lieu de le quitter |
 | 2026-12-24 | Rôles, exclusions, départs et arrivées d'un voyage passent un par un, avec un verrou sur le voyage | Deux actions en même temps ne laissent jamais zéro ou deux propriétaires |
+| 2026-12-24 | Messages : liste faite en composants, sans les composants de discussion de Nuxt UI. Le fil entier est lu à chaque fois, sans pagination | Ceux de Nuxt UI sont conçus pour parler à une IA, avec deux rôles seulement. Un voyage a peu de messages |
+| 2026-12-24 | L'actualisation relit les messages et les membres, toutes les 30 secondes et au retour sur l'onglet. Le reste du voyage n'est pas relu | Un nouveau venu garde son nom. Une modification en cours reste protégée par son numéro de version |
+| 2026-12-24 | Le message d'un ancien membre n'est supprimable que par le propriétaire. Seul dans un voyage, le fil n'est pas affiché | Une personne partie n'a plus de rôle. Il n'y a plus personne à qui écrire |

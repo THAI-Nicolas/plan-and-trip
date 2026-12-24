@@ -18,3 +18,19 @@ export async function createMessage(tripId: string, userId: string, { content }:
   `
   return message
 }
+
+export async function deleteMessage(tripId: string, messageId: string | undefined, userId: string, role: TripRole) {
+  const [message] = messageId
+    ? await sql<{ authorId: string, authorRole: TripRole | null }[]>`
+        SELECT author_id, role AS author_role
+        FROM messages
+        LEFT JOIN trip_members ON trip_members.trip_id = messages.trip_id AND user_id = author_id
+        WHERE id = ${messageId} AND messages.trip_id = ${tripId}
+      `
+    : []
+
+  if (!messageId || !message) throw createError({ statusCode: 404, message: 'Ce message n\'existe plus.' })
+  if (!canDeleteMessage(role, message.authorId === userId, message.authorRole)) throw createRoleError()
+
+  await sql`DELETE FROM messages WHERE id = ${messageId}`
+}

@@ -6,12 +6,14 @@ const { message, author } = defineProps<{
   // Absent si la personne a quitté le voyage
   author?: TripMember
   isMine: boolean
+  canDelete: boolean
 }>()
+defineEmits<{ delete: [] }>()
 </script>
 
 <template>
   <li
-    class="flex max-w-[88%] items-end gap-2"
+    class="group flex max-w-[88%] items-end gap-2"
     :class="[isMine && 'self-end', message.isFollowUp ? 'mt-1' : 'mt-4']"
   >
     <div
@@ -51,5 +53,19 @@ const { message, author } = defineProps<{
         :class="!isMine && 'text-muted'"
       >{{ message.time }}</time>
     </div>
+    <UTooltip
+      v-if="canDelete"
+      text="Supprimer"
+    >
+      <UButton
+        color="neutral"
+        variant="ghost"
+        icon="i-lucide-trash-2"
+        :aria-label="`Supprimer le message de ${message.time}`"
+        class="text-muted opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+        :class="isMine && 'order-first'"
+        @click="$emit('delete')"
+      />
+    </UTooltip>
   </li>
 </template>

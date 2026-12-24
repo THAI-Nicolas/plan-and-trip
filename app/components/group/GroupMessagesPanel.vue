@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import type { MessageInput } from '#shared/types/message'
+import type { Message, MessageInput } from '#shared/types/message'
 
 const { data: trip } = useTrip()
 const { data: user } = useCurrentUser()
-const { data: messages, error, sendMessage, refreshThread } = useMessages()
+const { data: messages, error, sendMessage, deleteMessage, refreshThread } = useMessages()
 useRegularRefresh(refreshThread)
+const { item: deletedMessage, isOpen: isDeleting, open: openDeletion } = usePanel<Message>()
 
 const titleId = useId()
 const thread = useTemplateRef('thread')
@@ -70,11 +71,13 @@ function onShowNewMessages() {
           @scroll.passive="onScroll"
         >
           <GroupMessageList
-            v-if="messages?.length"
+            v-if="trip && messages?.length"
             :messages="messages"
-            :members="trip?.members ?? []"
+            :members="trip.members"
             :current-user-id="user?.id"
+            :current-role="trip.role"
             class="mb-auto"
+            @delete="openDeletion"
           />
           <UEmpty
             v-else-if="messages"
@@ -103,5 +106,12 @@ function onShowNewMessages() {
         class="border-t border-default p-4"
       />
     </div>
+
+    <GroupMessageDeleteModal
+      v-if="deletedMessage"
+      v-model:open="isDeleting"
+      :message="deletedMessage"
+      :remove="deleteMessage"
+    />
   </section>
 </template>

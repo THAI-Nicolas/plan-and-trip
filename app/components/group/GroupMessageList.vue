@@ -6,7 +6,9 @@ const { messages, members } = defineProps<{
   messages: Message[]
   members: TripMember[]
   currentUserId?: string
+  currentRole: TripRole
 }>()
+defineEmits<{ delete: [message: Message] }>()
 
 const { timeZone } = Intl.DateTimeFormat().resolvedOptions()
 
@@ -31,6 +33,8 @@ const membersById = computed(() => new Map(members.map(member => [member.id, mem
           :message="message"
           :author="membersById.get(message.authorId)"
           :is-mine="message.authorId === currentUserId"
+          :can-delete="canDeleteMessage(currentRole, message.authorId === currentUserId, membersById.get(message.authorId)?.role)"
+          @delete="$emit('delete', message)"
         />
       </ul>
     </div>
