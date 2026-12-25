@@ -314,7 +314,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Créer un voyage** — « Où vas-tu ? » en premier : on ajoute un ou plusieurs lieux, puis la date de début, qui permet de régler les nuits de chaque étape. Le nom est proposé d'après les lieux et reste modifiable. Quatre images de couverture. Sur ordinateur, un aperçu à droite montre la photo, et le nom, les dates et les nuits en grand sur la couleur de la personne. La création mène à l'itinéraire, déjà rempli. La saisie est gardée si on quitte la page, jusqu'à la déconnexion.
 
-**Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; sous chaque étape, un bouton pour ajouter une activité et un autre pour le transport vers l'étape suivante, tant qu'il n'existe pas ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
+**Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; sous chaque étape, un bouton pour ajouter une activité et un autre pour le transport vers l'étape suivante, tant qu'il n'existe pas ; une nouvelle étape reprend comme jour d'arrivée le jour de départ de la dernière ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 
 **Budget** — sous-onglets :
 1. **Mes dépenses** : total, plafond et barre, filtre par catégorie, lignes (avec cases à cocher pour l'équipement), mes parts partagées marquées « partagé ».

@@ -100,6 +100,7 @@
 | 2026-12-24 | Créer un voyage : une page au lieu d'un panneau, avec le voyage et ses étapes enregistrés en une fois. On commence par les lieux, le nom est proposé, et on donne des nuits plutôt que des dates | Le voyage créé n'est plus vide. Une seule date suffit pour tout le voyage. C'est ce que font Wanderlog et Stippl |
 | 2026-12-25 | Image de couverture affichée dans l'en-tête du voyage, sur tous les onglets | Choisie à la création, elle disparaissait une fois le voyage ouvert. Chaque voyage garde son ambiance |
 | 2026-12-25 | Activité et transport vers l'étape suivante : boutons visibles sous chaque étape. Le menu « … » garde l'ajout d'un transport, pour un trajet sur place ou vers une autre étape | Cachés dans le menu, ces ajouts ne se trouvaient pas |
+| 2026-12-25 | Nouvelle étape : le jour d'arrivée proposé est le jour de départ de la dernière étape, sans heure | Le cas le plus courant, sans ressaisie. Une heure reprise serait fausse, le trajet prend du temps |
 
 ## Remplacées
 
