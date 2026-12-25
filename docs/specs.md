@@ -38,6 +38,7 @@
 - **Image de couverture** : choisie dans une petite galerie d'images fournie avec l'app, avec une image par défaut. Aucun upload. Une copie garde la couverture d'origine. Modifiable par le propriétaire et les éditeurs, comme le nom.
 - Un voyage est **solo** tant qu'il n'a qu'un membre ; il devient **de groupe** dès qu'un deuxième membre rejoint. Pas de distinction à la création.
 - Les **dates du voyage** sont déduites des étapes (première arrivée → dernier départ), pas saisies à part.
+- **Création** : le voyage est enregistré avec ses premières étapes, 30 au maximum, toutes facultatives. Avec une date de début, chaque étape a un nombre de nuits (0 à 90) et ses dates en sont déduites. Sans date de début, les étapes n'ont pas de dates. La description s'écrit ensuite, dans les paramètres.
 - Seul le propriétaire peut **supprimer** le voyage (confirmation obligatoire). La suppression vaut pour tous les membres.
 
 ## 3. Membres, rôles et invitations
@@ -101,7 +102,7 @@ Ses données dans le voyage restent : messages, todos partagés, dépenses parta
 - **Liste ordonnée** (colonne `position`), réordonnée par **glisser-déposer**, ou avec « Monter » et « Descendre » dans le menu « … » de l'étape.
 - Un voyage peut n'avoir **qu'une seule étape**.
 - Si l'ordre contredit les dates (étape placée avant une étape antérieure), on **affiche un avertissement**, on ne bloque pas.
-- Les dates d'arrivée et de départ sont **facultatives** (on peut ajouter une étape avant de connaître ses dates). Si les deux sont renseignées, le départ est après l'arrivée.
+- Les dates d'arrivée et de départ sont **facultatives** (on peut ajouter une étape avant de connaître ses dates). Si les deux sont renseignées, le départ est après l'arrivée. On peut donner un jour sans heure : les avertissements comparent alors les jours, pas les heures.
 - **Supprimer une étape** supprime ses activités et les transports qui partent d'elle ou y arrivent. Avant de confirmer, l'interface liste ces éléments. Les dépenses liées à l'étape sont gardées, sans lien.
 - Géocodage : champ avec autocomplétion → route serveur `/api/geocode` → Photon, avec cache en base. Le front n'appelle jamais Photon directement.
 
@@ -249,7 +250,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 **Niveau 1 : hors voyage.** Barre en haut : logo, « Mes voyages », badge du plan, menu avatar (Profil, Passer Pro, Se déconnecter). Pas de barre latérale (trois destinations seulement, et elle disparaîtrait sur mobile). Sur mobile : logo et menu avatar.
 
 **Niveau 2 : dans un voyage.**
-- En-tête du voyage : retour vers Mes voyages, nom, dates, avatars des membres (pas sur mobile, ils sont dans l'onglet Groupe), icône ⚙️ vers les paramètres.
+- En-tête du voyage : image de couverture, retour vers Mes voyages, nom, dates, avatars des membres (en groupe, pas sur mobile : ils sont dans l'onglet Groupe), bouton « Inviter quelqu'un » pour qui en a le droit et tant que le groupe n'est pas plein (sauf dans l'onglet Groupe, qui a le sien), icône ⚙️ vers les paramètres.
 - **4 onglets, toujours les mêmes** : Itinéraire, Budget, Notes, Groupe.
 - Ordinateur : onglets horizontaux sous l'en-tête. Mobile : **barre d'onglets fixe en bas** (icône + libellé).
 - Les paramètres ne sont pas un onglet (usage rare).
@@ -268,7 +269,7 @@ Trois niveaux. La même structure sur ordinateur et sur mobile.
 | Barre du haut, onglets du voyage (ce sont des routes) | `UNavigationMenu` |
 | Sous-onglets dans une page | `UTabs` |
 | Bascule Liste / Carte, filtre des notes | `UTabs` (version compacte) |
-| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. Exception : `/profil`, où les formulaires sont dans la page. |
+| **Tout formulaire de création ou de modification** | `USlideover` (panneau latéral sur ordinateur, plein écran sur mobile). Jamais de page séparée. Exceptions : `/profil` et `/voyages/nouveau`, où le formulaire est dans la page. |
 | Confirmation d'une action destructrice | `UModal` |
 | Actions sur une ligne (modifier, supprimer…) | `UDropdownMenu` derrière une icône ⋯ |
 | Retour après action, conflit de version | `useToast()` |
@@ -288,6 +289,7 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 | `/mentions-legales`, `/confidentialite`, `/conditions` | Pages légales, liées depuis le pied de page et l'inscription | public |
 | `/invitation/[code]` | Rejoindre un voyage | connecté (sinon redirection puis retour) |
 | `/voyages` | **Mes voyages** | connecté |
+| `/voyages/nouveau` | Créer un voyage | connecté |
 | `/voyages/[id]/itineraire` | Onglet Itinéraire (par défaut) | membre |
 | `/voyages/[id]/budget` | Onglet Budget | membre |
 | `/voyages/[id]/notes` | Onglet Notes | membre |
@@ -308,9 +310,11 @@ Noms à vérifier dans la documentation de la version de Nuxt UI installée.
 
 **Connexion et mot de passe oublié** — formulaire à gauche, exemple de voyage en groupe à droite : quatre blocs, aux couleurs de Léa, Karim et Tom, et la photo du groupe. Sur mobile, seulement deux blocs au-dessus du formulaire, sans télécharger la photo.
 
-**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » (slideover : nom + description + couverture) ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
+**Mes voyages** — cartes de voyage (image de couverture, nom, dates, nombre de membres, mon rôle, photos des membres). Le premier voyage est en grand ; bouton « Créer un voyage » ; « Rejoindre avec un code » ; compteur « x/3 voyages créés » en gratuit. Ordre : voyages en cours et à venir, puis sans dates, puis passés. Le rôle et le nombre de membres ne s'affichent que dans un voyage de groupe, sinon « Voyage solo ».
 
-**Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
+**Créer un voyage** — « Où vas-tu ? » en premier : on ajoute un ou plusieurs lieux, puis la date de début, qui permet de régler les nuits de chaque étape. Le nom est proposé d'après les lieux et reste modifiable. Quatre images de couverture. Sur ordinateur, un aperçu à droite montre la photo, et le nom, les dates et les nuits en grand sur la couleur de la personne. La création mène à l'itinéraire, déjà rempli. La saisie est gardée si on quitte la page, jusqu'à la déconnexion.
+
+**Itinéraire** — liste ordonnée des étapes (glisser-déposer), transports affichés entre les étapes, activités visibles en dépliant une étape ; sous chaque étape, un bouton pour ajouter une activité et un autre pour le transport vers l'étape suivante, tant qu'il n'existe pas ; une nouvelle étape reprend comme jour d'arrivée le jour de départ de la dernière ; avertissements (ordre/dates, trajet incohérent) ; bascule **Liste / Carte** sur mobile, liste et carte **côte à côte** sur ordinateur ; boutons de statut « je pars / je suis arrivé » (Pro).
 
 **Budget** — sous-onglets :
 1. **Mes dépenses** : total, plafond et barre, filtre par catégorie, lignes (avec cases à cocher pour l'équipement), mes parts partagées marquées « partagé ».

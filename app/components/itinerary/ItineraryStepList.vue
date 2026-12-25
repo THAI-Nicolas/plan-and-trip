@@ -31,6 +31,12 @@ const isMovable = computed(() => editable && steps.length > 1)
 
 const animation = import.meta.client && matchMedia('(prefers-reduced-motion: no-preference)').matches ? ANIMATION_MS : 0
 
+function getUnlinkedNextStep(index: number) {
+  const next = steps[index + 1]
+  const isLinked = transports.some(({ fromStepId, toStepId }) => fromStepId === steps[index]?.id && toStepId === next?.id)
+  return isLinked ? undefined : next
+}
+
 async function saveOrder(reordered: Step[]) {
   isReordering.value = true
   try {
@@ -81,7 +87,6 @@ function moveStep(step: Step, newIndex: number) {
               :can-move-up="!isReordering && index > 0"
               :can-move-down="!isReordering && index < steps.length - 1"
               @edit="$emit('edit', step)"
-              @add-activity="$emit('addActivity', step)"
               @add-transport="$emit('addTransport', step)"
               @move-up="moveStep(step, index - 1)"
               @move-down="moveStep(step, index + 1)"
@@ -95,6 +100,13 @@ function moveStep(step: Step, newIndex: number) {
           :editable="editable"
           @edit="$emit('editActivity', $event)"
           @delete="$emit('deleteActivity', $event)"
+        />
+        <ItineraryStepAdditions
+          v-if="editable"
+          :place-name="step.placeName"
+          :next-place-name="getUnlinkedNextStep(index)?.placeName"
+          @add-activity="$emit('addActivity', step)"
+          @add-transport="$emit('addTransport', step)"
         />
         <ItineraryTransportList
           :transports="transports"

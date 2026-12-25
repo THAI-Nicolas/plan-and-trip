@@ -2,6 +2,8 @@
 import type { Place } from '#shared/types/place'
 import { PLACE_SEARCH_MIN_LENGTH } from '#shared/schemas/place'
 
+const { placeholder = 'Ville, île ou région' } = defineProps<{ placeholder?: string }>()
+
 const place = defineModel<Place>()
 
 const { query, places, isSearching, errorMessage } = usePlaceSearch()
@@ -33,7 +35,7 @@ const announcement = computed(() => {
       :loading="isSearching"
       icon="i-lucide-search"
       trailing-icon=""
-      placeholder="Ville, île ou région"
+      :placeholder="placeholder"
       autocomplete="off"
       :autofocus="!place"
       class="w-full"

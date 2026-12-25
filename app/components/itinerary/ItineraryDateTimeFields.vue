@@ -1,10 +1,13 @@
 <script setup lang="ts">
-defineProps<{ name: string, label: string, timeLabel: string }>()
+const { optionalTime } = defineProps<{ name: string, label: string, timeLabel: string, optionalTime?: boolean }>()
 
 // « 2027-04-12T14:00 ». Il manque un côté du T tant que la saisie est incomplète, et le schéma la refuse
 const dateTime = defineModel<string | null>({ required: true })
 
-const join = (date: string, time: string) => date || time ? `${date}T${time}` : null
+function join(date: string, time: string) {
+  if (date && !time && optionalTime) return date
+  return date || time ? `${date}T${time}` : null
+}
 
 const date = computed({
   get: () => dateTime.value?.split('T')[0] ?? '',
@@ -31,7 +34,8 @@ const time = computed({
       />
     </UFormField>
     <UFormField
-      label="Heure sur place"
+      :label="optionalTime ? 'Heure' : 'Heure sur place'"
+      :hint="optionalTime ? 'Facultatif' : undefined"
       size="lg"
     >
       <UInput

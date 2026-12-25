@@ -19,6 +19,7 @@ export function useAuth() {
     await navigateTo('/')
     // Les données du compte ne doivent pas rester en mémoire pour la personne suivante
     clearNuxtData()
+    clearNuxtState('trip-draft')
   }
 
   return { login, register, logout }

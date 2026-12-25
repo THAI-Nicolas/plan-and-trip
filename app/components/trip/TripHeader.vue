@@ -7,6 +7,10 @@ const route = useRoute()
 
 const dates = computed(() => formatTripDates(trip) ?? 'Pas encore de dates')
 const isGroup = computed(() => trip.members.length > 1)
+// L'onglet Groupe a déjà son propre bouton
+const canInvite = computed(() => canDo(trip.role, 'invite')
+  && trip.members.length < PLAN_MEMBER_LIMITS[trip.ownerPlan]
+  && route.name !== 'voyages-id-groupe')
 const tripPath = computed(() => `/voyages/${trip.id}`)
 const settingsPath = computed(() => `${tripPath.value}/parametres`)
 const backLink = computed(() => route.path === settingsPath.value
@@ -15,19 +19,16 @@ const backLink = computed(() => route.path === settingsPath.value
 </script>
 
 <template>
-  <header class="flex flex-col items-start gap-3">
-    <ULink
-      :to="backLink.to"
-      class="-ms-1 inline-flex items-center gap-1 font-medium text-muted hover:text-highlighted pointer-coarse:min-h-11"
-    >
-      <UIcon
-        name="i-lucide-chevron-left"
-        class="size-5"
-      />
-      {{ backLink.label }}
-    </ULink>
-    <div class="flex w-full items-end justify-between gap-4">
-      <div class="flex min-w-0 flex-col gap-1">
+  <header class="grid gap-4 lg:grid-cols-[42rem_minmax(0,1fr)] lg:gap-10">
+    <TripCoverImage
+      :cover="trip.cover"
+      sizes="(min-width: 64rem) 32rem, 100vw"
+      loading="eager"
+      class="h-32 rounded-lg sm:h-52 lg:order-last"
+    />
+    <div class="flex min-w-0 flex-col items-start gap-3">
+      <UiBackLink v-bind="backLink" />
+      <div class="flex flex-col gap-1">
         <h1 class="wrap-anywhere">
           {{ trip.name }}
         </h1>
@@ -35,12 +36,12 @@ const backLink = computed(() => route.path === settingsPath.value
           {{ dates }}
         </p>
       </div>
-      <div class="flex shrink-0 items-center gap-4">
+      <div class="flex w-full items-center gap-3 lg:mt-auto">
         <TripMembers
-          v-if="isGroup"
           :members="trip.members"
-          class="hidden sm:inline-flex"
+          :class="isGroup && 'max-sm:hidden'"
         />
+        <GroupInviteButton v-if="canInvite" />
         <UTooltip text="Paramètres du voyage">
           <UButton
             :to="settingsPath"
@@ -50,6 +51,7 @@ const backLink = computed(() => route.path === settingsPath.value
             active-variant="soft"
             size="lg"
             aria-label="Paramètres du voyage"
+            class="ms-auto"
           />
         </UTooltip>
       </div>

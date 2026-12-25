@@ -1,4 +1,4 @@
-import type { TripDetails, TripInput, TripSummary, TripUpdateInput } from '#shared/types/trip'
+import type { TripCreateInput, TripDetails, TripSummary, TripUpdateInput } from '#shared/types/trip'
 
 const summaryColumns = sql`
   trips.id, trips.name, trips.cover, me.role,
@@ -63,7 +63,9 @@ export async function getTrip(tripId: string, userId: string) {
   return trip && withTripColors(trip)
 }
 
-export function createTrip(userId: string, { name, description, cover }: TripInput) {
+export function createTrip(userId: string, { name, description, cover, startsOn, steps }: TripCreateInput) {
+  const stays = startsOn ? getStays(startsOn, steps.map(({ nights }) => nights)) : []
+
   return sql.begin(async (tx) => {
     await requireTripSlot(tx, userId)
 
@@ -76,6 +78,10 @@ export function createTrip(userId: string, { name, description, cover }: TripInp
       INSERT INTO trip_members (trip_id, user_id, role)
       VALUES (${trip.id}, ${userId}, 'owner')
     `
+    for (const [index, { place }] of steps.entries()) {
+      const stay = stays[index]
+      await insertStep(tx, trip.id, { place, arrivalAt: stay?.arrival ?? null, departureAt: stay?.departure ?? null, notes: null })
+    }
     return trip
   })
 }

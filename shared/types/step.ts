@@ -19,6 +19,9 @@ export interface Step<DateValue = string> {
   timezone: string
   arrivalAt: DateValue | null
   departureAt: DateValue | null
+  // Faux si seul le jour est connu
+  hasArrivalTime: boolean
+  hasDepartureTime: boolean
   notes: string | null
   version: number
 }

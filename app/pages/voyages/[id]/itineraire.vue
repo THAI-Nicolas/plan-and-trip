@@ -19,6 +19,12 @@ const { item: editedTransport, isOpen: isEditingTransport, open: openTransportEd
 const { item: deletedTransport, isOpen: isDeletingTransport, open: openTransportDeletion } = usePanel<Transport>()
 const canEdit = computed(() => !!trip.value && canDo(trip.value.role, 'updateItinerary'))
 
+// Seul le jour est repris : l'heure de départ d'un lieu n'est pas l'heure d'arrivée au suivant
+const nextArrivalDay = computed(() => {
+  const lastStep = steps.value?.at(-1)
+  return lastStep?.departureAt ? getLocalDay(lastStep.departureAt, lastStep.timezone) : null
+})
+
 const title = computed(() => {
   const count = steps.value?.length
   if (!count) return 'Itinéraire'
@@ -78,6 +84,7 @@ const title = computed(() => {
     <ItineraryStepSlideover
       v-if="canEdit"
       v-model:open="isAdding"
+      :suggested-arrival="nextArrivalDay"
       :save="createStep"
     />
     <ItineraryStepSlideover

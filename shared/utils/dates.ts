@@ -22,6 +22,11 @@ interface StepDates {
   timezone: string
 }
 
+interface StepTimes extends StepDates {
+  hasArrivalTime: boolean
+  hasDepartureTime: boolean
+}
+
 const MINUTE = 60 * 1000
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
@@ -69,6 +74,14 @@ export function toLocalDateTime(date: string, timeZone: string) {
   return format.format(new Date(date)).replace(' ', 'T')
 }
 
+export const getLocalDay = (date: string, timeZone: string) => toLocalDateTime(date, timeZone).slice(0, 10)
+
+export const hasTime = (localDate: string) => localDate.includes('T')
+
+// Une étape sans heure occupe tout son jour d'arrivée et tout son jour de départ
+export const toStepStart = (localDate: string) => hasTime(localDate) ? localDate : `${localDate}T00:00`
+export const toStepEnd = (localDate: string) => hasTime(localDate) ? localDate : `${localDate}T23:59`
+
 function getMoment(date: string, timeZone: string) {
   const { day, month } = getDay(date, timeZone)
   return { day: `${day} ${month}`, time: toLocalDateTime(date, timeZone).slice(11) }
@@ -110,18 +123,18 @@ export function formatDay(day: string) {
 }
 
 // L'heure est précisée : une visite le matin d'une arrivée à 14 h est au bon jour, mais trop tôt
-export function getActivityDatesWarning({ startsAt, endsAt }: ActivityTimes, { arrivalAt, departureAt, timezone }: StepDates) {
+export function getActivityDatesWarning({ startsAt, endsAt }: ActivityTimes, { arrivalAt, departureAt, hasArrivalTime, hasDepartureTime, timezone }: StepTimes) {
   const start = startsAt ?? endsAt
   const end = endsAt ?? startsAt
   if (!start || !end) return null
 
   if (arrivalAt && Date.parse(start) < Date.parse(arrivalAt)) {
     const { day, time } = getMoment(arrivalAt, timezone)
-    return `Cette activité commence avant l'arrivée du ${day} à ${time}.`
+    return `Cette activité commence avant l'arrivée du ${day}${hasArrivalTime ? ` à ${time}` : ''}.`
   }
   if (departureAt && Date.parse(end) > Date.parse(departureAt)) {
     const { day, time } = getMoment(departureAt, timezone)
-    return `Cette activité finit après le départ du ${day} à ${time}.`
+    return `Cette activité finit après le départ du ${day}${hasDepartureTime ? ` à ${time}` : ''}.`
   }
   return null
 }
@@ -137,9 +150,11 @@ export function formatDuration(start: string, end: string) {
   return [`${hours}\u00A0h`, minutes % 60 && String(minutes % 60).padStart(2, '0')].filter(Boolean).join('\u00A0')
 }
 
+export const formatNights = (count: number) => `${count} ${count > 1 ? 'nuits' : 'nuit'}`
+
 export function countNights({ arrivalAt, departureAt, timezone }: StepDates) {
   if (!arrivalAt || !departureAt) return 0
-  const getTime = (date: string) => Date.parse(toLocalDateTime(date, timezone).slice(0, 10))
+  const getTime = (date: string) => Date.parse(getLocalDay(date, timezone))
   return (getTime(departureAt) - getTime(arrivalAt)) / DAY
 }
 
